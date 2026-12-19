@@ -113,12 +113,14 @@ Add it to any MCP client (stdio transport):
 {
   "mcpServers": {
     "mcp-doctor": {
-      "command": "node",
-      "args": ["/path/to/mcp-doctor/dist/index.js", "serve"]
+      "command": "npx",
+      "args": ["-y", "@omnilertlab/mcp-doctor", "serve"]
     }
   }
 }
 ```
+
+From a local clone instead: `"command": "node", "args": ["/path/to/mcp-doctor/dist/index.js", "serve"]`.
 
 Tools:
 
