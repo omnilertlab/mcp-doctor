@@ -1,0 +1,4 @@
+node_modules/
+*.log
+mcp-lock.json
+.DS_Store

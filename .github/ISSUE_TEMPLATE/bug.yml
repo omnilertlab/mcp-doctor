@@ -1,0 +1,11 @@
+name: Bug report
+description: Something scanned wrong (never paste real secrets)
+labels: [bug]
+body:
+  - type: textarea
+    id: repro
+    attributes: { label: Reproduction (redacted config), placeholder: "{ mcpServers: { ... } }" }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected vs actual }

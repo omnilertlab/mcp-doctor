@@ -1,0 +1,1 @@
+{"mcpServers":{"docs":{"url":"https://mcp.example.com/mcp"},"filesystem":{"args":["-y","@modelcontextprotocol/server-filesystem@2025.1.14","/home/me/project"],"command":"npx"}}}

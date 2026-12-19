@@ -1,0 +1,8 @@
+name: New detection rule
+description: Propose a check mcp-doctor should catch
+labels: [enhancement, rule]
+body:
+  - type: textarea
+    id: danger
+    attributes: { label: What is dangerous, with a redacted example? }
+    validations: { required: true }
