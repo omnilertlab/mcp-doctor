@@ -241,14 +241,14 @@ footer .cols a{padding:6px 0}
 <nav><div class="navin">
 <a class="logo" href="#"><img src="logo.svg" alt="" width="30" height="30" style="border-radius:8px;margin-right:8px">mcp<b>-doctor</b></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">Menu</button>
-<div class="links" id="navlinks"><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#score">Score</a><a href="#usage">Usage</a><a href="#faq">FAQ</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama</a><a class="btn small star" href="https://github.com/omnilertlab/mcp-doctor">GitHub <span class="starIco" aria-hidden="true">★</span></a></div>
+<div class="links" id="navlinks"><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#score">Score</a><a href="#usage">Usage</a><a href="#faq">FAQ</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama</a><a class="star-cta btn small star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor">GitHub <span class="starIco" aria-hidden="true">★</span></a></div>
 </div></nav>
 <div class="wrap" id="top"><main>
 <header class="hero">
 <span class="pill"><span class="dot"></span>Local · private · zero dependencies · MIT</span>
 <h1>Your MCP config is<br>probably <span class="leak">leaking a key.</span></h1>
 <p class="sub">MCP servers run with <b>your privileges</b>, and your agent decides when to call them. mcp-doctor audits Claude, Cursor, VS Code and Windsurf configs for leaked secrets, dangerous permissions, tool poisoning and schema drift — <b>in 10 seconds, without anything leaving your machine.</b></p>
-<div class="cta"><a class="btn star" href="https://github.com/omnilertlab/mcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a><a class="btn ghost" href="#checks">See what it catches ↓</a></div>
+<div class="cta"><a class="star-cta btn star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a><a class="btn ghost" href="#checks">See what it catches ↓</a></div>
 <div class="badges" aria-label="Highlights"><span class="badge">MIT · free</span><span class="badge">Node ≥ 18</span><span class="badge">0 runtime dependencies</span><span class="badge">no telemetry</span><span class="badge">listed on Glama</span><span class="badge">18/18 tests</span></div>
 <div class="cmd"><span><span class="p">$</span> <span id="install">git clone https://github.com/omnilertlab/mcp-doctor.git &amp;&amp; cd mcp-doctor &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; node dist/index.js</span></span><button class="copy" data-copy="install">copy</button></div>
 <div class="stats reveal">
@@ -406,7 +406,7 @@ footer .cols a{padding:6px 0}
 <div class="bigcta reveal">
 <h2>Find out what your agent<br>can actually do.</h2>
 <p class="lede">Ten seconds. One command. Nothing leaves your machine.<br>The only scary outcome is not checking.</p>
-<div class="cta"><a class="btn star" href="https://github.com/omnilertlab/mcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a><a class="btn ghost" href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">View on Glama</a></div>
+<div class="cta"><a class="star-cta btn star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a><a class="btn ghost" href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">View on Glama</a></div>
 </div>
 
 </main>
@@ -417,7 +417,7 @@ footer .cols a{padding:6px 0}
 </div></footer>
 <button id="toTop" aria-label="Back to top">↑</button>
 </div>
-<div id="starBar" hidden><span class="sbText"><b>Caught something scary?</b><small>A star helps the next dev find mcp-doctor.</small></span><a class="btn star sbBtn" href="https://github.com/omnilertlab/mcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star</a><button id="starBarX" aria-label="Dismiss star reminder">×</button></div>
+<div id="starBar" hidden><span class="sbText"><b>Caught something scary?</b><small>A star helps the next dev find mcp-doctor.</small></span><a class="star-cta btn star sbBtn" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star</a><button id="starBarX" aria-label="Dismiss star reminder">×</button></div>
 <script>
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* marquee: duplicate track for seamless loop */
@@ -516,4 +516,29 @@ const tabBtns=[...document.querySelectorAll('.tab')];
 tabBtns.forEach((t,i)=>t.addEventListener('keydown',e=>{
  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
  const n=tabBtns[(i+(e.key==='ArrowRight'?1:-1)+tabBtns.length)%tabBtns.length];n.focus();n.click()}));
-</script></body></html>
+</script>
+<style id="star-cta-fx">
+a.star-cta{position:relative}
+a.star-cta .starIco,a.star-cta::first-letter{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+a.star-cta:hover .starIco,a.star-cta:focus-visible .starIco{transform:rotate(144deg) scale(1.45)}
+.star-spark{position:fixed;z-index:9999;pointer-events:none;color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,.9);animation:starSpark 1s cubic-bezier(.16,.84,.44,1) forwards;will-change:transform,opacity}
+@keyframes starSpark{0%{transform:translate(-50%,-50%) scale(.4) rotate(0deg);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--sc)) rotate(var(--rot));opacity:0}}
+@media(prefers-reduced-motion:reduce){.star-spark{display:none}}
+</style>
+<script id="star-cta-fx-js">
+(function(){var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;
+function burst(x,y,n,power){for(var i=0;i<n;i++){var s=document.createElement('span');s.className='star-spark';s.textContent='★';
+var a=Math.random()*Math.PI*2,d=(30+Math.random()*power);s.style.left=x+'px';s.style.top=y+'px';
+s.style.fontSize=(10+Math.random()*16)+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');
+s.style.setProperty('--dy',(Math.sin(a)*d-46)+'px');s.style.setProperty('--sc',(0.7+Math.random()*0.9).toFixed(2));
+s.style.setProperty('--rot',(Math.random()*260-130)+'deg');document.body.appendChild(s);
+setTimeout(function(el){el.remove()},1050,s)}}
+var last=0;
+document.addEventListener('pointerover',function(e){var b=e.target.closest&&e.target.closest('a.star-cta');if(!b)return;
+var now=Date.now();if(now-last<420)return;last=now;var r=b.getBoundingClientRect();
+burst(r.left+Math.random()*r.width,r.top+r.height/2,5,64)});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a.star-cta');if(!b)return;
+burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,26,170)},{passive:true});
+})();
+</script>
+</body></html>
