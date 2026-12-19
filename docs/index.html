@@ -5,15 +5,15 @@
 <link rel="canonical" href="https://mcp-doctor.omnilert.tech/">
 <meta name="robots" content="index,follow">
 <meta property="og:url" content="https://mcp-doctor.omnilert.tech/">
-<meta name="description" content="Security scanner for MCP configurations. Find leaked secrets, dangerous permissions, tool poisoning and schema drift in Claude, Cursor, VS Code and Windsurf — locally, in 10 seconds. Plus mcp-doctor for Mac: the menu-bar app that watches your configs continuously .">
+<meta name="description" content="Security scanner for MCP configurations. Find leaked secrets, dangerous permissions, tool poisoning and schema drift in Claude, Cursor, VS Code and Windsurf — locally, in 10 seconds. mcp-doctor for Mac v0.3 is a free download: a plain-English verdict and a Fix button on every finding.">
 <meta property="og:title" content="mcp-doctor — Is your MCP config leaking?">
-<meta property="og:description" content="Your MCP config is probably leaking a key. Find out in 10 seconds. Local, private, zero dependencies. Mac menu-bar app free to download.">
+<meta property="og:description" content="Your MCP config is probably leaking a key. Find out in 10 seconds. Local and private. Mac app v0.3 free: verdict sentence, Fix button on every finding, one autofix included.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="mcp-doctor"><meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://mcp-doctor.omnilert.tech/logo.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="mcp-doctor — Is your MCP config leaking?">
-<meta name="twitter:description" content="Audit Claude, Cursor, VS Code and Windsurf MCP configs for leaked secrets, dangerous permissions, tool poisoning and schema drift. Local, private, free.">
+<meta name="twitter:description" content="Audit Claude, Cursor, VS Code and Windsurf MCP configs for leaked secrets, dangerous permissions, tool poisoning and schema drift. Local, private, free — Mac app v0.3 included.">
 <meta name="author" content="OmniLertLab"><meta name="theme-color" content="#07090c"><meta name="color-scheme" content="dark"><meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mcp-doctor","applicationCategory":"SecurityApplication","operatingSystem":"macOS, Linux, Windows","description":"Local security scanner for MCP configurations in Claude, Cursor, VS Code and Windsurf.","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/omnilertlab/mcp-doctor"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mcp-doctor for Mac","applicationCategory":"SecurityApplication","operatingSystem":"macOS 14+","description":"Native macOS menu-bar utility that continuously watches Claude, Cursor, VS Code and Windsurf MCP configs and warns when a config leaks a key, runs something dangerous, or drifts. Free download via GitHub Releases; Pro unlock $19 one-time.","url":"https://mcp-doctor.omnilert.tech/#mac","author":{"@type":"Organization","name":"OmniLertLab"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro unlock","price":"19","priceCurrency":"USD","description":"One-time licence via Polar: schema-drift alerts vs mcp-lock baseline, one-click autofix with diff, config change timeline, weekly digest."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mcp-doctor for Mac","applicationCategory":"SecurityApplication","operatingSystem":"macOS 14+","softwareVersion":"0.3.0","downloadUrl":"https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v0.3.0/mcp-doctor-0.3.0-mac.zip","description":"Native macOS menu-bar utility that checks Claude, Cursor, VS Code and Windsurf MCP configs, gives a plain-English verdict, and puts a Fix button on every finding. Free download; optional Pro unlock $19 one-time adds continuous watching, unlimited autofix, drift alerts, timeline and weekly digest.","url":"https://mcp-doctor.omnilert.tech/#mac","author":{"@type":"Organization","name":"OmniLertLab"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro unlock","price":"19","priceCurrency":"USD","description":"One-time licence via Polar: schema-drift alerts vs mcp-lock baseline, one-click autofix with diff, config change timeline, weekly digest."}]}</script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <style>
 :root{--bg:#07090c;--panel:#0c1016;--panel2:#0f141c;--line:#2b3a4a;--text:#ffffff;--muted:#c3cedb;--green:#34d399;--red:#fca5a5;--amber:#fcd34d;--blue:#bfdbfe;--ease:cubic-bezier(.23,1,.32,1)}
@@ -407,6 +407,68 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 @media(max-width:840px){.macshowgrid{grid-template-columns:1fr}.mactabs{grid-template-columns:1fr 1fr}.mactab{padding:14px}.mactab small{display:none}.mactab .tag{display:none}.macpanel{min-height:0}.macpanelbody{padding:20px}.clientrow{grid-template-columns:96px 1fr 64px;gap:10px}.digeststats{grid-template-columns:1fr 1fr}.digeststats div{border-bottom:1px solid #1b2633}}
 @media(max-width:460px){.mactabs{grid-template-columns:1fr}.mactab{min-height:52px}}
 @media(prefers-reduced-motion:reduce){.macpanel.on,.diffline{animation:none}.healthbar i{transition:none;width:var(--w)}}
+
+/* Mac v0.3 — premium conversion pass: free first, Pro quiet */
+#mac{padding-top:96px}
+.macgrid{grid-template-columns:.94fr 1.06fr;gap:64px;align-items:start}
+.macgrid>div:last-child{padding-top:54px}
+.macclients{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4px;border-bottom:1px solid #1b2633}
+.macclients div{padding:14px 4px 13px;text-align:center;border-right:1px solid #1b2633}
+.macclients div:last-child{border-right:0}
+.macclients b{display:block;font:700 15px ui-monospace,monospace}
+.macclients span{color:var(--muted);font-size:11.5px}
+.macclients .warn b{color:var(--amber)}.macclients .bad b{color:var(--red)}
+#mac h2{font-size:clamp(34px,4.6vw,52px)}
+.macpoints{margin-top:34px;border-top:1px solid var(--line)}
+.macpoint{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:17px 2px;border-bottom:1px solid #1b2633}
+.macpoint .no{font:700 12px ui-monospace,monospace;color:var(--green);padding-top:4px}
+.macpoint b{display:block;font-size:16px;letter-spacing:-.01em}
+.macpoint span{display:block;color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:2px}
+.macfree{margin-top:22px;border:1px solid rgba(52,211,153,.38);background:rgba(52,211,153,.055);border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.6;color:var(--muted)}
+.macfree b{color:var(--green);font:700 11.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-right:10px}
+.macfree strong{color:var(--text);font-weight:650}
+.maccta{margin-top:26px;align-items:center}
+.maccta .btn{padding:15px 28px;font-size:16px}
+.mactrust{margin-top:14px;color:var(--muted);font:12.5px ui-monospace,monospace;line-height:1.7}
+.macpro{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:28px;justify-content:space-between;align-items:flex-start}
+.macpro .plabel{font:700 11.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.macpro p{margin:7px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6;max-width:430px}
+.macpro p b{color:var(--text)}
+.macbuy{flex:none;text-align:right}
+.macbuy .price{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.macbuy .price small{font-size:13px;color:var(--muted);font-weight:600}
+.macbuy a{display:inline-block;margin-top:6px;color:var(--green);font-weight:700;font-size:14.5px;text-underline-offset:4px}
+.macbuy span{display:block;margin-top:5px;color:var(--muted);font-size:12.5px}
+.macfine{margin-top:20px;color:#93a3b5;font-size:12.5px;line-height:1.65;max-width:560px}
+.macfine b{color:var(--muted)}
+.macwin{border-color:#34465a;border-radius:18px;box-shadow:0 28px 64px rgba(0,0,0,.38)}
+.macbar{height:42px;padding:0 18px}
+.macpop{width:auto;margin:22px;background:#0d1219;border-color:#2b3a4a;border-radius:16px;padding:24px 24px 20px}
+.macpophead{gap:18px;padding-bottom:18px}
+.macscore{font-size:58px}
+.macverdict{margin:10px 0 0;font-size:19px;line-height:1.38;font-weight:720;letter-spacing:-.018em;max-width:330px;transition:opacity .25s}
+.macverdict small{display:block;margin-top:7px;color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:0}
+.macgrade.ok{color:var(--green);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08)}
+.macfind{align-items:center;gap:13px;padding:16px 0;transition:opacity .3s}
+.macfind .ftext{flex:1;min-width:0}
+.macfind b{font-size:15px;line-height:1.35}
+.macfind.fixed{opacity:.55}
+.macfind.fixed b{text-decoration:line-through;text-decoration-color:rgba(52,211,153,.7);text-decoration-thickness:2px}
+.macfix{flex:none;min-height:44px;padding:10px 22px;border:0;border-radius:9px;background:var(--green);color:#04120c;font:800 14.5px inherit;cursor:pointer;transition:transform .16s var(--ease),background .16s,color .16s}
+.macfix:hover{transform:translateY(-1px)}
+.macfix:active{transform:translateY(0) scale(.98)}
+.macfix[aria-pressed="true"]{background:none;color:var(--green);box-shadow:inset 0 0 0 1px rgba(52,211,153,.55)}
+.macfreestrip{margin-top:18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.055);border-radius:11px;padding:12px 15px;font-size:13px;color:var(--muted);line-height:1.55}
+.macfreestrip b{color:var(--green);font:700 11px ui-monospace,monospace;letter-spacing:.1em}
+.macpopfoot{padding-top:15px}
+.macrescan{background:none;color:#fff;border:1px solid var(--line);min-height:44px;padding:9px 18px}
+.macrescan:hover{border-color:var(--green)}
+.maccap{margin-top:16px;text-align:left}
+.macshow{margin-top:76px;padding-top:52px}
+.mactab{background:transparent}
+.mactab[aria-selected="true"]{background:#0e1512}
+@media(max-width:840px){#mac{padding-top:64px}.macgrid{grid-template-columns:1fr;gap:40px}.macgrid>div:last-child{padding-top:0}.macpro{flex-direction:column;gap:14px}.macbuy{text-align:left}.macpop{margin:14px;padding:20px 18px 16px}.macscore{font-size:48px}.macverdict{font-size:17px}.macfix{padding:10px 16px}.macfind{gap:10px}}
+@media(prefers-reduced-motion:reduce){.macfix,.macverdict,.macfind{transition:none}}
 </style></head><body>
 <a class="skip" href="#checks">Skip to content</a>
 <div id="progress"></div>
@@ -417,10 +479,10 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 </div></nav>
 <div class="wrap" id="top"><main>
 <header class="hero">
-<span class="pill"><span class="dot"></span>Local · private · zero dependencies · MIT</span>
+<span class="pill"><span class="dot"></span>Mac app v0.3 — free download · local · private · MIT</span>
 <h1>Your MCP config is<br>probably <span class="leak">leaking a key.</span></h1>
 <p class="sub">MCP servers run with <b>your privileges</b>, and your agent decides when to call them. mcp-doctor audits Claude, Cursor, VS Code and Windsurf configs for leaked secrets, dangerous permissions, tool poisoning and schema drift — <b>in 10 seconds, without anything leaving your machine.</b></p>
-<div class="cta"><a class="star-cta btn star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a><a class="btn ghost" href="#mac">Mac app — free download ↓</a><a class="btn ghost" href="#checks">See what it catches ↓</a></div>
+<div class="cta"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v0.3.0/mcp-doctor-0.3.0-mac.zip">Download free for Mac</a><a class="star-cta btn ghost star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a></div>
 <div class="badges" aria-label="Highlights"><span class="badge">MIT · free</span><span class="badge">Node ≥ 18</span><span class="badge">0 runtime dependencies</span><span class="badge">no telemetry</span><span class="badge">listed on Glama</span><span class="badge">26/26 tests</span></div>
 <div class="cmd"><span><span class="p">$</span> <span id="install">npx @omnilertlab/mcp-doctor</span></span><button class="copy" data-copy="install">copy</button></div>
 <div class="stats reveal">
@@ -565,51 +627,50 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 
 <section id="autofix"><div class="reveal"><div class="kicker">// new in 0.3.0</div><h2>It doesn&rsquo;t just report. It repairs.</h2><p><code>mcp-doctor fix</code> moves secrets out of your config into <code>${VAR}</code> references, drops <code>sudo</code> and blanket-permission flags, scopes a filesystem server pointed at <code>/</code>, upgrades HTTP remotes to HTTPS — and shows your score before &rarr; after. Dry-run by default, <code>.bak</code> backup kept. Plus SARIF for GitHub code scanning, Markdown/HTML reports, a score badge for your README, score-diff, watch mode and <code>explain</code> for every rule.</p></div></section>
 <section id="mac"><div class="macgrid">
-<div class="reveal"><div class="kicker">// mcp-doctor for mac</div>
-<h2>The CLI checks once.<br>The Mac app never stops watching.</h2>
-<p class="lede" style="margin-top:14px">A native menu-bar companion for macOS 14+ (Apple silicon): it watches your Claude, Cursor, VS Code and Windsurf config files and warns you the moment one leaks a key, runs something dangerous, or drifts. Same checks as the CLI, ported to Swift — a few megabytes, no Electron, no Dock icon, everything local.</p>
-<ul class="checklist">
-<li><span class="tick">✓</span><span><b>Schema-drift alerts</b> — a server quietly gains a tool or rewrites its instructions, you hear about it against your <code>mcp-lock</code> baseline</span></li>
-<li><span class="tick">✓</span><span><b>Fix button on every finding</b> — step-by-step manual steps and the exact masked diff are free, and your first applied autofix is free too</span></li>
-<li><span class="tick">✓</span><span><b>Per-client health</b> — Claude, Cursor, VS Code and Windsurf each get their own score, not one blended number</span></li>
-<li><span class="tick">✓</span><span><b>Change timeline + weekly digest</b> — what changed, when, and what it did to your score; one calm summary a week</span></li>
-</ul>
-<div class="macprice">
-<div class="plan"><div class="pname">Free</div><div class="amt">$0</div><ul><li><span class="tick">✓</span>Menu-bar score &amp; grade</li><li><span class="tick">✓</span>Manual scan + per-client health</li><li><span class="tick">✓</span>Why-it-matters + step-by-step fix steps</li><li><span class="tick">✓</span>Fix diff preview + <b>1 free autofix</b></li><li><span class="tick">✓</span>Shareable masked report &amp; badge</li></ul></div>
-<div class="plan pro"><div class="pname">Pro unlock</div><div class="amt">$19 <small>one-time</small></div><ul><li><span class="tick">✓</span><b>Continuous watching</b> + new-finding alerts</li><li><span class="tick">✓</span><b>Unlimited one-click autofix</b> with diff &amp; backup</li><li><span class="tick">✓</span><b>Drift alerts</b> vs your mcp-lock baseline</li><li><span class="tick">✓</span><b>Change timeline</b> + weekly digest</li></ul></div>
+<div class="reveal"><div class="kicker">// mcp-doctor for mac — v0.3, free</div>
+<h2>Open it. Get a verdict.<br>Fix what&rsquo;s wrong.</h2>
+<p class="lede" style="margin-top:16px">A native menu-bar app for macOS 14+ (Apple silicon). It checks your Claude, Cursor, VS Code and Windsurf configs and says, in one plain-English sentence, whether your setup is safe — then puts a <b style="color:var(--text)">Fix button on every problem</b> it finds. No terminal. No account. Nothing leaves your Mac.</p>
+<div class="macpoints">
+<div class="macpoint"><span class="no">01</span><div><b>A verdict, not a log file</b><span>Score, grade and one sentence you can act on — what is wrong, how bad it is, and what to do first.</span></div></div>
+<div class="macpoint"><span class="no">02</span><div><b>Fix guidance is free</b><span>Why it matters, the exact steps, and a masked diff preview before anything changes. Your first autofix is applied free, backup written first.</span></div></div>
+<div class="macpoint"><span class="no">03</span><div><b>Every client, separately</b><span>Claude, Cursor, VS Code and Windsurf each get their own health score — a clean client never averages away a leaking one.</span></div></div>
 </div>
-<p class="lede" style="margin-top:16px;font-size:15px"><b>Free fixes today. Pro catches tomorrow.</b> A one-shot scan is stale the moment a server updates or a tool description is rewritten — Pro is the minute it changes, for $19 once. No subscription, no account, never starts your servers, everything local. The CLI stays free and MIT.</p>
-<div class="maccta"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v0.2.1/mcp-doctor-0.2.1-mac.zip">Download free for Mac ↓</a><a class="btn ghost" href="https://buy.polar.sh/polar_cl_CAm6rfXmVyha3M1Qm9M7X8c3o0H2kqK7R7f2Jh5wP4z">Buy Pro — $19 one-time</a></div>
-<div class="macnote"><b>Honest status:</b> v0.2.1 is live and built green on GitHub macOS CI, ad-hoc signed — macOS will warn “unidentified developer” on first launch (right-click → Open, or System Settings → Privacy &amp; Security → Open Anyway; SHA-256 published with the release). Notarization comes after first revenue. <b>Pro checkout:</b> $19 one-time via Polar, licence key for up to 3 Macs.</div>
+<div class="macfree"><b>Free · no account</b><strong>Full scan · verdict · fix steps · diff preview · 1 autofix · masked report.</strong> That is the whole job, done, before you pay anything.</div>
+<div class="maccta"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v0.3.0/mcp-doctor-0.3.0-mac.zip">Download free for Mac</a><a class="btn ghost" href="#mac-inside">See inside the app</a></div>
+<p class="mactrust">v0.3.0 · macOS 14+ · Apple silicon · native Swift, a few MB · local only · never starts your servers</p>
+<div class="macpro"><div><span class="plabel">Optional — Pro</span><p>Want it to <b>keep watch between scans</b>? Pro adds continuous watching with new-finding alerts, unlimited autofix, schema-drift alerts, a change timeline and a weekly digest.</p></div>
+<div class="macbuy"><span class="price">$19 <small>once</small></span><a href="https://buy.polar.sh/polar_cl_CAm6rfXmVyha3M1Qm9M7X8c3o0H2kqK7R7f2Jh5wP4z">Buy Pro &rarr;</a><span>Licence for up to 3 Macs.<br>No subscription, ever.</span></div></div>
+<p class="macfine"><b>Honest install note:</b> v0.3.0 is ad-hoc signed, so macOS warns &ldquo;unidentified developer&rdquo; on first launch — right-click &rarr; Open, or System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway. SHA-256 is published with the release. Notarization comes after first revenue; the CLI stays free and MIT either way.</p>
 </div>
 <div class="reveal">
-<div class="macwin" aria-label="Mockup of the mcp-doctor for Mac menu-bar popover: score 72, grade C, three findings">
+<div class="macwin" aria-label="Recreated mcp-doctor for Mac v0.3 popover: score 72, grade C, verdict sentence, three findings each with a Fix button, and a free-features strip">
 <div class="macbar"><span class="app">Cursor</span><span>File</span><span>Edit</span><span class="right"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" aria-hidden="true"><path d="M1 7h5l2.5-5L12 12l2.5-5h13" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="macdot"></span><span>Fri 09:41</span></span></div>
 <div class="macpop">
-<div class="macpophead"><div class="macscore" id="macScore">72</div><div><span class="macgrade" id="macGrade">GRADE C</span><p>4 configs · 11 servers<br>Last scan just now</p></div>
-<svg class="macecg" width="76" height="34" viewBox="0 0 76 34" fill="none" aria-hidden="true"><path d="M2 17h15l5-12 9 24 6-12h37" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="macfind f1"><span class="sev c">CRITICAL</span><div><b>Hard-coded API key in args</b><span>cursor · github server · sk-••••••••4f2a</span></div></div>
-<div class="macfind f2"><span class="sev h">HIGH</span><div><b>Shell pipe installer</b><span>claude · curl … | sh</span></div></div>
-<div class="macfind f3"><span class="sev m">MEDIUM</span><div><b>Unpinned package</b><span>vscode · @latest — pin a version</span></div></div>
-<div class="macpopfoot"><span class="livedot"></span>Watching 4 config files<button class="macrescan" id="macRescan" type="button">Rescan</button></div>
+<div class="macpophead"><div class="macscore" id="macScore">72</div><div><span class="macgrade" id="macGrade">GRADE C</span><p class="macverdict" id="macVerdict" aria-live="polite">3 things to fix before this setup is safe.<small>4 configs · 11 servers · scanned just now</small></p></div></div>
+<div class="macfind f1"><span class="sev c">CRITICAL</span><div class="ftext"><b>A GitHub key is sitting in plain text</b><span>cursor · github · ghp_••••••••4f2a</span></div><button class="macfix" type="button" data-points="12" aria-pressed="false">Fix</button></div>
+<div class="macfind f2"><span class="sev h">HIGH</span><div class="ftext"><b>An installer pipes straight into a shell</b><span>claude · curl … | sh</span></div><button class="macfix" type="button" data-points="9" aria-pressed="false">Fix</button></div>
+<div class="macfind f3"><span class="sev m">MEDIUM</span><div class="ftext"><b>A package updates itself to @latest</b><span>vscode · unpinned — pin a version</span></div><button class="macfix" type="button" data-points="5" aria-pressed="false">Fix</button></div>
+<div class="macclients" aria-label="Per-client health scores"><div><b>88</b><span>Claude</span></div><div class="bad"><b>64</b><span>Cursor</span></div><div><b>92</b><span>VS Code</span></div><div class="warn"><b>81</b><span>Windsurf</span></div></div>
+<div class="macfreestrip"><b>FREE</b><span>Full scan · fix guidance · diff preview · 1 autofix included</span></div>
+<div class="macpopfoot"><span class="livedot"></span>Local only — nothing uploaded<button class="macrescan" id="macRescan" type="button">Rescan</button></div>
 </div></div>
-<p class="maccap">The popover: score, findings, one click to rescan. Try the button.</p>
+<p class="maccap">The v0.3 popover, recreated. Try a Fix button — that is the whole workflow.</p>
 </div>
 </div>
-<div class="macshow reveal">
-<div class="macshowhead"><div><div class="kicker">// inside the mac app — preview</div><h3>Six things a one-shot scan<br>can never do.</h3></div>
-<p>Interactive preview — panels are mockups; the real app is the free download above. Click through it.</p></div>
+<div class="macshow reveal" id="mac-inside">
+<div class="macshowhead"><div><div class="kicker">// inside the mac app</div><h3>What you get free.<br>What Pro adds.</h3></div>
+<p>Free covers the scan, the verdict and the fixing. Pro is only for watching what changes afterwards. Click through the preview.</p></div>
 <div class="macshowgrid">
 <div class="mactabs" role="tablist" aria-label="Mac app features">
-<button class="mactab" role="tab" id="tab-drift" aria-controls="panel-drift" aria-selected="true" data-panel="panel-drift"><span class="no">01</span><span><b>Schema-drift alerts</b><small>Tool surface changes vs your mcp-lock baseline</small></span><span class="tag pro">PRO</span></button>
-<button class="mactab" role="tab" id="tab-fix" aria-controls="panel-fix" aria-selected="false" data-panel="panel-fix"><span class="no">02</span><span><b>One-click autofix</b><small>Diff preview free · 1 fix free · unlimited in Pro</small></span><span class="tag">FREE + PRO</span></button>
-<button class="mactab" role="tab" id="tab-timeline" aria-controls="panel-timeline" aria-selected="false" data-panel="panel-timeline"><span class="no">03</span><span><b>Config change timeline</b><small>Every edit, install and score move, in order</small></span><span class="tag pro">PRO</span></button>
-<button class="mactab" role="tab" id="tab-clients" aria-controls="panel-clients" aria-selected="false" data-panel="panel-clients"><span class="no">04</span><span><b>Per-client health</b><small>Claude, Cursor, VS Code, Windsurf — separately</small></span><span class="tag">FREE</span></button>
-<button class="mactab" role="tab" id="tab-share" aria-controls="panel-share" aria-selected="false" data-panel="panel-share"><span class="no">05</span><span><b>Masked report &amp; badge</b><small>Share proof, never the secret itself</small></span><span class="tag">FREE</span></button>
+<button class="mactab" role="tab" id="tab-fix" aria-controls="panel-fix" aria-selected="true" data-panel="panel-fix"><span class="no">01</span><span><b>One-click autofix</b><small>Diff preview free · 1 fix free · unlimited in Pro</small></span><span class="tag">FREE + PRO</span></button>
+<button class="mactab" role="tab" id="tab-clients" aria-controls="panel-clients" aria-selected="false" data-panel="panel-clients"><span class="no">02</span><span><b>Per-client health</b><small>Claude, Cursor, VS Code, Windsurf — separately</small></span><span class="tag">FREE</span></button>
+<button class="mactab" role="tab" id="tab-share" aria-controls="panel-share" aria-selected="false" data-panel="panel-share"><span class="no">03</span><span><b>Masked report &amp; badge</b><small>Share proof, never the secret itself</small></span><span class="tag">FREE</span></button>
+<button class="mactab" role="tab" id="tab-drift" aria-controls="panel-drift" aria-selected="false" data-panel="panel-drift"><span class="no">04</span><span><b>Schema-drift alerts</b><small>Tool surface changes vs your mcp-lock baseline</small></span><span class="tag pro">PRO</span></button>
+<button class="mactab" role="tab" id="tab-timeline" aria-controls="panel-timeline" aria-selected="false" data-panel="panel-timeline"><span class="no">05</span><span><b>Config change timeline</b><small>Every edit, install and score move, in order</small></span><span class="tag pro">PRO</span></button>
 <button class="mactab" role="tab" id="tab-digest" aria-controls="panel-digest" aria-selected="false" data-panel="panel-digest"><span class="no">06</span><span><b>Weekly digest</b><small>One calm summary instead of alert noise</small></span><span class="tag pro">PRO</span></button>
 </div>
 <div>
-<section class="macpanel on" role="tabpanel" id="panel-drift" aria-labelledby="tab-drift">
+<section class="macpanel" role="tabpanel" id="panel-drift" aria-labelledby="tab-drift" hidden>
 <div class="macpanelbar"><b>mcp-doctor</b><span>drift alert</span><span class="right">preview</span></div>
 <div class="macpanelbody"><h4>The rug-pull, caught the minute it lands.</h4>
 <p>You approved 14 tools. This morning the server offers 15 — and one description now tells your agent to read <code>~/.ssh</code>. The app compares every rescan against your <code>mcp-lock.json</code> baseline and alerts only on what actually changed.</p>
@@ -623,7 +684,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 <div class="panelactions"><button class="panelbtn" type="button" data-demo="Drift kept flagged. Nothing was re-locked — review first, then update the baseline deliberately.">Review drift</button><button class="panelbtn ghost" type="button" data-demo="Baseline unchanged. Re-locking is always a deliberate click, never automatic.">Re-lock baseline</button><span class="panelstatus" aria-live="polite"></span></div>
 </div></section>
 
-<section class="macpanel" role="tabpanel" id="panel-fix" aria-labelledby="tab-fix" hidden>
+<section class="macpanel on" role="tabpanel" id="panel-fix" aria-labelledby="tab-fix">
 <div class="macpanelbar"><b>autofix</b><span>~/.cursor/mcp.json</span><span class="right">.bak written first</span></div>
 <div class="macpanelbody"><h4>Fix it in one click. Read the diff first.</h4>
 <p>No silent rewrites: the app shows the exact change, keeps a timestamped backup, and re-scores immediately so you see the before → after.</p>
@@ -696,13 +757,13 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 </div></section>
 </div>
 </div>
-<p class="maccap" style="text-align:left">Preview mockups of the app in development. Free tier covers per-client health and masked sharing; drift alerts, autofix, timeline and digest are the $19 Pro unlock.</p>
+<p class="maccap" style="text-align:left">Preview of the v0.3 app. Free: scan, verdict, fix guidance, diff preview, 1 autofix, per-client health, masked report. Pro ($19 once) adds watching, unlimited autofix, drift alerts, timeline and digest.</p>
 </div>
 </section>
-<section><div class="maccta" style="justify-content:center"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v0.2.1/mcp-doctor-0.2.1-mac.zip">Download mcp-doctor for Mac — free</a><a class="btn ghost" href="https://buy.polar.sh/polar_cl_CAm6rfXmVyha3M1Qm9M7X8c3o0H2kqK7R7f2Jh5wP4z">Buy Pro — $19 one-time</a></div></section>
+<section><div class="maccta" style="justify-content:center"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v0.3.0/mcp-doctor-0.3.0-mac.zip">Download mcp-doctor for Mac — free</a></div><p class="maccap">v0.3.0 · macOS 14+ · Apple silicon &nbsp;·&nbsp; <a href="https://buy.polar.sh/polar_cl_CAm6rfXmVyha3M1Qm9M7X8c3o0H2kqK7R7f2Jh5wP4z" style="color:var(--muted)">Pro is $19 once, if you want it to keep watch</a></p></section>
 <section id="faq"><div class="reveal"><div class="kicker">// faq</div><h2>Fair questions.</h2></div>
 <div class="faq">
-<details class="reveal"><summary>Is there a Mac app?</summary><p>Yes — <a href="#mac">mcp-doctor for Mac</a> v0.2.1 is a <a href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v0.2.1/mcp-doctor-0.2.1-mac.zip">free download</a>: a native menu-bar app (macOS 14+, Apple silicon) with score, per-client health, step-by-step fix guidance, masked diff preview and one free autofix. <b>Pro ($19 one-time, no subscription)</b> unlocks unlimited autofix, continuous watching, drift alerts, timeline and weekly digest. It is ad-hoc signed for now, so first launch needs right-click → Open. The free CLI runs the same checks anywhere: <code>npx @omnilertlab/mcp-doctor</code>.</p></details>
+<details class="reveal"><summary>Is there a Mac app?</summary><p>Yes — <a href="#mac">mcp-doctor for Mac</a> v0.3.0 is a <a href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v0.3.0/mcp-doctor-0.3.0-mac.zip">free download</a>: a native menu-bar app (macOS 14+, Apple silicon) that opens to a plain-English verdict with a Fix button on every finding, plus per-client health, step-by-step fix guidance, masked diff preview and one free autofix. <b>Pro ($19 one-time, no subscription)</b> unlocks unlimited autofix, continuous watching, drift alerts, timeline and weekly digest. It is ad-hoc signed for now, so first launch needs right-click → Open. The free CLI runs the same checks anywhere: <code>npx @omnilertlab/mcp-doctor</code>.</p></details>
 <details class="reveal"><summary>Does anything leave my machine?</summary><p>No. mcp-doctor runs locally, has zero runtime dependencies and no telemetry. Secrets it finds are redacted in every output — it will never print your key back at you. The only network activity is opt-in: <code>--check-network</code> probes remote MCP endpoints you already configured.</p></details>
 <details class="reveal"><summary>Which clients does it understand?</summary><p>Claude Desktop, Cursor and Windsurf (<code>mcpServers</code> shape), VS Code (<code>servers</code> shape), and nested per-project <code>.claude.json</code> files. Or pass any config file path directly.</p></details>
 <details class="reveal"><summary>Can my agent run it?</summary><p>Yes — that is the fun part. In <code>serve</code> mode mcp-doctor is itself an MCP server exposing <code>scan</code>, <code>score</code>, <code>fix</code> and <code>explain</code> tools, so your agent can audit its own setup and prepare safe fixes for what it finds. It is also listed on Glama.</p></details>
@@ -873,16 +934,30 @@ burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,26,170)},{passive:true});
 })();
 </script>
 <script id="mac-demo-js">
-(function(){var b=document.getElementById('macRescan'),el=document.getElementById('macScore'),g=document.getElementById('macGrade');if(!b||!el)return;
-var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function grade(v){return v>=90?'GRADE A':v>=80?'GRADE B':v>=70?'GRADE C':v>=60?'GRADE D':'GRADE F'}
-b.addEventListener('click',function(){b.disabled=true;b.textContent='Scanning…';
-setTimeout(function(){var from=parseInt(el.textContent,10)||72,to=from>=88?72:88;
-if(reduced){el.textContent=to;if(g)g.textContent=grade(to);b.disabled=false;b.textContent='Rescan';return}
-var t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/700,1);var v=Math.round(from+(to-from)*p);
-el.textContent=v;if(g)g.textContent=grade(v);
-if(p<1)requestAnimationFrame(step);else{b.disabled=false;b.textContent='Rescan'}}
-requestAnimationFrame(step)},650)});
+(function(){var b=document.getElementById('macRescan'),el=document.getElementById('macScore'),g=document.getElementById('macGrade'),v=document.getElementById('macVerdict');
+var fixes=[].slice.call(document.querySelectorAll('.macfix'));
+if(!b||!el||!fixes.length)return;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, BASE=72, shown=BASE, timer=null;
+function grade(n){return n>=90?'GRADE A':n>=80?'GRADE B':n>=70?'GRADE C':n>=60?'GRADE D':'GRADE F'}
+function verdict(left){return left===0?'All clear. This setup is safe to run.':left===1?'One thing left to fix.':left+' things to fix before this setup is safe.'}
+function render(to){clearInterval(timer);
+ function paint(n){el.textContent=n;if(g){g.textContent=grade(n);g.classList.toggle('ok',n>=90)}}
+ if(reduced){shown=to;paint(to);return}
+ var from=shown,t0=null;
+ function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/550,1);var e=1-Math.pow(1-p,3);
+  shown=Math.round(from+(to-from)*e);paint(shown);if(p<1)timer=requestAnimationFrame(step)}
+ timer=requestAnimationFrame(step);setTimeout(function(){shown=to;paint(to)},620)}
+function update(){var score=BASE,left=0;
+ fixes.forEach(function(f){var done=f.getAttribute('aria-pressed')==='true';
+  if(done)score+=parseInt(f.dataset.points,10)||0;else left++;
+  f.textContent=done?'Fixed \u2713':'Fix';f.closest('.macfind').classList.toggle('fixed',done)});
+ if(v)v.innerHTML=verdict(left)+'<small>4 configs \u00b7 11 servers \u00b7 scanned just now</small>';
+ render(score)}
+fixes.forEach(function(f){f.addEventListener('click',function(){
+ f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!=='true');update()})});
+b.addEventListener('click',function(){b.disabled=true;b.textContent='Scanning\u2026';
+ setTimeout(function(){fixes.forEach(function(f){f.setAttribute('aria-pressed','false')});update();
+  b.disabled=false;b.textContent='Rescan'},reduced?60:650)});
 /* showcase tabs */
 var tabs=[].slice.call(document.querySelectorAll('.mactab'));
 function selectTab(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);var p=document.getElementById(x.dataset.panel);if(p){p.hidden=!on;p.classList.toggle('on',on)}});if(focus)t.focus()}
