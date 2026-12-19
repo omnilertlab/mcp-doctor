@@ -9,6 +9,7 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
 <a href="https://www.npmjs.com/package/@omnilertlab/mcp-doctor"><img src="https://img.shields.io/npm/v/%40omnilertlab%2Fmcp-doctor.svg" alt="npm"></a>
 <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor"><img src="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg" alt="Glama"></a>
+<a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.omnilertlab%2Fmcp-doctor/versions/latest"><img src="https://img.shields.io/badge/MCP%20Registry-io.github.omnilertlab%2Fmcp--doctor-blue.svg" alt="Official MCP Registry"></a>
 </p>
 <p>
 <a href="#quick-start">Quick start</a> ·
