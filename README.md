@@ -6,6 +6,7 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](package.json)
 [![stars](https://img.shields.io/github/stars/omnilertlab/mcp-doctor?style=social)](https://github.com/omnilertlab/mcp-doctor)
+[![omnilertlab/mcp-doctor MCP server](https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg)](https://glama.ai/mcp/servers/omnilertlab/mcp-doctor)
 
 **Your MCP config is probably leaking a key and giving an agent root. Find out in 10 seconds.**
 
