@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="mcp-doctor — security scanner for MCP configurations" width="100%"></p>
+<p align="center"><img src="assets/logo.svg" alt="mcp-doctor logo" width="96" height="96"></p>
 
 <h1 align="center">mcp-doctor</h1>
 
@@ -7,11 +7,9 @@ Find leaked secrets, dangerous permissions, tool poisoning and schema drift<br>
 in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you.</p>
 
 <p align="center">
-[![CI](https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](package.json)
-[![stars](https://img.shields.io/github/stars/omnilertlab/mcp-doctor?style=social)](https://github.com/omnilertlab/mcp-doctor)
-[![omnilertlab/mcp-doctor MCP server](https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg)](https://glama.ai/mcp/servers/omnilertlab/mcp-doctor)
+  <a href="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor"><img alt="Glama listing" src="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg"></a>
 </p>
 
 <p align="center">
