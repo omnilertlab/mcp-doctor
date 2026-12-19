@@ -12,35 +12,14 @@
 <meta property="og:image" content="https://mcp-doctor.omnilert.tech/logo.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="mcp-doctor — Is your MCP config leaking?">
 <meta name="twitter:description" content="Audit Claude, Cursor, VS Code and Windsurf MCP configs for leaked secrets, dangerous permissions, tool poisoning and schema drift. Local, private, free.">
 <meta name="author" content="OmniLertLab"><meta name="theme-color" content="#07090c"><meta name="color-scheme" content="dark"><meta name="referrer" content="strict-origin-when-cross-origin">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mcp-doctor","applicationCategory":"SecurityApplication","operatingSystem":"macOS, Linux, Windows","description":"Local security scanner for MCP configurations in Claude, Cursor, VS Code and Windsurf.","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/omnilertlab/mcp-doctor"}
-/* animated star CTA: burst on click (never blocks navigation) + sticky reminder */
-document.querySelectorAll('.btn.star').forEach(b=>b.addEventListener('click',()=>{
- if(reduced)return;
- for(let i=0;i<10;i++){const sp=document.createElement('span');sp.className='burst';sp.textContent='★';
-  const a=i/10*Math.PI*2;sp.style.setProperty('--bx',Math.cos(a)*64+'px');sp.style.setProperty('--by',Math.sin(a)*44+'px');
-  b.appendChild(sp);setTimeout(()=>sp.remove(),750)}}));
-const starBar=document.getElementById('starBar');
-let starDismissed=false;try{starDismissed=localStorage.getItem('md-starbar')==='1'}catch(e){}
-if(!starDismissed){starBar.hidden=false;
- const onScroll=()=>starBar.classList.toggle('show',scrollY>720);
- addEventListener('scroll',onScroll,{passive:true});onScroll();
- document.getElementById('starBarX').onclick=()=>{starBar.classList.remove('show');
-  try{localStorage.setItem('md-starbar','1')}catch(e){}
-  setTimeout(()=>starBar.hidden=true,reduced?0:460)}}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mcp-doctor","applicationCategory":"SecurityApplication","operatingSystem":"macOS, Linux, Windows","description":"Local security scanner for MCP configurations in Claude, Cursor, VS Code and Windsurf.","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/omnilertlab/mcp-doctor"}</script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <style>
 :root{--bg:#07090c;--panel:#0c1016;--panel2:#0f141c;--line:#2b3a4a;--text:#ffffff;--muted:#c3cedb;--green:#34d399;--red:#fca5a5;--amber:#fcd34d;--blue:#bfdbfe;--ease:cubic-bezier(.23,1,.32,1)}
 a{color:#ffffff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 ::selection{background:rgba(52,211,153,.35)}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--blue));z-index:60}
-.bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:
- radial-gradient(900px 460px at 50% -12%,rgba(52,211,153,.16),transparent 62%),
- radial-gradient(700px 380px at 92% 8%,rgba(248,113,113,.09),transparent 60%),
- radial-gradient(700px 500px at 4% 70%,rgba(96,165,250,.08),transparent 60%)}
-.bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 55% at 50% 0%,#000,transparent)}
-#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(52,211,153,.07),transparent 65%);transform:translate(-50%,-50%);left:50%;top:20%}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60}
 .wrap{max-width:1120px;margin:auto;padding:0 24px;position:relative;z-index:1}
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px) saturate(1.4);background:rgba(7,9,12,.86);border-bottom:1px solid var(--line);transition:background .3s,box-shadow .3s}
 nav.scrolled{background:rgba(7,9,12,.96);box-shadow:0 14px 44px rgba(0,0,0,.5)}
@@ -51,8 +30,8 @@ nav.scrolled{background:rgba(7,9,12,.96);box-shadow:0 14px 44px rgba(0,0,0,.5)}
 .links a:nth-child(1){animation-delay:.05s}.links a:nth-child(2){animation-delay:.1s}.links a:nth-child(3){animation-delay:.15s}.links a:nth-child(4){animation-delay:.2s}.links a:nth-child(5){animation-delay:.25s}.links a:nth-child(6){animation-delay:.3s}.links a:nth-child(7){animation-delay:.35s}
 @keyframes navIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 .links a:visited{color:#ffffff}
-.links a:not(.btn):before{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(52,211,153,.22));transform:scale(.6);opacity:0;transition:transform .3s var(--ease),opacity .25s;z-index:-1}
-.links a:not(.btn):after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--green),#ffffff);transform:scaleX(0);transform-origin:left;transition:transform .32s var(--ease)}
+.links a:not(.btn):before{content:"";position:absolute;inset:0;border-radius:999px;transform:scale(.6);opacity:0;transition:transform .3s var(--ease),opacity .25s;z-index:-1}
+.links a:not(.btn):after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .32s var(--ease)}
 .links a:not(.btn):hover,.links a:not(.btn):focus-visible{color:#ffffff;transform:translateY(-2px)}
 .links a:not(.btn):hover:before,.links a:not(.btn):focus-visible:before{transform:scale(1);opacity:1}
 .links a:not(.btn):hover:after,.links a:not(.btn):focus-visible:after{transform:scaleX(1)}
@@ -66,7 +45,7 @@ nav.scrolled{background:rgba(7,9,12,.96);box-shadow:0 14px 44px rgba(0,0,0,.5)}
 .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:999px;padding:7px 16px;color:var(--muted);font-size:13px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.25;transform:scale(.8)}}
 h1{font-size:clamp(44px,7.4vw,82px);line-height:1.0;letter-spacing:-.045em;margin:28px 0 20px;font-weight:850}
-h1 .leak{background:linear-gradient(92deg,var(--red),var(--amber),var(--red));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;}
+h1 .leak{background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;}
 @keyframes shine{to{background-position:220% 0}}
 .sub{color:var(--muted);max-width:680px;margin:0 auto 34px;font-size:19px}.sub b{color:var(--text);font-weight:650}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -85,8 +64,7 @@ h1 .leak{background:linear-gradient(92deg,var(--red),var(--amber),var(--red));ba
 .red{color:var(--red)}.amber{color:var(--amber)}.green{color:var(--green)}.muted{color:var(--muted)}.blue{color:var(--blue)}
 .caret{display:inline-block;width:8px;height:16px;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .clients{margin-top:64px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.marquee{margin-top:18px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.track{display:flex;gap:14px;width:max-content}.marquee.on .track{animation:scroll 26s linear infinite}.marquee:hover .track{animation-play-state:paused}
+.marquee{margin-top:18px;overflow:hidden;gap:14px;width:max-content}.marquee.on .track{animation:scroll 26s linear infinite}.marquee:hover .track{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 22px;font-weight:650;font-size:15px;white-space:nowrap;color:var(--text)}
 section{padding:84px 0 8px}
@@ -94,8 +72,8 @@ section{padding:84px 0 8px}
 h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.035em;line-height:1.08;margin:12px 0 14px;font-weight:820}
 .lede{color:var(--muted);max-width:660px;font-size:17px;margin:0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.card{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:26px;overflow:hidden;transition:transform .25s var(--ease),border-color .25s}
-.card:before{content:"";position:absolute;inset:0;background:radial-gradient(320px 200px at var(--mx,50%) var(--my,0%),rgba(52,211,153,.10),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card{position:relative;border:1px solid var(--line);border-radius:18px;padding:26px;overflow:hidden;transition:transform .25s var(--ease),border-color .25s}
+.card:before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .25s;pointer-events:none}
 .card:hover{transform:translateY(-5px);border-color:#34465a}.card:hover:before{opacity:1}
 .card h3{margin:14px 0 8px;font-size:18px}.card p{color:var(--muted);margin:0;font-size:15px}
 .card code{font:13px ui-monospace,monospace;color:var(--amber);background:rgba(251,191,36,.08);padding:1px 6px;border-radius:6px}
@@ -139,9 +117,7 @@ summary{cursor:pointer;padding:20px 0;font-weight:700;list-style:none;display:fl
 summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--green);font-size:22px;line-height:1;transition:transform .25s}
 details[open] summary:after{transform:rotate(45deg)}
 details p{color:var(--muted);margin:0 0 22px;max-width:760px}
-.bigcta{margin:96px 0 0;text-align:center;border:1px solid var(--line);border-radius:26px;padding:70px 28px;position:relative;overflow:hidden;background:radial-gradient(640px 300px at 50% -20%,rgba(52,211,153,.18),transparent 65%),var(--panel)}
-.bigcta h2{margin-top:0}.bigcta .lede{margin:0 auto 32px}
-footer{padding:44px 0 64px;margin-top:84px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px}
+.bigcta{margin:96px 0 0;text-align:center;border:1px solid var(--line);border-radius:26px;padding:70px 28px;position:relative;overflow:hidden;margin-top:84px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px}
 footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -192,8 +168,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 760px}
 .copy,.filter,.tab,.replay{min-height:44px}
 summary{min-height:56px;align-items:center}
 footer .cols a{padding:6px 0}
-.btn.star{background:linear-gradient(110deg,#34d399,#6ee7b7 55%,#34d399);overflow:hidden}
-.btn.star:before{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-160%) skewX(-18deg);animation:starShine 3.2s ease-in-out infinite;pointer-events:none}
+.btn.star{overflow:hidden}
+.btn.star:before{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;transform:translateX(-160%) skewX(-18deg);animation:starShine 3.2s ease-in-out infinite;pointer-events:none}
 @keyframes starShine{0%,55%{transform:translateX(-160%) skewX(-18deg)}85%,100%{transform:translateX(320%) skewX(-18deg)}}
 .btn.star:after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid rgba(52,211,153,.7);opacity:0;animation:starPulse 2.4s ease-out infinite;pointer-events:none}
 @keyframes starPulse{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.12,1.35);opacity:0}}
@@ -211,10 +187,8 @@ footer .cols a{padding:6px 0}
 #starBarX{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font-size:20px;cursor:pointer}
 #starBarX:hover{color:#fff;border-color:#3a4a5c}
 @media(max-width:840px){
- #glow{display:none}
- nav{backdrop-filter:none;background:rgba(7,9,12,.94)}
- .bg:after{display:none}
- .wrap{padding:0 18px}.navin{padding:10px 18px}
+  nav{backdrop-filter:none;background:rgba(7,9,12,.94)}
+  .wrap{padding:0 18px}.navin{padding:10px 18px}
  .hero{padding:52px 0 28px}
  .sub{font-size:17.5px}
  .cta{flex-direction:column;align-items:stretch;max-width:420px;margin:auto}
@@ -235,9 +209,48 @@ footer .cols a{padding:6px 0}
  footer{padding-bottom:120px}
 }
 @media(prefers-reduced-motion:reduce){#starBar{transition:none}}
+
+/* anti-slop polish: flat, quiet, line-icon system */
+.bg,#progress{background:var(--green)}
+nav{backdrop-filter:none;background:rgba(7,9,12,.96)}
+.links a:not(.btn):before,.links a:not(.btn):after{background:none}
+.links a:not(.btn):hover,.links a:not(.btn):focus-visible{transform:none;color:var(--green)}
+.hero{text-align:left;padding:76px 0 32px;max-width:920px}
+h1{font-size:clamp(42px,6.4vw,72px)}
+h1 .leak{background:none;color:var(--red);-webkit-text-fill-color:var(--red);text-decoration:underline;text-decoration-color:rgba(248,113,113,.55);text-decoration-thickness:3px;text-underline-offset:8px}
+.sub{margin:0 0 30px}
+.cta{justify-content:flex-start}
+.cmd{margin:26px 0 0}
+.badges{display:none}
+.stats{justify-content:flex-start;margin:38px 0 0;max-width:none;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.stat{flex:0 1 auto;padding:18px 34px 4px 0;text-align:left;border-right:0}
+.stat b{font-size:26px}.stat b span{font-size:inherit;color:inherit}
+.term{margin:44px 0 0;box-shadow:none;border-radius:14px}
+.clients{text-align:left;margin-top:44px}
+.marquee{mask-image:none;overflow:visible}
+.track{flex-wrap:wrap;width:auto;max-width:100%}.marquee{max-width:100%}.chip{white-space:normal}.tablewrap{max-width:100%}
+.marquee.on .track{animation:none}
+.chip{border-radius:8px;padding:7px 14px;font-size:14px;background:none}
+.card{background:var(--panel);border-radius:14px}
+.card:before{display:none}
+.card:hover{transform:none;border-color:#34465a}
+.icon{line-height:0;color:var(--green)}
+.icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card[data-sev="critical"] .icon{color:var(--red)}
+.card[data-sev="high"] .icon{color:var(--amber)}
+.card[data-sev="medium"] .icon{color:var(--blue)}
+.step,.tabs,details,.finding,.privacy{border-radius:14px}
+.bigcta{background:var(--panel);border-radius:18px;text-align:left;padding:56px 44px}
+.bigcta .lede{margin:0 0 30px}
+.btn{border-radius:10px;box-shadow:none}
+.btn:hover{transform:none;box-shadow:none}
+.btn.star{background:var(--green)}
+.btn.star:before,.btn.star:after{display:none}
+.filter,.badge,.sev,.grade,.tab{border-radius:8px}
+@media(max-width:840px){.hero{padding:48px 0 24px}.cta{align-items:stretch;max-width:none;margin:0}.stats{display:flex;gap:8px 0}.stat{flex:1 1 33%;padding-right:12px;border-bottom:0}.stat:last-child{grid-column:auto}.bigcta{padding:44px 24px}}
 </style></head><body>
 <a class="skip" href="#checks">Skip to content</a>
-<div id="progress"></div><div class="bg"></div><div id="glow"></div>
+<div id="progress"></div>
 <nav><div class="navin">
 <a class="logo" href="#"><img src="logo.svg" alt="" width="30" height="30" style="border-radius:8px;margin-right:8px">mcp<b>-doctor</b></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">Menu</button>
@@ -273,19 +286,19 @@ footer .cols a{padding:6px 0}
 <div class="filters" role="group" aria-label="Filter checks by severity">
 <button class="filter on" data-f="all">All checks</button><button class="filter" data-f="critical">Critical</button><button class="filter" data-f="high">High</button><button class="filter" data-f="medium">Medium</button></div>
 <div class="grid" id="checkGrid">
-<div class="card reveal" data-sev="critical"><span class="sev c">CRITICAL</span><div class="icon">🔑</div><h3>Leaked secrets</h3><p>API keys, GitHub / AWS / Slack / Google tokens, JWTs and private keys sitting in plain text — <b>always redacted</b> in output, with rotation advice.</p></div>
-<div class="card reveal" data-sev="critical"><span class="sev c">CRITICAL</span><div class="icon">💥</div><h3>Dangerous tools</h3><p>Shell access, <code>sudo</code>, filesystem at root, <code>curl | sh</code>, <code>rm -rf</code>, <code>--privileged</code>, TLS verification off. A prompt injection becomes remote code execution.</p></div>
-<div class="card reveal" data-sev="high"><span class="sev h">HIGH</span><div class="icon">🧪</div><h3>Tool poisoning</h3><p>Hidden instructions, prompt injection, secret-exfiltration prompts, tool shadowing and invisible / bidi unicode buried in tool descriptions.</p></div>
-<div class="card reveal" data-sev="high"><span class="sev h">HIGH</span><div class="icon">📦</div><h3>Supply chain</h3><p><code>npx -y &lt;unpinned&gt;</code> auto-installing whatever ships today, every launch, with your privileges. Pin it or lose it.</p></div>
-<div class="card reveal" data-sev="medium"><span class="sev m">MEDIUM</span><div class="icon">💀</div><h3>Dead servers</h3><p>Missing binaries, broken scripts and unreachable remote endpoints quietly rotting in your config.</p></div>
-<div class="card reveal" data-sev="high"><span class="sev h">HIGH</span><div class="icon">🔀</div><h3>Schema drift</h3><p>Tool-surface changes against an mcp-lock baseline. The server you approved yesterday is not always the server running today — this is the rug-pull detector.</p></div>
+<div class="card reveal" data-sev="critical"><span class="sev c">CRITICAL</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l3 3M13.8 9.2l2.2 2.2"/></svg></div><h3>Leaked secrets</h3><p>API keys, GitHub / AWS / Slack / Google tokens, JWTs and private keys sitting in plain text — <b>always redacted</b> in output, with rotation advice.</p></div>
+<div class="card reveal" data-sev="critical"><span class="sev c">CRITICAL</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 9 9l3 4 3-8 2 6 3-2-3 11z"/><path d="M4 20h16"/></svg></div><h3>Dangerous tools</h3><p>Shell access, <code>sudo</code>, filesystem at root, <code>curl | sh</code>, <code>rm -rf</code>, <code>--privileged</code>, TLS verification off. A prompt injection becomes remote code execution.</p></div>
+<div class="card reveal" data-sev="high"><span class="sev h">HIGH</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v5.5L5.8 18a2 2 0 0 0 1.8 3h8.8a2 2 0 0 0 1.8-3L13 8.5V3"/><path d="M8.5 14h7"/></svg></div><h3>Tool poisoning</h3><p>Hidden instructions, prompt injection, secret-exfiltration prompts, tool shadowing and invisible / bidi unicode buried in tool descriptions.</p></div>
+<div class="card reveal" data-sev="high"><span class="sev h">HIGH</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div><h3>Supply chain</h3><p><code>npx -y &lt;unpinned&gt;</code> auto-installing whatever ships today, every launch, with your privileges. Pin it or lose it.</p></div>
+<div class="card reveal" data-sev="medium"><span class="sev m">MEDIUM</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></div><h3>Dead servers</h3><p>Missing binaries, broken scripts and unreachable remote endpoints quietly rotting in your config.</p></div>
+<div class="card reveal" data-sev="high"><span class="sev h">HIGH</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 5-6 3-9.5 5.5"/></svg></div><h3>Schema drift</h3><p>Tool-surface changes against an mcp-lock baseline. The server you approved yesterday is not always the server running today — this is the rug-pull detector.</p></div>
 </div></section>
 
 <section id="anatomy"><div class="reveal"><div class="kicker">// anatomy of a finding</div>
 <h2>Not just “bad”.<br>Exactly what, and the fix.</h2>
 <p class="lede">Every finding names the server, shows redacted evidence, explains the risk in plain language, and tells you the one change that closes it.</p></div>
 <div class="anatomy">
-<div class="finding reveal" aria-label="Example finding"><span class="red">🔴 CRITICAL</span>  shell — API key hard-coded in env
+<div class="finding reveal" aria-label="Example finding"><span class="red">● CRITICAL</span>  shell — API key hard-coded in env
    evidence:  <span class="amber">sk-e••••••••ef</span>  <span class="muted">(redacted)</span>
    risk:      anyone with this config file
               owns the key — and configs sync,
@@ -299,7 +312,7 @@ footer .cols a{padding:6px 0}
 <li><span class="tick">3</span><span><b>The exact fix</b> — a concrete change, not “consider improving security”</span></li>
 <li><span class="tick">4</span><span><b>Re-run to verify</b> — the score only climbs when the finding is actually gone</span></li>
 </ul></div></div>
-<div class="privacy reveal"><div class="icon">🔒</div><div>
+<div class="privacy reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4"/></svg></div><div>
 <h3>Private by architecture, not by promise</h3>
 <p>mcp-doctor reads config files on your machine and prints a report on your machine. Zero runtime dependencies, no account, no telemetry, no upload. The only network activity is the opt-in <code>--check-network</code> probe of remote servers you already configured.</p>
 </div></div></section>
@@ -380,15 +393,15 @@ footer .cols a{padding:6px 0}
 <tr><td>Spots poisoned descriptions</td><td>Invisible unicode is, well, invisible</td><td>Flags injection &amp; bidi tricks</td></tr>
 <tr><td>Knows what changed</td><td>You approved it once, months ago</td><td>mcp-lock drift detection</td></tr>
 <tr><td>Blocks the next bad config</td><td>Willpower</td><td>CI exit codes</td></tr>
-<tr><td>Leaks your keys while checking</td><td>Copy-pasting into a web tool 😬</td><td>100% local, redacted output</td></tr>
+<tr><td>Leaks your keys while checking</td><td>Copy-pasting into a web tool</td><td>100% local, redacted output</td></tr>
 </tbody></table></div></section>
 
 <section id="who"><div class="reveal"><div class="kicker">// who it is for</div>
 <h2>If an agent can call it,<br>you should audit it.</h2></div>
 <div class="personas">
-<div class="card reveal"><div class="icon">🧑‍💻</div><h3>Developers with a growing config</h3><p>You added servers one tutorial at a time. mcp-doctor shows which ones can read your disk, run shell commands, or leak a key — before a prompt injection finds out.</p></div>
-<div class="card reveal"><div class="icon">👥</div><h3>Teams sharing MCP setups</h3><p>Commit the lockfile, gate CI with <code>--fail-on</code>, and a dangerous config gets blocked in review instead of landing on every laptop.</p></div>
-<div class="card reveal"><div class="icon">🤖</div><h3>Agents auditing themselves</h3><p>In <code>serve</code> mode your agent calls <code>scan</code>, <code>score</code>, <code>fix</code> and <code>explain</code> on its own setup — read-only, local, and listed on Glama.</p></div>
+<div class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="m8 9-2.5 2L8 13M16 9l2.5 2L16 13M9 20h6"/></svg></div><h3>Developers with a growing config</h3><p>You added servers one tutorial at a time. mcp-doctor shows which ones can read your disk, run shell commands, or leak a key — before a prompt injection finds out.</p></div>
+<div class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.8-3 2.8-4.5 5.5-4.5s4.7 1.5 5.5 4.5M16 5.8a3.2 3.2 0 0 1 0 5.6M17.8 15.3c1.4.7 2.3 2 2.7 4.2"/></svg></div><h3>Teams sharing MCP setups</h3><p>Commit the lockfile, gate CI with <code>--fail-on</code>, and a dangerous config gets blocked in review instead of landing on every laptop.</p></div>
+<div class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="10.5" rx="2.5"/><path d="M12 8V4.5M12 4.5h.01"/><circle cx="9" cy="13" r=".6"/><circle cx="15" cy="13" r=".6"/><path d="M9.5 16.2h5"/></svg></div><h3>Agents auditing themselves</h3><p>In <code>serve</code> mode your agent calls <code>scan</code>, <code>score</code>, <code>fix</code> and <code>explain</code> on its own setup — read-only, local, and listed on Glama.</p></div>
 </div></section>
 
 <section id="autofix"><div class="reveal"><div class="kicker">// new in 0.3.0</div><h2>It doesn&rsquo;t just report. It repairs.</h2><p><code>mcp-doctor fix</code> moves secrets out of your config into <code>${VAR}</code> references, drops <code>sudo</code> and blanket-permission flags, scopes a filesystem server pointed at <code>/</code>, upgrades HTTP remotes to HTTPS — and shows your score before &rarr; after. Dry-run by default, <code>.bak</code> backup kept. Plus SARIF for GitHub code scanning, Markdown/HTML reports, a score badge for your README, score-diff, watch mode and <code>explain</code> for every rule.</p></div></section>
@@ -410,7 +423,7 @@ footer .cols a{padding:6px 0}
 </div>
 
 </main>
-<footer><div><span style="color:var(--text);font-weight:800">🩺 mcp-doctor</span><br>MIT licensed · built by OmniLertLab<br>Local, private, free.</div>
+<footer><div><span style="color:var(--text);font-weight:800;display:inline-flex;align-items:center;gap:8px"><img src="logo.svg" alt="" width="22" height="22" style="border-radius:6px">mcp-doctor</span><br>MIT licensed · built by OmniLertLab<br>Local, private, free.</div>
 <div class="cols">
 <div><h3>Product</h3><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#score">Score</a><a href="#usage">Usage</a></div>
 <div><h3>Project</h3><a href="https://github.com/omnilertlab/mcp-doctor">GitHub ★</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a><a href="#faq">FAQ</a></div>
@@ -421,25 +434,24 @@ footer .cols a{padding:6px 0}
 <script>
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* marquee: duplicate track for seamless loop */
-const track=document.getElementById('track');track.innerHTML+=track.innerHTML;
-new IntersectionObserver((es,o)=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting&&!reduced)})).observe(track.parentElement);
+/* clients: static row, no marquee */
 /* copy buttons */
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());b.textContent='copied ✓';setTimeout(()=>b.textContent='copy',1600)});
 /* terminal */
 const lines=[
 ['$ node dist/index.js',''],
 ['',''],
-['🩺 mcp-doctor — MCP config health check',''],
+['mcp-doctor — MCP config health check',''],
 ['   files: 4 · servers: 11','muted'],
 ['',''],
-['🔴 CRITICAL  filesystem — exposes your whole disk','red'],
+['● CRITICAL  filesystem — exposes your whole disk','red'],
 ['     fix: scope it to one project directory, never / or ~','muted'],
-['🔴 CRITICAL  shell — API key hard-coded in env (sk-e••••ef)','red'],
+['● CRITICAL  shell — API key hard-coded in env (sk-e••••ef)','red'],
 ['     fix: move it to your keychain and rotate the key','muted'],
-['🟠 HIGH      shell — runs as root via sudo','amber'],
-['🟠 HIGH      shell — agent has terminal access: injection = RCE','amber'],
-['🟡 MEDIUM    filesystem — unpinned package auto-installs on launch','amber'],
-['🟡 MEDIUM    gone — command not found, dead server','amber'],
+['● HIGH      shell — runs as root via sudo','amber'],
+['● HIGH      shell — agent has terminal access: injection = RCE','amber'],
+['● MEDIUM    filesystem — unpinned package auto-installs on launch','amber'],
+['● MEDIUM    gone — command not found, dead server','amber'],
 ['',''],
 ['Security score: 0/100  (grade F)','red'],
 ['Fix every finding, run again, watch it climb.','green']];
@@ -454,11 +466,9 @@ const termIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pl
 /* subtle terminal tilt */
 const card=document.getElementById('termCard');
 if(!reduced&&matchMedia('(pointer:fine)').matches){card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1100px) rotateY(${x*3}deg) rotateX(${-y*3}deg)`});card.addEventListener('mouseleave',()=>card.style.transform='')}
-/* card spotlight */
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')}));
 /* mouse glow + progress */
-const glow=document.getElementById('glow'),prog=document.getElementById('progress');
-if(matchMedia('(pointer:fine)').matches)addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+const prog=document.getElementById('progress');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';document.querySelector('nav').classList.toggle('scrolled',h.scrollTop>24)},{passive:true});
 /* tabs */
 const panes={};document.querySelectorAll('.pane').forEach(p=>panes[p.id]=p);
@@ -511,6 +521,21 @@ Object.keys(navMap).forEach(id=>{const el=document.getElementById(id);if(el)navI
 const toTop=document.getElementById('toTop');
 addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>900),{passive:true});
 toTop.onclick=()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+/* animated star CTA: burst on click (never blocks navigation) + sticky reminder */
+document.querySelectorAll('.btn.star').forEach(b=>b.addEventListener('click',()=>{
+ if(reduced)return;
+ for(let i=0;i<10;i++){const sp=document.createElement('span');sp.className='burst';sp.textContent='★';
+  const a=i/10*Math.PI*2;sp.style.setProperty('--bx',Math.cos(a)*64+'px');sp.style.setProperty('--by',Math.sin(a)*44+'px');
+  b.appendChild(sp);setTimeout(()=>sp.remove(),750)}}));
+const starBar=document.getElementById('starBar');
+let starDismissed=false;try{starDismissed=localStorage.getItem('md-starbar')==='1'}catch(e){}
+if(!starDismissed){starBar.hidden=false;
+ const onScroll=()=>starBar.classList.toggle('show',scrollY>720);
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ document.getElementById('starBarX').onclick=()=>{starBar.classList.remove('show');
+  try{localStorage.setItem('md-starbar','1')}catch(e){}
+  setTimeout(()=>starBar.hidden=true,reduced?0:460)}}
+
 /* tab arrow-key navigation */
 const tabBtns=[...document.querySelectorAll('.tab')];
 tabBtns.forEach((t,i)=>t.addEventListener('keydown',e=>{
