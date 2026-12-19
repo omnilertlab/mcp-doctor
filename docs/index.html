@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mcp-doctor — Is your MCP config leaking?</title><meta name="description" content="Security scanner for MCP configurations. Find leaked secrets, dangerous permissions, tool poisoning and schema drift in Claude, Cursor, VS Code and Windsurf.">
+<meta property="og:title" content="mcp-doctor"><meta property="og:description" content="Your MCP config is probably leaking a key. Find out in 10 seconds."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+<style>
+:root{--bg:#07090c;--panel:#0d1117;--line:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--green:#34d399;--red:#f87171;--amber:#fbbf24;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-system,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(800px 400px at 50% -10%,rgba(52,211,153,.14),transparent 60%),radial-gradient(600px 300px at 90% 10%,rgba(248,113,113,.08),transparent 60%);pointer-events:none}
+a{color:inherit}.wrap{max-width:1080px;margin:auto;padding:0 24px;position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:-.02em}.links{display:flex;gap:22px;color:var(--muted);font-size:14px}.links a{text-decoration:none}.links a:hover{color:#fff}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--green);color:#04120c;font-weight:700;text-decoration:none;transition:transform .16s var(--ease),opacity .16s}.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+.hero{text-align:center;padding:84px 0 56px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted);font-size:13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.04em;margin:26px 0 18px}h1 em{font-style:normal;color:var(--green)}
+.sub{color:var(--muted);max-width:640px;margin:0 auto 30px;font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cmd{margin:28px auto 0;max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;font-size:13px;display:flex;justify-content:space-between;gap:12px;text-align:left}
+.cmd button{background:none;border:0;color:var(--green);cursor:pointer;font:inherit}
+.term{margin:48px auto 0;max-width:860px;background:#0a0e13;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.termbar{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font:13px ui-monospace,monospace;display:flex;gap:8px;align-items:center}
+.tdot{width:11px;height:11px;border-radius:50%}.termbody{padding:22px;font:14px/1.75 ui-monospace,Menlo,monospace;min-height:320px;white-space:pre-wrap}
+.red{color:var(--red)}.amber{color:var(--amber)}.green{color:var(--green)}.muted{color:var(--muted)}
+.caret{display:inline-block;width:8px;height:16px;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+section{padding:72px 0;border-top:1px solid var(--line);margin-top:72px}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;margin:0 0 12px}.lede{color:var(--muted);max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .2s var(--ease),border-color .2s}.card:hover{transform:translateY(-4px);border-color:#374151}
+.card h3{margin:12px 0 8px}.card p{color:var(--muted);margin:0;font-size:15px}.icon{font-size:26px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.gauge{width:240px;height:240px;margin:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--red) 0deg,#1f2937 0deg);transition:background 1.2s var(--ease)}
+.gauge div{width:190px;height:190px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center}.gauge b{font-size:56px;line-height:1}.gauge span{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.reveal.in{opacity:1;transform:none}
+footer{padding:40px 0 60px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+@media(max-width:760px){.grid,.score{grid-template-columns:1fr}.links{display:none}.termbody{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body><div class="wrap">
+<nav><div class="logo">🩺 mcp-doctor</div><div class="links"><a href="#checks">Checks</a><a href="#score">Score</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama</a><a href="https://github.com/omnilertlab/mcp-doctor">GitHub ★</a></div></nav>
+<header class="hero"><span class="pill"><span class="dot"></span>Local · private · zero dependencies</span>
+<h1>Your MCP config is<br>probably <em>leaking a key.</em></h1>
+<p class="sub">mcp-doctor audits Claude, Cursor, VS Code and Windsurf configs for leaked secrets, dangerous permissions, tool poisoning and schema drift — in 10 seconds, without anything leaving your machine.</p>
+<div class="cta"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor">Star on GitHub ★</a><a class="btn ghost" href="#checks">What it checks</a></div>
+<div class="cmd"><span id="install">git clone https://github.com/omnilertlab/mcp-doctor.git</span><button onclick="navigator.clipboard.writeText(document.getElementById('install').textContent);this.textContent='copied ✓'">copy</button></div>
+<div class="term"><div class="termbar"><span class="tdot" style="background:#f87171"></span><span class="tdot" style="background:#fbbf24"></span><span class="tdot" style="background:#34d399"></span>&nbsp;terminal — mcp-doctor</div><div class="termbody" id="term"></div></div>
+</header>
+<section id="checks" class="reveal"><h2>What it catches</h2><p class="lede">One filesystem server pointed at <code>/</code>, one shell server, one hard-coded key — that is all it takes.</p>
+<div class="grid">
+<div class="card"><div class="icon">🔑</div><h3>Leaked secrets</h3><p>API keys, GitHub/AWS/Slack tokens, JWTs and private keys — always redacted in output.</p></div>
+<div class="card"><div class="icon">💥</div><h3>Dangerous tools</h3><p>Shell access, sudo, filesystem at root, curl | sh, --privileged, TLS verification off.</p></div>
+<div class="card"><div class="icon">🧪</div><h3>Tool poisoning</h3><p>Hidden instructions, prompt injection, secret-exfiltration prompts and invisible unicode.</p></div>
+<div class="card"><div class="icon">📦</div><h3>Supply chain</h3><p>Unpinned npx -y packages auto-installing whatever ships today.</p></div>
+<div class="card"><div class="icon">💀</div><h3>Dead servers</h3><p>Missing binaries, broken scripts and unreachable remote endpoints.</p></div>
+<div class="card"><div class="icon">🔀</div><h3>Schema drift</h3><p>Tool-surface changes against an mcp-lock baseline. The rug-pull detector.</p></div>
+</div></section>
+<section id="score" class="reveal"><div class="score"><div><h2>One score. Zero excuses.</h2><p class="lede">Every scan ends with a 0–100 security score and a grade from A to F, plus the exact fix for every finding. Drop it in CI and fail the build when a dangerous config tries to land.</p><p><a class="btn" href="https://github.com/omnilertlab/mcp-doctor#quick-start">Run your first scan</a></p></div>
+<div class="gauge" id="gauge"><div><div><b id="num">0</b><br><span>/ 100 · grade F</span></div></div></div></div></section>
+<section class="reveal" style="text-align:center"><h2>Your agent can audit itself.</h2><p class="lede" style="margin:auto">mcp-doctor also speaks MCP. Add it to any client and let your agent call <code>scan</code> and <code>score</code> on its own setup.</p><p style="margin-top:28px"><a class="btn" href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">View on Glama</a></p></section>
+<footer><span>🩺 mcp-doctor · MIT · built by OmniLertLab</span><span><a href="https://github.com/omnilertlab/mcp-doctor">GitHub</a> · <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama</a></span></footer>
+</div><script>
+const lines=[['$ node dist/index.js',''],['',''],['🩺 mcp-doctor — MCP config health check',''],['   files: 4 · servers: 11','muted'],['',''],['🔴 CRITICAL  filesystem exposes your whole disk','red'],['🔴 CRITICAL  API key hard-coded in env (sk-e••••ef)','red'],['🟠 HIGH      shell server runs as root via sudo','amber'],['🟠 HIGH      agent has terminal access','amber'],['🟡 MEDIUM    unpinned package auto-installs on launch','amber'],['',''],['Security score: 0/100  (grade F)','red'],['Fix every finding, run again, watch it climb.','green']];
+const term=document.getElementById('term');let i=0;
+function type(){if(i>=lines.length){term.innerHTML+='<span class="caret"></span>';return}
+ const [t,c]=lines[i++];const d=document.createElement('div');if(c)d.className=c;d.textContent=t||' ';term.appendChild(d);setTimeout(type,t?420:160)}
+matchMedia('(prefers-reduced-motion: reduce)').matches?lines.forEach(([t,c])=>{const d=document.createElement('div');d.className=c;d.textContent=t||' ';term.appendChild(d)}):type();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+ if(e.target.id==='score'){let n=0;const g=document.getElementById('gauge'),num=document.getElementById('num');
+ const iv=setInterval(()=>{n+=2;if(n>=92){n=92;clearInterval(iv)}num.textContent=n;g.style.background=`conic-gradient(var(--green) ${n*3.6}deg,#1f2937 0deg)`},24);
+ num.nextElementSibling.textContent='/ 100 · grade A'}}),{threshold:.25});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
