@@ -1,17 +1,40 @@
-<p align="center"><img src="assets/banner.svg" alt="mcp-doctor" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="mcp-doctor — security scanner for MCP configurations" width="100%"></p>
 
-# 🩺 mcp-doctor
+<h1 align="center">🩺 mcp-doctor</h1>
 
+<p align="center"><strong>The security scanner for Model Context Protocol configurations.</strong><br>
+Find leaked secrets, dangerous permissions, tool poisoning and schema drift<br>
+in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you.</p>
+
+<p align="center">
 [![CI](https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](package.json)
 [![stars](https://img.shields.io/github/stars/omnilertlab/mcp-doctor?style=social)](https://github.com/omnilertlab/mcp-doctor)
 [![omnilertlab/mcp-doctor MCP server](https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg)](https://glama.ai/mcp/servers/omnilertlab/mcp-doctor)
+</p>
 
-**Your MCP config is probably leaking a key and giving an agent root. Find out in 10 seconds.**
+<p align="center">
+<a href="#quick-start">Quick start</a> ·
+<a href="#demo">Demo</a> ·
+<a href="#what-it-checks">Checks</a> ·
+<a href="#use-it-as-an-mcp-server">MCP server mode</a> ·
+<a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a>
+</p>
 
-`mcp-doctor` scans your Claude Desktop, Cursor, VS Code and Windsurf MCP configs for
-dangerous tools, leaked secrets, dead servers and schema drift — and gives you a security score.
+> **Your MCP config is probably leaking a key and giving an agent root. Find out in 10 seconds.**
+
+MCP servers run with your privileges, and your agent decides when to call them.
+One filesystem server pointed at `/`, one shell server, one unpinned `npx -y`
+package or one hard-coded API key is all it takes. `mcp-doctor` audits every
+MCP config on your machine, explains each risk in plain language, tells you
+exactly how to fix it, and scores your setup from 0–100.
+
+| 🔒 Local & private | ⚡ Zero setup | 🧪 18 tests | 📦 Zero dependencies |
+|---|---|---|---|
+| Nothing leaves your machine; secrets are always redacted | Auto-discovers Claude, Cursor, VS Code & Windsurf configs | CLI + MCP server modes covered end-to-end | Pure TypeScript, Node ≥ 18, MIT licensed |
+
+## Quick start
 
 ```bash
 git clone https://github.com/omnilertlab/mcp-doctor.git

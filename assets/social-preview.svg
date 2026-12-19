@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#0d1117"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#2ea043"/>
+  <text x="80" y="210" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="#ffffff">🩺 mcp-doctor</text>
+  <text x="84" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#c9d1d9">The security scanner for MCP configurations</text>
+  <text x="84" y="375" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#8b949e">Leaked secrets · Dangerous permissions · Tool poisoning · Schema drift</text>
+  <text x="84" y="500" font-family="ui-monospace, Menlo, monospace" font-size="28" fill="#3fb950">Claude · Cursor · VS Code · Windsurf — scored 0–100 in 10 seconds</text>
+  <text x="84" y="565" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#8b949e">github.com/omnilertlab/mcp-doctor</text>
+</svg>
