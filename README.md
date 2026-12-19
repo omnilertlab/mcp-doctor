@@ -16,6 +16,7 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 <a href="#use-it-as-an-mcp-server">MCP server mode</a> ·
 <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a>
 </p>
+<p><a href="https://mcp-doctor.omnilert.tech"><strong>🌐 Website: mcp-doctor.omnilert.tech</strong></a></p>
 </div>
 
 > **Your MCP config is probably leaking a key and giving an agent root. Find out in 10 seconds.**
