@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use mcp-doctor in your work, please cite it as below."
+title: "omnilertlab/mcp-doctor: Security scanner for MCP configurations"
+abstract: >-
+  Local MCP server and CLI that scans Claude Desktop, Cursor, VS Code and
+  Windsurf MCP configurations for leaked secrets, dangerous permissions,
+  tool poisoning and schema drift, returning a 0-100 security score.
+type: software
+authors:
+  - name: "OmniLertLab"
+repository-code: "https://github.com/omnilertlab/mcp-doctor"
+url: "https://mcp-doctor.omnilert.tech"
+license: MIT
+version: "0.3.1"
+date-released: "2026-12-19"
+keywords:
+  - mcp
+  - model-context-protocol
+  - security
+  - secret-scanning
+  - prompt-injection
+  - ai-agents
