@@ -27,7 +27,7 @@ package or one hard-coded API key is all it takes. `mcp-doctor` audits every
 MCP config on your machine, explains each risk in plain language, tells you
 exactly how to fix it, and scores your setup from 0–100.
 
-| 🔒 Local & private | ⚡ Zero setup | 🧪 23 tests | 📦 Zero dependencies |
+| 🔒 Local & private | ⚡ Zero setup | 🧪 26 tests | 📦 Zero dependencies |
 |---|---|---|---|
 | Nothing leaves your machine; secrets are always redacted | Auto-discovers Claude, Cursor, VS Code & Windsurf configs | CLI + MCP server modes covered end-to-end | Pure TypeScript, Node ≥ 18, MIT licensed |
 
@@ -165,7 +165,7 @@ tool surface changes after you approved it, that's
 
 ```bash
 npm install
-npm test          # build + 23 tests
+npm test          # build + 26 tests
 npm run scan:example
 ```
 
@@ -196,8 +196,8 @@ Zero runtime dependencies. Node ≥ 18. TypeScript.
 **Does it send my config anywhere?** No. Fully local, zero runtime dependencies,
 secrets always redacted in output.
 
-**Can my agent run it?** Yes — `serve` mode exposes `scan` and `score` MCP tools,
-so an agent can audit its own setup.
+**Can my agent run it?** Yes — `serve` mode exposes `scan`, `score`, `fix`, and
+`explain` MCP tools, so an agent can audit its own setup and prepare safe fixes.
 
 **CI?** `--json` plus exit code `1` on findings at/above `--fail-on` (default `high`).
 

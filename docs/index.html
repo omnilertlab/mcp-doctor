@@ -249,14 +249,14 @@ footer .cols a{padding:6px 0}
 <h1>Your MCP config is<br>probably <span class="leak">leaking a key.</span></h1>
 <p class="sub">MCP servers run with <b>your privileges</b>, and your agent decides when to call them. mcp-doctor audits Claude, Cursor, VS Code and Windsurf configs for leaked secrets, dangerous permissions, tool poisoning and schema drift — <b>in 10 seconds, without anything leaving your machine.</b></p>
 <div class="cta"><a class="star-cta btn star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a><a class="btn ghost" href="#checks">See what it catches ↓</a></div>
-<div class="badges" aria-label="Highlights"><span class="badge">MIT · free</span><span class="badge">Node ≥ 18</span><span class="badge">0 runtime dependencies</span><span class="badge">no telemetry</span><span class="badge">listed on Glama</span><span class="badge">18/18 tests</span></div>
+<div class="badges" aria-label="Highlights"><span class="badge">MIT · free</span><span class="badge">Node ≥ 18</span><span class="badge">0 runtime dependencies</span><span class="badge">no telemetry</span><span class="badge">listed on Glama</span><span class="badge">26/26 tests</span></div>
 <div class="cmd"><span><span class="p">$</span> <span id="install">git clone https://github.com/omnilertlab/mcp-doctor.git &amp;&amp; cd mcp-doctor &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; node dist/index.js</span></span><button class="copy" data-copy="install">copy</button></div>
 <div class="stats reveal">
 <div class="stat"><b><span data-count="10">10</span>s</b><span>to a full audit</span></div>
 <div class="stat"><b><span data-count="6">6</span></b><span>check families</span></div>
 <div class="stat"><b><span data-count="4">4</span></b><span>clients auto-discovered</span></div>
 <div class="stat"><b><span data-count="0">0</span></b><span>runtime dependencies</span></div>
-<div class="stat"><b><span data-count="18">18</span></b><span>tests, end to end</span></div>
+<div class="stat"><b><span data-count="26">26</span></b><span>tests, end to end</span></div>
 </div>
 <div class="term" id="termCard">
 <div class="termbar"><span class="tdot" style="background:#f87171"></span><span class="tdot" style="background:#fbbf24"></span><span class="tdot" style="background:#34d399"></span>&nbsp;terminal — mcp-doctor<span class="sp"></span><button class="replay" id="replay">↻ replay</button></div>
@@ -335,7 +335,7 @@ footer .cols a{padding:6px 0}
 
 <section id="usage"><div class="reveal"><div class="kicker">// usage</div>
 <h2>CLI, CI, or let your agent<br>audit itself.</h2>
-<p class="lede">mcp-doctor also speaks MCP. Add it to any client and your agent can call <code>scan</code> and <code>score</code> on its own setup. Read-only; nothing leaves your machine.</p></div>
+<p class="lede">mcp-doctor also speaks MCP. Add it to any client and your agent can call <code>scan</code>, <code>score</code>, <code>fix</code> and <code>explain</code> on its own setup. Read-only; nothing leaves your machine.</p></div>
 <div class="tabs reveal">
 <div class="tabbar">
 <button class="tab on" data-pane="p-cli">CLI</button>
@@ -388,7 +388,7 @@ footer .cols a{padding:6px 0}
 <div class="personas">
 <div class="card reveal"><div class="icon">🧑‍💻</div><h3>Developers with a growing config</h3><p>You added servers one tutorial at a time. mcp-doctor shows which ones can read your disk, run shell commands, or leak a key — before a prompt injection finds out.</p></div>
 <div class="card reveal"><div class="icon">👥</div><h3>Teams sharing MCP setups</h3><p>Commit the lockfile, gate CI with <code>--fail-on</code>, and a dangerous config gets blocked in review instead of landing on every laptop.</p></div>
-<div class="card reveal"><div class="icon">🤖</div><h3>Agents auditing themselves</h3><p>In <code>serve</code> mode your agent calls <code>scan</code> and <code>score</code> on its own setup — read-only, local, and listed on Glama.</p></div>
+<div class="card reveal"><div class="icon">🤖</div><h3>Agents auditing themselves</h3><p>In <code>serve</code> mode your agent calls <code>scan</code>, <code>score</code>, <code>fix</code> and <code>explain</code> on its own setup — read-only, local, and listed on Glama.</p></div>
 </div></section>
 
 <section id="autofix"><div class="reveal"><div class="kicker">// new in 0.3.0</div><h2>It doesn&rsquo;t just report. It repairs.</h2><p><code>mcp-doctor fix</code> moves secrets out of your config into <code>${VAR}</code> references, drops <code>sudo</code> and blanket-permission flags, scopes a filesystem server pointed at <code>/</code>, upgrades HTTP remotes to HTTPS — and shows your score before &rarr; after. Dry-run by default, <code>.bak</code> backup kept. Plus SARIF for GitHub code scanning, Markdown/HTML reports, a score badge for your README, score-diff, watch mode and <code>explain</code> for every rule.</p></div></section>
@@ -396,7 +396,7 @@ footer .cols a{padding:6px 0}
 <div class="faq">
 <details class="reveal"><summary>Does anything leave my machine?</summary><p>No. mcp-doctor runs locally, has zero runtime dependencies and no telemetry. Secrets it finds are redacted in every output — it will never print your key back at you. The only network activity is opt-in: <code>--check-network</code> probes remote MCP endpoints you already configured.</p></details>
 <details class="reveal"><summary>Which clients does it understand?</summary><p>Claude Desktop, Cursor and Windsurf (<code>mcpServers</code> shape), VS Code (<code>servers</code> shape), and nested per-project <code>.claude.json</code> files. Or pass any config file path directly.</p></details>
-<details class="reveal"><summary>Can my agent run it?</summary><p>Yes — that is the fun part. In <code>serve</code> mode mcp-doctor is itself an MCP server exposing <code>scan</code> and <code>score</code> tools, so your agent can audit its own setup and fix what it finds. It is also listed on Glama.</p></details>
+<details class="reveal"><summary>Can my agent run it?</summary><p>Yes — that is the fun part. In <code>serve</code> mode mcp-doctor is itself an MCP server exposing <code>scan</code>, <code>score</code>, <code>fix</code> and <code>explain</code> tools, so your agent can audit its own setup and prepare safe fixes for what it finds. It is also listed on Glama.</p></details>
 <details class="reveal"><summary>What is schema drift, and why should I care?</summary><p>A server can change its tool surface after you approved it — new tools, new descriptions, new instructions for your agent. <code>lock</code> pins today's surface into <code>mcp-lock.json</code>; later scans fail if reality drifts from the baseline. Continuous drift alerts across many servers live in mcp-lock Team Guard.</p></details>
 <details class="reveal"><summary>Is it free?</summary><p>Yes. MIT licensed, Node ≥ 18, clone and run. If it catches something scary in your config, a star helps the next person find it before their agent does something creative.</p></details>
 <details class="reveal"><summary>How do I install it — is it on npm?</summary><p>Not yet — today it is clone-and-run: <code>git clone https://github.com/omnilertlab/mcp-doctor.git</code>, then <code>npm install &amp;&amp; npm run build</code> and <code>node dist/index.js</code>. We would rather say that plainly than advertise an install command that does not work.</p></details>
