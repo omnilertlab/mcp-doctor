@@ -86,7 +86,7 @@ h1 .leak{background:linear-gradient(92deg,var(--red),var(--amber),var(--red));ba
 .caret{display:inline-block;width:8px;height:16px;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .clients{margin-top:64px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .marquee{margin-top:18px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.track{display:flex;gap:14px;width:max-content;animation:scroll 26s linear infinite}.marquee:hover .track{animation-play-state:paused}
+.track{display:flex;gap:14px;width:max-content}.marquee.on .track{animation:scroll 26s linear infinite}.marquee:hover .track{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 22px;font-weight:650;font-size:15px;white-space:nowrap;color:var(--text)}
 section{padding:84px 0 8px}
@@ -185,8 +185,8 @@ footer .cols a{display:block;margin:6px 0}
 @media print{.bg,#glow,#progress,nav,.cta,.cmd,#toTop,.replay,.filters{display:none!important}body{background:#fff;color:#000}.reveal{opacity:1;transform:none}section{padding:24px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.termbody .row{opacity:1;transform:none}html{scroll-behavior:auto}}
 
-/* --- professional upgrade: mobile-first, animated star CTA, speed --- */
 section{content-visibility:auto;contain-intrinsic-size:auto 760px}
+/* --- professional upgrade: mobile-first, animated star CTA, speed --- */
 .btn{min-height:52px;justify-content:center;position:relative}
 .btn.small{min-height:44px}
 .copy,.filter,.tab,.replay{min-height:44px}
@@ -240,7 +240,7 @@ footer .cols a{padding:6px 0}
 <div id="progress"></div><div class="bg"></div><div id="glow"></div>
 <nav><div class="navin">
 <a class="logo" href="#"><img src="logo.svg" alt="" width="30" height="30" style="border-radius:8px;margin-right:8px">mcp<b>-doctor</b></a>
-<button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation">Menu</button>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">Menu</button>
 <div class="links" id="navlinks"><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#score">Score</a><a href="#usage">Usage</a><a href="#faq">FAQ</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama</a><a class="btn small star" href="https://github.com/omnilertlab/mcp-doctor">GitHub <span class="starIco" aria-hidden="true">★</span></a></div>
 </div></nav>
 <div class="wrap" id="top"><main>
@@ -422,6 +422,7 @@ footer .cols a{padding:6px 0}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* marquee: duplicate track for seamless loop */
 const track=document.getElementById('track');track.innerHTML+=track.innerHTML;
+new IntersectionObserver((es,o)=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting&&!reduced)})).observe(track.parentElement);
 /* copy buttons */
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());b.textContent='copied ✓';setTimeout(()=>b.textContent='copy',1600)});
 /* terminal */
