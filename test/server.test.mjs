@@ -7,7 +7,7 @@ const bad = { mcpServers: { shell: { command: "sudo", args: ["npx", "-y", "mcp-s
 
 test("tools/list exposes scan + score with schemas", async () => {
   const res = await handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" });
-  assert.deepEqual(res.result.tools.map((t) => t.name), ["scan", "score"]);
+  assert.deepEqual(res.result.tools.map((t) => t.name), ["scan", "fix", "explain", "score"]);
   assert.equal(TOOLS[0].inputSchema.type, "object");
 });
 
@@ -55,7 +55,7 @@ test("serve mode over stdio end-to-end", async () => {
   assert.equal(lines.length, 3, lines.join("\n"));
   const msgs = lines.map((l) => JSON.parse(l));
   assert.equal(msgs[0].result.serverInfo.name, "mcp-doctor");
-  assert.deepEqual(msgs[1].result.tools.map((t) => t.name), ["scan", "score"]);
+  assert.deepEqual(msgs[1].result.tools.map((t) => t.name), ["scan", "fix", "explain", "score"]);
   const score = JSON.parse(msgs[2].result.content[0].text);
   assert.ok(score.score < 100 && score.summary.critical >= 1);
 });

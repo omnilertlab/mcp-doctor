@@ -20,7 +20,7 @@
     "LICENSE",
     "examples"
   ],
-  "homepage": "https://github.com/omnilertlab/mcp-doctor",
+  "homepage": "https://mcp-doctor.omnilert.tech",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -43,11 +43,11 @@
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm test",
     "scan:example": "npm run build && node dist/index.js scan examples/bad-config.json; true",
-    "test": "npm run build && node --test test/scanner.test.mjs test/server.test.mjs",
+    "test": "npm run build && node --test test/scanner.test.mjs test/server.test.mjs test/features.test.mjs",
     "serve": "npm run build && node dist/index.js serve"
   },
   "type": "module",
   "types": "dist/scanner.d.ts",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "mcpName": "io.github.omnilertlab/mcp-doctor"
 }

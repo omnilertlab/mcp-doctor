@@ -27,7 +27,7 @@ package or one hard-coded API key is all it takes. `mcp-doctor` audits every
 MCP config on your machine, explains each risk in plain language, tells you
 exactly how to fix it, and scores your setup from 0–100.
 
-| 🔒 Local & private | ⚡ Zero setup | 🧪 18 tests | 📦 Zero dependencies |
+| 🔒 Local & private | ⚡ Zero setup | 🧪 23 tests | 📦 Zero dependencies |
 |---|---|---|---|
 | Nothing leaves your machine; secrets are always redacted | Auto-discovers Claude, Cursor, VS Code & Windsurf configs | CLI + MCP server modes covered end-to-end | Pure TypeScript, Node ≥ 18, MIT licensed |
 
@@ -83,6 +83,17 @@ node dist/index.js --json                # CI-friendly output
 node dist/index.js --check-network       # probe remote servers too
 node dist/index.js lock                  # write mcp-lock.json baseline
 node dist/index.js --lock mcp-lock.json  # fail on schema drift
+node dist/index.js fix ~/.cursor/mcp.json          # safe autofix, dry-run
+node dist/index.js fix ~/.cursor/mcp.json --write  # apply (keeps .bak)
+node dist/index.js diff before.json after.json     # score delta ▲/▼
+node dist/index.js --format sarif --out results.sarif  # GitHub code scanning
+node dist/index.js --format markdown               # PR-comment report
+node dist/index.js --format html --out report.html # shareable report
+node dist/index.js --format badge                  # score badge SVG for your README
+node dist/index.js --format github                 # Actions annotations
+node dist/index.js --min-score 80                  # CI gate
+node dist/index.js --watch                         # re-scan on every config change
+node dist/index.js explain leaked-secret           # why + how to fix a rule
 ```
 
 Exit code is `1` when a finding at/above `--fail-on` (default `high`) exists — drop it in CI
@@ -113,12 +124,27 @@ Tools:
 |---|---|
 | `scan` | Full report: findings with redacted evidence + fixes, per-server breakdown, score |
 | `score` | Just the 0–100 security score, grade (A–F) and finding counts |
+| `fix` | Safely auto-fixed config copy + action list + score before/after (read-only, never returns a secret) |
+| `explain` | Why a rule matters and exactly how to fix it |
 
 Both accept `paths` (config files; omit to auto-discover Claude Desktop / Cursor /
 VS Code / Windsurf), an inline `config` object, `check_network`, and `lock_path`
 for mcp-lock schema-drift detection. Read-only; nothing leaves your machine.
 
 Then ask your agent: *"Use mcp-doctor to scan my MCP configs and fix anything critical."*
+
+## Autofix — not just a report
+
+Most scanners tell you what's wrong and leave. `mcp-doctor fix` repairs the
+mechanical stuff safely: secrets move out of the file into `${VAR}` references,
+`sudo` and blanket-permission flags are removed, a filesystem server pointed at
+`/` is scoped to `${workspaceFolder}`, plain-HTTP remotes upgrade to HTTPS, TLS
+verification is re-enabled and invisible unicode is stripped. It shows the score
+before → after, keeps a `.bak` backup, and never guesses: pinning a package
+version stays a manual step, listed for you. Dry-run by default.
+
+On the bundled bad example: **score 0 (F) → 68 (C)** in one command, with the
+two remaining manual pins called out.
 
 ## Why
 
@@ -138,7 +164,7 @@ tool surface changes after you approved it, that's
 
 ```bash
 npm install
-npm test          # build + 18 tests
+npm test          # build + 23 tests
 npm run scan:example
 ```
 
