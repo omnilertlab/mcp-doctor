@@ -24,10 +24,22 @@ a{color:#ffffff}
 .bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 55% at 50% 0%,#000,transparent)}
 #glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(52,211,153,.07),transparent 65%);transform:translate(-50%,-50%);left:50%;top:20%}
 .wrap{max-width:1120px;margin:auto;padding:0 24px;position:relative;z-index:1}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,12,.92);border-bottom:1px solid var(--line)}
-.navin{max-width:1120px;margin:auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.logo{font-weight:850;letter-spacing:-.02em;font-size:18px;text-decoration:none;color:inherit}.logo b{color:var(--green)}
-.links{display:flex;gap:24px;color:#ffffff;font-size:14.5px;font-weight:650;align-items:center}.links a{color:#eef3f8;text-decoration:none;transition:color .15s}.links a:visited{color:#eef3f8}.links a:hover,.links a:focus-visible{color:#ffffff;text-decoration:underline;text-underline-offset:5px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px) saturate(1.4);background:rgba(7,9,12,.86);border-bottom:1px solid var(--line);transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(7,9,12,.96);box-shadow:0 14px 44px rgba(0,0,0,.5)}
+.navin{max-width:1120px;margin:auto;padding:13px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:850;letter-spacing:-.02em;font-size:18px;text-decoration:none;color:#ffffff;display:inline-flex;align-items:center;gap:2px;transition:transform .25s var(--ease)}.logo:hover{transform:translateY(-1px) scale(1.03)}.logo b{color:var(--green)}
+.links{display:flex;gap:4px;color:#ffffff;font-size:14.5px;font-weight:650;align-items:center}
+.links a{position:relative;color:#ffffff;text-decoration:none;padding:8px 14px;border-radius:999px;overflow:hidden;isolation:isolate;transition:color .2s,transform .25s var(--ease);animation:navIn .55s var(--ease) both}
+.links a:nth-child(1){animation-delay:.05s}.links a:nth-child(2){animation-delay:.1s}.links a:nth-child(3){animation-delay:.15s}.links a:nth-child(4){animation-delay:.2s}.links a:nth-child(5){animation-delay:.25s}.links a:nth-child(6){animation-delay:.3s}.links a:nth-child(7){animation-delay:.35s}
+@keyframes navIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.links a:visited{color:#ffffff}
+.links a:not(.btn):before{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(52,211,153,.22));transform:scale(.6);opacity:0;transition:transform .3s var(--ease),opacity .25s;z-index:-1}
+.links a:not(.btn):after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--green),#ffffff);transform:scaleX(0);transform-origin:left;transition:transform .32s var(--ease)}
+.links a:not(.btn):hover,.links a:not(.btn):focus-visible{color:#ffffff;transform:translateY(-2px)}
+.links a:not(.btn):hover:before,.links a:not(.btn):focus-visible:before{transform:scale(1);opacity:1}
+.links a:not(.btn):hover:after,.links a:not(.btn):focus-visible:after{transform:scaleX(1)}
+.links a.active{color:#ffffff;background:rgba(52,211,153,.16);box-shadow:inset 0 0 0 1px rgba(52,211,153,.45)}
+.links a.active:after{transform:scaleX(1)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--green);color:#04120c;font-weight:750;text-decoration:none;border:1px solid transparent;transition:transform .18s var(--ease),box-shadow .18s;box-shadow:0 0 0 rgba(52,211,153,0)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(52,211,153,.28)}
 .btn.ghost{background:rgba(255,255,255,.02);color:#fff;border-color:var(--line);box-shadow:none}.btn.ghost:hover{border-color:#3a4a5c}
@@ -123,8 +135,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--green);color:#04120c;padding:10px 18px;border-radius:0 0 12px 0;font-weight:750;z-index:99}
 .skip:focus{left:0}
-.links a.active{color:var(--green)}
-.burger{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 13px;cursor:pointer;font:600 14px inherit}
+.burger{display:none;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#ffffff;border-radius:999px;padding:8px 16px;cursor:pointer;font:650 14px inherit;transition:transform .25s var(--ease),background .2s,border-color .2s}.burger:hover{background:rgba(52,211,153,.16);border-color:var(--green);transform:translateY(-1px)}
 .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .badge{font:600 12.5px ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 13px;background:rgba(255,255,255,.02);transition:color .15s,border-color .15s,transform .15s}
 .badge:hover{color:#fff;border-color:#3a4a5c;transform:translateY(-2px)}
@@ -375,7 +386,7 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>
 /* mouse glow + progress */
 const glow=document.getElementById('glow'),prog=document.getElementById('progress');
 addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
-addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';document.querySelector('nav').classList.toggle('scrolled',h.scrollTop>24)},{passive:true});
 /* tabs */
 const panes={};document.querySelectorAll('.pane').forEach(p=>panes[p.id]=p);
 let activePane='p-cli';
