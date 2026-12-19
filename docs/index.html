@@ -117,7 +117,7 @@ summary{cursor:pointer;padding:20px 0;font-weight:700;list-style:none;display:fl
 summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--green);font-size:22px;line-height:1;transition:transform .25s}
 details[open] summary:after{transform:rotate(45deg)}
 details p{color:var(--muted);margin:0 0 22px;max-width:760px}
-.bigcta{margin:96px 0 0;text-align:center;border:1px solid var(--line);border-radius:26px;padding:70px 28px;position:relative;overflow:hidden;margin-top:84px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px}
+.bigcta{margin:84px 0 0;text-align:left;border:1px solid var(--line);border-radius:18px;padding:56px 44px;position:relative;overflow:hidden;color:var(--muted);display:flex;flex-direction:column;align-items:flex-start}
 footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -248,6 +248,21 @@ h1 .leak{background:none;color:var(--red);-webkit-text-fill-color:var(--red);tex
 .btn.star:before,.btn.star:after{display:none}
 .filter,.badge,.sev,.grade,.tab{border-radius:8px}
 @media(max-width:840px){.hero{padding:48px 0 24px}.cta{align-items:stretch;max-width:none;margin:0}.stats{display:flex;gap:8px 0}.stat{flex:1 1 33%;padding-right:12px;border-bottom:0}.stat:last-child{grid-column:auto}.bigcta{padding:44px 24px}}
+
+/* footer redesign: ruled, quiet, professional */
+section[id]{scroll-margin-top:88px}
+footer{margin-top:88px;border-top:1px solid var(--line);padding:52px 0 40px;color:var(--muted);font-size:14.5px}
+.footGrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px}
+.footBrand .logo{font-size:19px}
+.footBrand p{margin:14px 0 20px;max-width:300px;line-height:1.6}
+.footBrand .btn{min-height:46px}
+footer h3{color:var(--text);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin:4px 0 14px;font-weight:750}
+nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
+.footCol a{display:block;padding:6px 0;color:var(--muted);text-decoration:none}
+.footCol a:hover,.footCol a:focus-visible{color:var(--green)}
+.footBase{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;font-size:13.5px}
+.footBase a{color:var(--muted);text-decoration:none}.footBase a:hover{color:var(--green)}
+@media(max-width:840px){footer{padding:44px 0 132px;margin-top:64px}.footGrid{grid-template-columns:1fr 1fr;gap:34px 24px}.footBrand{grid-column:1/-1}.footBase{flex-direction:column;gap:6px}}
 </style></head><body>
 <a class="skip" href="#checks">Skip to content</a>
 <div id="progress"></div>
@@ -423,11 +438,19 @@ h1 .leak{background:none;color:var(--red);-webkit-text-fill-color:var(--red);tex
 </div>
 
 </main>
-<footer><div><span style="color:var(--text);font-weight:800;display:inline-flex;align-items:center;gap:8px"><img src="logo.svg" alt="" width="22" height="22" style="border-radius:6px">mcp-doctor</span><br>MIT licensed · built by OmniLertLab<br>Local, private, free.</div>
-<div class="cols">
-<div><h3>Product</h3><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#score">Score</a><a href="#usage">Usage</a></div>
-<div><h3>Project</h3><a href="https://github.com/omnilertlab/mcp-doctor">GitHub ★</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a><a href="#faq">FAQ</a></div>
-</div></footer>
+<footer>
+<div class="footGrid">
+<div class="footBrand">
+<a class="logo" href="#top"><img src="logo.svg" alt="" width="30" height="30" style="border-radius:8px;margin-right:8px">mcp<b>-doctor</b></a>
+<p>Security scanner for MCP configurations. Local, private, free — nothing leaves your machine.</p>
+<a class="star-cta btn star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a>
+</div>
+<nav class="footCol" aria-label="Product"><h3>Product</h3><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#score">Score</a><a href="#usage">Usage</a><a href="#autofix">Autofix</a></nav>
+<nav class="footCol" aria-label="Resources"><h3>Resources</h3><a href="https://github.com/omnilertlab/mcp-doctor">GitHub repository</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a><a href="#faq">FAQ</a><a href="llms.txt">llms.txt</a></nav>
+<nav class="footCol" aria-label="Company"><h3>OmniLertLab</h3><a href="https://omnilert.tech/">omnilert.tech</a><a href="https://github.com/omnilertlab/mcp-lock">mcp-lock</a><a href="https://rattle.omnilert.tech/">Rattle by Example</a><a href="https://github.com/omnilertlab">All projects</a></nav>
+</div>
+<div class="footBase"><span>© 2026 OmniLertLab · <a href="https://github.com/omnilertlab/mcp-doctor/blob/main/LICENSE">MIT licensed</a></span><span>Clone-and-run today — npm package not published yet.</span></div>
+</footer>
 <button id="toTop" aria-label="Back to top">↑</button>
 </div>
 <div id="starBar" hidden><span class="sbText"><b>Caught something scary?</b><small>A star helps the next dev find mcp-doctor.</small></span><a class="star-cta btn star sbBtn" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star</a><button id="starBarX" aria-label="Dismiss star reminder">×</button></div>
@@ -530,7 +553,9 @@ document.querySelectorAll('.btn.star').forEach(b=>b.addEventListener('click',()=
 const starBar=document.getElementById('starBar');
 let starDismissed=false;try{starDismissed=localStorage.getItem('md-starbar')==='1'}catch(e){}
 if(!starDismissed){starBar.hidden=false;
- const onScroll=()=>starBar.classList.toggle('show',scrollY>720);
+ let footVisible=false;
+ const onScroll=()=>starBar.classList.toggle('show',scrollY>720&&!footVisible);
+ new IntersectionObserver(es=>es.forEach(e=>{footVisible=e.isIntersecting;onScroll()}),{threshold:.08}).observe(document.querySelector('footer'));
  addEventListener('scroll',onScroll,{passive:true});onScroll();
  document.getElementById('starBarX').onclick=()=>{starBar.classList.remove('show');
   try{localStorage.setItem('md-starbar','1')}catch(e){}
