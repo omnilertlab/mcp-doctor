@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner.svg" alt="mcp-doctor — security scanner for MCP configurations" width="100%"></p>
 
-<h1 align="center">🩺 mcp-doctor</h1>
+<h1 align="center">mcp-doctor</h1>
 
 <p align="center"><strong>The security scanner for Model Context Protocol configurations.</strong><br>
 Find leaked secrets, dangerous permissions, tool poisoning and schema drift<br>
