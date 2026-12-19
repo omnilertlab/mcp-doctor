@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a false positive, missed finding, or crash in mcp-doctor
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste a real secret or a full config containing one.** Redact keys/tokens first — mcp-doctor output already redacts them, so prefer pasting its output.
+  - type: input
+    id: version
+    attributes:
+      label: mcp-doctor version
+      placeholder: "0.3.1 (mcp-doctor --version)"
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: MCP client / config shape
+      options:
+        - Claude Desktop / Claude Code (mcpServers)
+        - Cursor (mcpServers)
+        - VS Code (servers)
+        - Windsurf (mcpServers)
+        - Other / inline config
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Command you ran and the (redacted) output or finding you disagree with.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal redacted config to reproduce
+      description: Smallest config snippet that triggers it, with every secret replaced by a placeholder.
