@@ -47,9 +47,17 @@ Section: https://mcp-doctor.omnilert.tech/#mac
 Native macOS 13+ menu-bar utility (SwiftUI, no Dock icon, no Electron) that
 continuously watches Claude, Cursor, VS Code and Windsurf MCP config files
 and warns the moment a config leaks a key, runs something dangerous, or drifts.
-Pricing: free tier (menu-bar score + manual scan, forever); $19 one-time Pro
-unlock via Polar (no subscription, no account) for continuous watching with
-notifications, autofix with diffs/backups, history/drift timeline and export.
+Features: schema-drift alerts against an mcp-lock baseline (new tools,
+changed descriptions/schemas), one-click autofix that shows the exact diff
+and writes a .bak backup first, a config change timeline with score impact,
+per-client health scores for Claude/Cursor/VS Code/Windsurf, a shareable
+masked report and score badge (secrets shown only as last 4 characters),
+and a weekly digest summary. Interactive preview of all six:
+https://mcp-doctor.omnilert.tech/#mac
+Pricing: free tier (menu-bar score, manual scan, per-client health, masked
+report/badge, forever); $19 one-time Pro unlock via Polar (no subscription,
+no account) for continuous watching with drift alerts, autofix, change
+timeline and weekly digest.
 Status: in development, not yet downloadable. First build ships via GitHub
 Releases, ad-hoc signed (macOS Gatekeeper "unidentified developer" warning;
 right-click -> Open, SHA-256 published). Developer ID signing and
