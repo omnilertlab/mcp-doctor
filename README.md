@@ -3,8 +3,6 @@
 # 🩺 mcp-doctor
 
 [![CI](https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@omnilertlab/mcp-doctor)](https://www.npmjs.com/package/@omnilertlab/mcp-doctor)
-[![downloads](https://img.shields.io/npm/dm/@omnilertlab/mcp-doctor)](https://www.npmjs.com/package/@omnilertlab/mcp-doctor)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](package.json)
 [![stars](https://img.shields.io/github/stars/omnilertlab/mcp-doctor?style=social)](https://github.com/omnilertlab/mcp-doctor)
@@ -15,15 +13,17 @@
 dangerous tools, leaked secrets, dead servers and schema drift — and gives you a security score.
 
 ```bash
-npx @omnilertlab/mcp-doctor
+git clone https://github.com/omnilertlab/mcp-doctor.git
+cd mcp-doctor && npm install && npm run build
+node dist/index.js
 ```
 
-That's it. No config, no account, nothing leaves your machine.
+That's it. No config, no account, nothing leaves your machine. (npm package coming soon.)
 
 ## Demo
 
 ```
-$ npx @omnilertlab/mcp-doctor examples/bad-config.json
+$ node dist/index.js examples/bad-config.json
 
 🩺 mcp-doctor — MCP config health check
    files: 1 · servers: 4
@@ -56,12 +56,12 @@ Security score: 0/100  (grade F)
 ## Usage
 
 ```bash
-npx @omnilertlab/mcp-doctor                       # auto-discover all client configs
-npx @omnilertlab/mcp-doctor ~/.cursor/mcp.json    # scan one file
-npx @omnilertlab/mcp-doctor --json                # CI-friendly output
-npx @omnilertlab/mcp-doctor --check-network       # probe remote servers too
-npx @omnilertlab/mcp-doctor lock                  # write mcp-lock.json baseline
-npx @omnilertlab/mcp-doctor --lock mcp-lock.json  # fail on schema drift
+node dist/index.js                       # auto-discover all client configs
+node dist/index.js ~/.cursor/mcp.json    # scan one file
+node dist/index.js --json                # CI-friendly output
+node dist/index.js --check-network       # probe remote servers too
+node dist/index.js lock                  # write mcp-lock.json baseline
+node dist/index.js --lock mcp-lock.json  # fail on schema drift
 ```
 
 Exit code is `1` when a finding at/above `--fail-on` (default `high`) exists — drop it in CI
