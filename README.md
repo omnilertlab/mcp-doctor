@@ -94,6 +94,7 @@ node dist/index.js --format github                 # Actions annotations
 node dist/index.js --min-score 80                  # CI gate
 node dist/index.js --watch                         # re-scan on every config change
 node dist/index.js explain leaked-secret           # why + how to fix a rule
+node dist/index.js scan --no-animation             # plain output for scripts/CI (auto-off when piped)
 ```
 
 Exit code is `1` when a finding at/above `--fail-on` (default `high`) exists — drop it in CI

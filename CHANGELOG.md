@@ -1,4 +1,6 @@
 # Changelog
+## 0.3.1
+- **Animated terminal UX**: banner, staged spinner, cascading findings, count-up score bar with colors on interactive terminals. Auto-disabled for pipes/CI/`NO_COLOR`/`--no-animation`, so scripts and JSON stay byte-clean. 26 tests.
 ## 0.3.0
 - **Autofix** (`fix`, dry-run + `--write` with `.bak`): secrets → `${VAR}`, sudo/blanket flags removed, broad filesystem paths scoped, http→https, TLS re-enabled, invisible unicode stripped; score before→after; judgement calls listed as manual. Also an MCP `fix` tool (read-only).
 - **Formats**: SARIF 2.1.0 (GitHub code scanning), Markdown PR report, standalone HTML report, score-badge SVG, GitHub Actions annotations (`--format`, `--out`).

@@ -8,6 +8,7 @@ import {
 import { formatReport } from "./report.js";
 import { buildLock, extractServers, scanFiles } from "./scanner.js";
 import { serve } from "./server.js";
+import { banner, printAnimatedReport, uiOptions, withSpinner } from "./ui.js";
 import type { LockBaseline, ScanReport, Severity } from "./types.js";
 
 const HELP = `mcp-doctor — scan your MCP configs for dangerous tools, leaked secrets,
@@ -30,6 +31,7 @@ Options:
   --fail-on <level>   exit 1 at/above: critical|high|medium|low (default: high)
   --min-score <n>     exit 1 if the score is below n (CI gate)
   --watch             re-scan whenever a config file changes
+  --no-animation      plain output (also: NO_COLOR, CI, non-TTY auto-disable)
   --write             fix: actually write files (keeps a .bak backup)
   --out <file>        lock baseline / report output file
   -h, --help · -v, --version
@@ -79,6 +81,7 @@ async function main(argv: string[]): Promise<number> {
     else if (a === "--fail-on") failOn = args[++i] as Severity;
     else if (a === "--min-score") minScore = Number(args[++i]);
     else if (a === "--out") out = args[++i];
+    else if (["--no-animation","--no-color","--plain"].includes(a)) { /* handled by uiOptions */ }
     else if (a.startsWith("-")) { console.error(`Unknown option: ${a}\n\n${HELP}`); return 2; }
     else files.push(a);
   }
@@ -137,11 +140,19 @@ async function main(argv: string[]): Promise<number> {
     lock = JSON.parse(readFileSync(lockFile, "utf8")) as LockBaseline;
   }
 
+  const ui = uiOptions(argv);
+  const interactive = format === "text" && !out && ui.color;
   const runOnce = async (): Promise<number> => {
-    const report = await scanFiles(targets, { checkNetwork, lock });
-    const rendered = render(report, format);
-    if (out) { writeFileSync(out, rendered + "\n"); console.log(`Report written to ${out} — score ${report.score}/100 (grade ${report.grade})`); }
-    else console.log(rendered);
+    if (interactive && !watchMode) console.log(banner(ui, VERSION));
+    const report = interactive
+      ? await withSpinner(ui, ["Discovering MCP configs…", "Scanning servers & tools…", "Checking secrets & permissions…", "Scoring your setup…"], () => scanFiles(targets, { checkNetwork, lock }))
+      : await scanFiles(targets, { checkNetwork, lock });
+    if (interactive) await printAnimatedReport(report, ui);
+    else {
+      const rendered = render(report, format);
+      if (out) { writeFileSync(out, rendered + "\n"); console.log(`Report written to ${out} — score ${report.score}/100 (grade ${report.grade})`); }
+      else console.log(rendered);
+    }
     if (baselineFile) {
       if (!existsSync(baselineFile)) { console.error(`Baseline not found: ${baselineFile}`); return 2; }
       const base = JSON.parse(readFileSync(baselineFile, "utf8")) as ScanReport;
