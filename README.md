@@ -70,6 +70,35 @@ or a pre-commit hook so a dangerous MCP config never lands in your repo.
 Supported config shapes: `mcpServers` (Claude/Cursor/Windsurf), `servers` (VS Code),
 and nested per-project `.claude.json`.
 
+## Use it as an MCP server
+
+`mcp-doctor` also speaks MCP itself, so your agent can audit its own setup.
+Add it to any MCP client (stdio transport):
+
+```json
+{
+  "mcpServers": {
+    "mcp-doctor": {
+      "command": "node",
+      "args": ["/path/to/mcp-doctor/dist/index.js", "serve"]
+    }
+  }
+}
+```
+
+Tools:
+
+| Tool | What it returns |
+|---|---|
+| `scan` | Full report: findings with redacted evidence + fixes, per-server breakdown, score |
+| `score` | Just the 0–100 security score, grade (A–F) and finding counts |
+
+Both accept `paths` (config files; omit to auto-discover Claude Desktop / Cursor /
+VS Code / Windsurf), an inline `config` object, `check_network`, and `lock_path`
+for mcp-lock schema-drift detection. Read-only; nothing leaves your machine.
+
+Then ask your agent: *"Use mcp-doctor to scan my MCP configs and fix anything critical."*
+
 ## Why
 
 MCP servers run with *your* privileges and your agent decides when to call them.
@@ -88,7 +117,7 @@ tool surface changes after you approved it, that's
 
 ```bash
 npm install
-npm test          # build + 12 tests
+npm test          # build + 18 tests
 npm run scan:example
 ```
 

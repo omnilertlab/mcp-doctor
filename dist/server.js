@@ -1,0 +1,117 @@
+import { existsSync, readFileSync } from "node:fs";
+import { createInterface } from "node:readline";
+import { discoverConfigs } from "./configs.js";
+import { extractServers, scanFiles, scanServers, scoreFindings } from "./scanner.js";
+export const SERVER_INFO = { name: "mcp-doctor", version: "0.2.0" };
+export const PROTOCOL_VERSION = "2024-11-05";
+const inputSchema = {
+    type: "object",
+    properties: {
+        paths: { type: "array", items: { type: "string" }, description: "MCP config file paths to scan. Omit to auto-discover Claude Desktop, Cursor, VS Code and Windsurf configs." },
+        config: { type: "object", description: "Inline MCP config object (mcpServers/servers shape) to scan instead of files." },
+        check_network: { type: "boolean", description: "Probe remote http servers for reachability." },
+        lock_path: { type: "string", description: "Path to an mcp-lock baseline JSON for schema-drift detection." },
+    },
+    additionalProperties: false,
+};
+export const TOOLS = [
+    {
+        name: "scan",
+        description: "Scan MCP client configs for leaked secrets, dangerous tools, tool poisoning/prompt injection, dead servers, unpinned packages and schema drift. Returns the full report with redacted evidence and fixes.",
+        inputSchema,
+        annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    },
+    {
+        name: "score",
+        description: "Return only the 0-100 security score, grade (A-F) and finding counts for MCP client configs. Use for a quick health check.",
+        inputSchema,
+        annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    },
+];
+async function runScan(args) {
+    let lock = null;
+    if (typeof args.lock_path === "string" && args.lock_path) {
+        if (!existsSync(args.lock_path))
+            throw new Error(`Lock file not found: ${args.lock_path}`);
+        lock = JSON.parse(readFileSync(args.lock_path, "utf8"));
+    }
+    const opts = { checkNetwork: args.check_network === true, lock };
+    if (args.config && typeof args.config === "object") {
+        const servers = await scanServers(extractServers(args.config), "inline-config", opts);
+        const findings = servers.flatMap((s) => s.findings);
+        const summary = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
+        for (const f of findings)
+            summary[f.severity]++;
+        const { score, grade } = scoreFindings(findings);
+        return { files: [], servers, findings, score, grade, summary };
+    }
+    const paths = Array.isArray(args.paths) ? args.paths.filter((p) => typeof p === "string") : [];
+    const targets = paths.length ? paths : discoverConfigs();
+    if (!targets.length)
+        throw new Error("No MCP configs found. Pass paths explicitly, e.g. [\"~/.cursor/mcp.json\"].");
+    for (const f of targets)
+        if (!existsSync(f))
+            throw new Error(`Config not found: ${f}`);
+    return scanFiles(targets, opts);
+}
+export async function callTool(name, args = {}) {
+    if (name !== "scan" && name !== "score")
+        throw new Error(`Unknown tool: ${name}`);
+    const report = await runScan(args ?? {});
+    if (name === "score") {
+        return { score: report.score, grade: report.grade, summary: report.summary, files: report.files, servers: report.servers.map((s) => s.name) };
+    }
+    return report;
+}
+export async function handleMessage(msg) {
+    const id = msg.id ?? null;
+    const ok = (result) => ({ jsonrpc: "2.0", id, result });
+    const err = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
+    switch (msg.method) {
+        case "initialize": {
+            const requested = typeof msg.params?.protocolVersion === "string" ? msg.params.protocolVersion : PROTOCOL_VERSION;
+            return ok({ protocolVersion: requested, capabilities: { tools: {} }, serverInfo: SERVER_INFO });
+        }
+        case "notifications/initialized":
+        case "notifications/cancelled":
+            return null;
+        case "ping":
+            return ok({});
+        case "tools/list":
+            return ok({ tools: TOOLS });
+        case "tools/call": {
+            const name = String(msg.params?.name ?? "");
+            const args = (msg.params?.arguments ?? {});
+            try {
+                const result = await callTool(name, args);
+                return ok({ content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result, isError: false });
+            }
+            catch (e) {
+                return ok({ content: [{ type: "text", text: `mcp-doctor error: ${e.message}` }], isError: true });
+            }
+        }
+        default:
+            return id === null ? null : err(-32601, `Method not found: ${msg.method}`);
+    }
+}
+/** MCP server over stdio (newline-delimited JSON-RPC). Logs, if any, go to stderr only. */
+export function serve() {
+    process.stdout.on("error", () => process.exit(0)); // client closed the pipe
+    const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
+    rl.on("line", (line) => {
+        const trimmed = line.trim();
+        if (!trimmed)
+            return;
+        let msg;
+        try {
+            msg = JSON.parse(trimmed);
+        }
+        catch {
+            process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }) + "\n");
+            return;
+        }
+        handleMessage(msg).then((res) => { if (res)
+            process.stdout.write(JSON.stringify(res) + "\n"); })
+            .catch((e) => process.stderr.write(`mcp-doctor serve: ${e.message}\n`));
+    });
+}

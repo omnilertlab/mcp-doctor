@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { discoverConfigs } from "./configs.js";
 import { formatReport } from "./report.js";
 import { buildLock, extractServers, scanFiles } from "./scanner.js";
+import { serve } from "./server.js";
 import type { LockBaseline, Severity } from "./types.js";
 
 const HELP = `mcp-doctor — scan your MCP configs for dangerous tools, leaked secrets,
@@ -11,6 +12,7 @@ dead servers and schema drift. One command, security score out.
 Usage:
   npx @omnilertlab/mcp-doctor [scan] [config.json ...] [options]
   npx @omnilertlab/mcp-doctor lock [config.json ...] [--out mcp-lock.json]
+  npx @omnilertlab/mcp-doctor serve   # MCP server (stdio) with scan + score tools
 
 With no files, auto-discovers Claude Desktop, Cursor, VS Code and Windsurf configs.
 
@@ -29,8 +31,9 @@ const RANK: Record<Severity, number> = { info: 0, low: 1, medium: 2, high: 3, cr
 async function main(argv: string[]): Promise<number> {
   const args = [...argv];
   if (args.includes("-h") || args.includes("--help")) { console.log(HELP); return 0; }
-  if (args.includes("-v") || args.includes("--version")) { console.log("0.1.0"); return 0; }
+  if (args.includes("-v") || args.includes("--version")) { console.log("0.2.0"); return 0; }
 
+  if (args[0] === "serve") { serve(); return await new Promise<number>(() => {}); }
   const command = args[0] === "lock" ? "lock" : "scan";
   if (args[0] === "lock" || args[0] === "scan") args.shift();
 

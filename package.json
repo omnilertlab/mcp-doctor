@@ -6,7 +6,7 @@
   "bugs": {
     "url": "https://github.com/omnilertlab/mcp-doctor/issues"
   },
-  "description": "Scan your Claude / Cursor / VS Code MCP configs for dangerous tools, leaked secrets, dead servers and schema drift. One command, security score out.",
+  "description": "MCP server + CLI that scans your Claude / Cursor / VS Code MCP configs for dangerous tools, leaked secrets, dead servers and schema drift. One command, security score out.",
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.7.0"
@@ -43,9 +43,10 @@
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm test",
     "scan:example": "npm run build && node dist/index.js scan examples/bad-config.json; true",
-    "test": "npm run build && node --test test/scanner.test.mjs"
+    "test": "npm run build && node --test test/scanner.test.mjs test/server.test.mjs",
+    "serve": "npm run build && node dist/index.js serve"
   },
   "type": "module",
   "types": "dist/scanner.d.ts",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }
