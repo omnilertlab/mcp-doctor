@@ -1,26 +1,22 @@
-<p align="center"><img src="assets/logo.svg" alt="mcp-doctor logo" width="96" height="96"></p>
-
-<h1 align="center">mcp-doctor</h1>
-
-<p align="center"><strong>The security scanner for Model Context Protocol configurations.</strong><br>
+<div align="center">
+<img src="assets/logo.svg" alt="mcp-doctor logo" width="96" height="96">
+<h1>mcp-doctor</h1>
+<p><strong>The security scanner for Model Context Protocol configurations.</strong><br>
 Find leaked secrets, dangerous permissions, tool poisoning and schema drift<br>
 in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you.</p>
-
-<p align="center">
-
-[![CI](https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml)
-[![MIT license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Glama](https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg)](https://glama.ai/mcp/servers/omnilertlab/mcp-doctor)
-
+<p>
+<a href="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml"><img src="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
+<a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor"><img src="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg" alt="Glama"></a>
 </p>
-
-<p align="center">
+<p>
 <a href="#quick-start">Quick start</a> ·
 <a href="#demo">Demo</a> ·
 <a href="#what-it-checks">Checks</a> ·
 <a href="#use-it-as-an-mcp-server">MCP server mode</a> ·
 <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a>
 </p>
+</div>
 
 > **Your MCP config is probably leaking a key and giving an agent root. Find out in 10 seconds.**
 
