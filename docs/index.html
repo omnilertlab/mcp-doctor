@@ -278,7 +278,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 <p class="sub">MCP servers run with <b>your privileges</b>, and your agent decides when to call them. mcp-doctor audits Claude, Cursor, VS Code and Windsurf configs for leaked secrets, dangerous permissions, tool poisoning and schema drift — <b>in 10 seconds, without anything leaving your machine.</b></p>
 <div class="cta"><a class="star-cta btn star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a><a class="btn ghost" href="#checks">See what it catches ↓</a></div>
 <div class="badges" aria-label="Highlights"><span class="badge">MIT · free</span><span class="badge">Node ≥ 18</span><span class="badge">0 runtime dependencies</span><span class="badge">no telemetry</span><span class="badge">listed on Glama</span><span class="badge">26/26 tests</span></div>
-<div class="cmd"><span><span class="p">$</span> <span id="install">git clone https://github.com/omnilertlab/mcp-doctor.git &amp;&amp; cd mcp-doctor &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; node dist/index.js</span></span><button class="copy" data-copy="install">copy</button></div>
+<div class="cmd"><span><span class="p">$</span> <span id="install">npx @omnilertlab/mcp-doctor</span></span><button class="copy" data-copy="install">copy</button></div>
 <div class="stats reveal">
 <div class="stat"><b><span data-count="10">10</span>s</b><span>to a full audit</span></div>
 <div class="stat"><b><span data-count="6">6</span></b><span>check families</span></div>
@@ -427,7 +427,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 <details class="reveal"><summary>Can my agent run it?</summary><p>Yes — that is the fun part. In <code>serve</code> mode mcp-doctor is itself an MCP server exposing <code>scan</code>, <code>score</code>, <code>fix</code> and <code>explain</code> tools, so your agent can audit its own setup and prepare safe fixes for what it finds. It is also listed on Glama.</p></details>
 <details class="reveal"><summary>What is schema drift, and why should I care?</summary><p>A server can change its tool surface after you approved it — new tools, new descriptions, new instructions for your agent. <code>lock</code> pins today's surface into <code>mcp-lock.json</code>; later scans fail if reality drifts from the baseline. Continuous drift alerts across many servers live in mcp-lock Team Guard.</p></details>
 <details class="reveal"><summary>Is it free?</summary><p>Yes. MIT licensed, Node ≥ 18, clone and run. If it catches something scary in your config, a star helps the next person find it before their agent does something creative.</p></details>
-<details class="reveal"><summary>How do I install it — is it on npm?</summary><p>Not yet — today it is clone-and-run: <code>git clone https://github.com/omnilertlab/mcp-doctor.git</code>, then <code>npm install &amp;&amp; npm run build</code> and <code>node dist/index.js</code>. We would rather say that plainly than advertise an install command that does not work.</p></details>
+<details class="reveal"><summary>How do I install it — is it on npm?</summary><p>Yes — it is on npm as <a href="https://www.npmjs.com/package/@omnilertlab/mcp-doctor">@omnilertlab/mcp-doctor</a>. Run it with zero install: <code>npx @omnilertlab/mcp-doctor</code>. Prefer a global install? <code>npm install -g @omnilertlab/mcp-doctor</code>, then <code>mcp-doctor</code>. Node 18 or newer.</p></details>
 <details class="reveal"><summary>What if a finding is intentional?</summary><p>Sometimes a shell server is exactly what you want. The score is a prompt to decide deliberately, not a verdict: keep the capability, scope it as tightly as you can, lock the baseline, and let CI flag anything new that appears later.</p></details>
 </div></section>
 
@@ -449,7 +449,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 <nav class="footCol" aria-label="Resources"><h3>Resources</h3><a href="https://github.com/omnilertlab/mcp-doctor">GitHub repository</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a><a href="#faq">FAQ</a><a href="llms.txt">llms.txt</a></nav>
 <nav class="footCol" aria-label="Company"><h3>OmniLertLab</h3><a href="https://omnilert.tech/">omnilert.tech</a><a href="https://github.com/omnilertlab/mcp-lock">mcp-lock</a><a href="https://rattle.omnilert.tech/">Rattle by Example</a><a href="https://github.com/omnilertlab">All projects</a></nav>
 </div>
-<div class="footBase"><span>© 2026 OmniLertLab · <a href="https://github.com/omnilertlab/mcp-doctor/blob/main/LICENSE">MIT licensed</a></span><span>Clone-and-run today — npm package not published yet.</span></div>
+<div class="footBase"><span>© 2026 OmniLertLab · <a href="https://github.com/omnilertlab/mcp-doctor/blob/main/LICENSE">MIT licensed</a></span><span>On npm: <a href="https://www.npmjs.com/package/@omnilertlab/mcp-doctor">npx @omnilertlab/mcp-doctor</a></span></div>
 </footer>
 <button id="toTop" aria-label="Back to top">↑</button>
 </div>

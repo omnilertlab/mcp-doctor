@@ -22,17 +22,16 @@ dependencies, no telemetry, nothing leaves the machine).
 - Schema drift / rug-pull detection against an mcp-lock baseline
 - Dead servers and unpinned `npx -y` supply-chain risk
 
-## Install (clone and run; npm package not yet published)
+## Install (npm)
 
-git clone https://github.com/omnilertlab/mcp-doctor.git
-cd mcp-doctor && npm install && npm run build
-node dist/index.js            # auto-discover and scan local MCP configs
-node dist/index.js --json     # machine-readable output for CI
-node dist/index.js fix ~/.cursor/mcp.json   # safe autofix, dry-run by default
+npx @omnilertlab/mcp-doctor            # auto-discover and scan local MCP configs
+npx @omnilertlab/mcp-doctor --json     # machine-readable output for CI
+npx @omnilertlab/mcp-doctor fix ~/.cursor/mcp.json   # safe autofix, dry-run by default
+npm install -g @omnilertlab/mcp-doctor # or install globally, then run mcp-doctor
 
 ## MCP server mode
 
-mcp-doctor is itself a local stdio MCP server: `node dist/index.js serve`
+mcp-doctor is itself a local stdio MCP server: `npx @omnilertlab/mcp-doctor serve`
 exposes read-only `scan`, `score`, `fix` and `explain` tools so an agent can
 audit its own MCP setup. Secrets are never returned in output.
 

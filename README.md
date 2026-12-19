@@ -7,6 +7,7 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 <p>
 <a href="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml"><img src="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
+<a href="https://www.npmjs.com/package/@omnilertlab/mcp-doctor"><img src="https://img.shields.io/npm/v/%40omnilertlab%2Fmcp-doctor.svg" alt="npm"></a>
 <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor"><img src="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg" alt="Glama"></a>
 </p>
 <p>
@@ -34,12 +35,12 @@ exactly how to fix it, and scores your setup from 0–100.
 ## Quick start
 
 ```bash
-git clone https://github.com/omnilertlab/mcp-doctor.git
-cd mcp-doctor && npm install && npm run build
-node dist/index.js
+npx @omnilertlab/mcp-doctor
 ```
 
-That's it. No config, no account, nothing leaves your machine. (npm package coming soon.)
+That's it. No config, no account, nothing leaves your machine. Prefer a global
+install? `npm install -g @omnilertlab/mcp-doctor`, then run `mcp-doctor`.
+Pin a version in CI: `npx @omnilertlab/mcp-doctor@0.3.1 --json`.
 
 ## Demo
 
@@ -201,7 +202,7 @@ secrets always redacted in output.
 
 **CI?** `--json` plus exit code `1` on findings at/above `--fail-on` (default `high`).
 
-**npm package?** Coming soon; clone-and-run works today.
+**npm package?** Yes — [`@omnilertlab/mcp-doctor`](https://www.npmjs.com/package/@omnilertlab/mcp-doctor) on npm; `npx @omnilertlab/mcp-doctor` runs it with zero install.
 
 ## Contributing
 
