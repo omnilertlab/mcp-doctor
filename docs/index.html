@@ -429,7 +429,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 .macfree strong{color:var(--text);font-weight:650}
 .maccta{margin-top:26px;align-items:center}
 .maccta .btn{padding:15px 28px;font-size:16px}
-.mactrust{margin-top:14px;color:var(--muted);font:12.5px ui-monospace,monospace;line-height:1.7}
+.mactrust{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}.mactrust span{font-size:12.5px;color:var(--muted);border:1px solid var(--line,#2a3542);border-radius:999px;padding:5px 11px}.mactrust b{color:var(--fg,#e8eef4);font-weight:600}
 .macpro{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:28px;justify-content:space-between;align-items:flex-start}
 .macpro .plabel{font:700 11.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .macpro p{margin:7px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6;max-width:430px}
@@ -637,7 +637,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 </div>
 <div class="macfree"><b>Free · no account</b><strong>Full scan · Fix plan with projected score · Trust tab · blast radius · OWASP grid · quarantine · vet-before-install · fix steps · 1 autofix.</strong> That is the whole job, done, before you pay anything.</div>
 <div class="maccta"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.0.0/mcp-doctor-1.0.0-mac.zip">Download free for Mac</a><a class="btn ghost" href="#mac-inside">See inside the app</a></div>
-<p class="mactrust">v1.0.0 · macOS 14+ · Apple silicon · native Swift, a few MB · local only · never starts your servers</p>
+<p class="mactrust"><span><b>Free</b> download</span><span>macOS 14+</span><span>Apple silicon</span><span>Runs locally</span><span>Never starts your servers</span></p>
 <div class="macpro"><div><span class="plabel">Optional — Pro</span><p>Want it to <b>keep watch between scans</b>? Pro adds continuous watching with new-finding alerts, unlimited autofix, schema-drift alerts, a change timeline and a weekly digest.</p></div>
 <div class="macbuy"><span class="price">$19 <small>once</small></span><a href="https://buy.polar.sh/polar_cl_CAm6rfXmVyharh7NUo0QnSvQ6ymeTJ8vHsOdu4SrC86">Buy Pro &rarr;</a><span>Licence for up to 3 Macs.<br>No subscription, ever.</span></div></div>
 <p class="macfine"><b>Honest install note:</b> v1.0.0 is ad-hoc signed, so macOS warns &ldquo;unidentified developer&rdquo; on first launch — right-click &rarr; Open, or System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway. SHA-256 is published with the release. Notarization comes after first revenue; the CLI stays free and MIT either way.</p>
@@ -760,7 +760,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 <p class="maccap" style="text-align:left">Preview of the v1.0 app. Free: scan, verdict, fix plan, fix guidance, diff preview, 1 autofix, per-client health, masked report. Pro ($19 once) adds watching, unlimited autofix, drift alerts, timeline and digest.</p>
 </div>
 </section>
-<section><div class="maccta" style="justify-content:center"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.0.0/mcp-doctor-1.0.0-mac.zip">Download mcp-doctor for Mac — free</a></div><p class="maccap">v1.0.0 · macOS 14+ · Apple silicon &nbsp;·&nbsp; <a href="https://buy.polar.sh/polar_cl_CAm6rfXmVyharh7NUo0QnSvQ6ymeTJ8vHsOdu4SrC86" style="color:var(--muted)">Pro is $19 once, if you want it to keep watch</a></p></section>
+<section><div class="maccta" style="justify-content:center"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.0.0/mcp-doctor-1.0.0-mac.zip">Download mcp-doctor for Mac — free</a></div><p class="mactrust" style="justify-content:center"><span>macOS 14+</span><span>Apple silicon</span><span><a href="https://buy.polar.sh/polar_cl_CAm6rfXmVyharh7NUo0QnSvQ6ymeTJ8vHsOdu4SrC86" style="color:inherit;text-decoration:none">Pro $19 once — keeps watch for you</a></span></p></section>
 <section id="faq"><div class="reveal"><div class="kicker">// faq</div><h2>Fair questions.</h2></div>
 <div class="faq">
 <details class="reveal"><summary>Is there a Mac app?</summary><p>Yes — <a href="#mac">mcp-doctor for Mac</a> v1.0.0 is a <a href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.0.0/mcp-doctor-1.0.0-mac.zip">free download</a>: a native menu-bar app (macOS 14+, Apple silicon) that opens to a plain-English verdict with a Fix button on every finding, plus the Trust tab — blast radius per server, lethal-trifecta verdict, OWASP MCP Top 10 grid, one-click quarantine, vet-before-install, cross-client mismatch and shadow-client discovery across 10 clients — all free. <b>Pro ($19 one-time, no subscription)</b> unlocks unlimited autofix, continuous watching, drift alerts, timeline and weekly digest. It is ad-hoc signed for now, so first launch needs right-click → Open. The free CLI runs the same checks anywhere: <code>npx @omnilertlab/mcp-doctor</code>.</p></details>
