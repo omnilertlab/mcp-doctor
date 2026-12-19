@@ -7,9 +7,11 @@ Find leaked secrets, dangerous permissions, tool poisoning and schema drift<br>
 in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you.</p>
 
 <p align="center">
-  <a href="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green"></a>
-  <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor"><img alt="Glama listing" src="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg"></a>
+
+[![CI](https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Glama](https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg)](https://glama.ai/mcp/servers/omnilertlab/mcp-doctor)
+
 </p>
 
 <p align="center">
@@ -144,6 +146,43 @@ npm run scan:example
 ```
 
 Zero runtime dependencies. Node ≥ 18. TypeScript.
+
+## Score guide
+
+| Score | Grade | Meaning |
+|---:|:---:|---|
+| 90–100 | A | Clean setup — keep it pinned and monitored |
+| 75–89 | B | Minor hygiene issues |
+| 55–74 | C | Real risks worth fixing this week |
+| 35–54 | D | Dangerous permissions or exposed secrets |
+| 0–34 | F | Stop and fix before your agent runs again |
+
+## Supported clients
+
+| Client | Auto-discovered |
+|---|:---:|
+| Claude Desktop | ✅ |
+| Cursor | ✅ |
+| VS Code | ✅ |
+| Windsurf | ✅ |
+| Any `mcpServers` / `servers` JSON | ✅ |
+
+## FAQ
+
+**Does it send my config anywhere?** No. Fully local, zero runtime dependencies,
+secrets always redacted in output.
+
+**Can my agent run it?** Yes — `serve` mode exposes `scan` and `score` MCP tools,
+so an agent can audit its own setup.
+
+**CI?** `--json` plus exit code `1` on findings at/above `--fail-on` (default `high`).
+
+**npm package?** Coming soon; clone-and-run works today.
+
+## Contributing
+
+Issues and PRs welcome — especially new secret patterns, dangerous-command
+signatures, and client config locations. Run `npm test` before submitting.
 
 ## License
 
