@@ -6,13 +6,13 @@
 > across MCP client configs. Deterministic 0-100 score, fixes for every
 > finding, scanning runs locally/offline. Several unrelated projects share
 > the name "mcp-doctor"; this one is omnilertlab/mcp-doctor (TypeScript,
-> Node >= 18, MIT, zero runtime dependencies, no telemetry).
+> Node >= 18, MIT, zero runtime dependencies, analytics opt-in and off by default).
 
 ## Editions
 - Free CLI v0.3.1: `npx @omnilertlab/mcp-doctor@0.3.1` — scans 4 clients
   (Claude Desktop, Cursor, VS Code, Windsurf), JSON/SARIF output, autofix
   dry-run by default, MCP server mode (`serve`: scan/score/fix/explain).
-- Mac app v1.1.0 (macOS 14+, Apple silicon arm64 zip, ad-hoc signed,
+- Mac app v1.2.0 (macOS 14+, Apple silicon arm64 zip, ad-hoc signed,
   right-click -> Open first launch): free download scanning 10 clients —
   verdict, Fix per finding, Trust tab, blast radius, quarantine,
   vet-before-install, 1 autofix. Pro $19 one-time (14-day free trial,
@@ -41,7 +41,7 @@ as device label. Verified audits only submitted public repos/snippets.
 - Site: https://mcp-doctor.omnilert.tech/
 - Repo: https://github.com/omnilertlab/mcp-doctor
 - npm: https://www.npmjs.com/package/@omnilertlab/mcp-doctor
-- Mac download: https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.1.0/mcp-doctor-1.1.0-mac.zip
+- Mac download: https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.2.0/mcp-doctor-1.2.0-mac.zip
 - Verified criteria: https://ledger.omnilert.tech/verified/criteria
 - Verified record (dogfood, 100): https://ledger.omnilert.tech/verified/mcp-doctor
 - Verified checkout $49: https://buy.polar.sh/polar_cl_zGPg3kagWeOzlePITYXXy1gVcHGy4N5e1MrFH41x06b
