@@ -4,6 +4,8 @@
 <p><strong><code>@omnilertlab/mcp-doctor</code> — the MCP config security scanner.</strong><br>
 Find leaked secrets, dangerous permissions, tool poisoning and schema drift<br>
 in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you.</p>
+<p><code>npx @omnilertlab/mcp-doctor@0.3.1</code></p>
+<p>Free, local, no account. If it catches something in your config, a ⭐ <a href="https://github.com/omnilertlab/mcp-doctor">star</a> helps other MCP users find it.</p>
 <p>
 <a href="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml"><img src="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
