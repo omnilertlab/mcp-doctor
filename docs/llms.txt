@@ -25,6 +25,12 @@
   verification page if passed, 12 months drift monitoring, renewal
   $29/yr. Audit result, not a guarantee; payment never changes score.
 
+## Documentation
+- Docs index: https://github.com/omnilertlab/mcp-doctor/blob/main/documentation/README.md
+- Getting started / CLI reference / MCP server / CI / Mac app / Verified: documentation/*.md in the repo
+- Changelog: https://github.com/omnilertlab/mcp-doctor/blob/main/CHANGELOG.md
+- Platforms: CLI tested on macOS, Windows and Linux (CI matrix, Node 20/22)
+
 ## Privacy
 Configs and secrets never leave the machine; found secrets are redacted.
 Exceptions: opt-in `--check-network` probes configured remote endpoints;

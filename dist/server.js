@@ -2,7 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { discoverConfigs } from "./configs.js";
 import { extractServers, scanFiles, scanServers, scoreFindings } from "./scanner.js";
-export const SERVER_INFO = { name: "mcp-doctor", version: "0.2.0" };
+import { explainRule, fixConfig, scoreConfig, VERSION } from "./features.js";
+export const SERVER_INFO = { name: "mcp-doctor", version: VERSION };
 export const PROTOCOL_VERSION = "2024-11-05";
 const inputSchema = {
     type: "object",
@@ -19,6 +20,18 @@ export const TOOLS = [
         name: "scan",
         description: "Scan MCP client configs for leaked secrets, dangerous tools, tool poisoning/prompt injection, dead servers, unpinned packages and schema drift. Returns the full report with redacted evidence and fixes.",
         inputSchema,
+        annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    },
+    {
+        name: "fix",
+        description: "Return a safely auto-fixed copy of an MCP config (secrets moved to ${VAR} references, sudo/blanket flags removed, broad filesystem paths scoped, http upgraded to https) plus the action list and score before/after. Read-only: never writes files, never returns a secret. Pass config inline.",
+        inputSchema,
+        annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    },
+    {
+        name: "explain",
+        description: "Explain one mcp-doctor rule: why it matters and how to fix it. Pass rule id, e.g. leaked-secret.",
+        inputSchema: { type: "object", properties: { rule: { type: "string" } }, required: ["rule"], additionalProperties: false },
         annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     },
     {
@@ -55,6 +68,16 @@ async function runScan(args) {
     return scanFiles(targets, opts);
 }
 export async function callTool(name, args = {}) {
+    if (name === "explain")
+        return { explanation: explainRule(String(args.rule ?? "")) };
+    if (name === "fix") {
+        if (!args.config || typeof args.config !== "object")
+            throw new Error("fix needs an inline config object");
+        const before = await scoreConfig(args.config);
+        const result = fixConfig(args.config);
+        const after = await scoreConfig(result.config);
+        return { ...result, scoreBefore: before, scoreAfter: after };
+    }
     if (name !== "scan" && name !== "score")
         throw new Error(`Unknown tool: ${name}`);
     const report = await runScan(args ?? {});

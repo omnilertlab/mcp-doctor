@@ -33,19 +33,28 @@ export function redact(value) {
 function finding(rule, severity, server, message, fix, evidence) {
     return { rule, severity, server, message, fix, ...(evidence ? { evidence } : {}) };
 }
+/** Basename of a command on any OS, minus Windows executable suffixes: "C:\\tools\\npx.cmd" -> "npx". */
+export function runnerName(command) {
+    return (command.split(/[\\/]/).pop() ?? "").replace(/\.(exe|cmd|bat|ps1)$/i, "").toLowerCase();
+}
 export function defaultCommandExists(cmd) {
-    if (isAbsolute(cmd) || cmd.includes("/"))
+    if (isAbsolute(cmd) || cmd.includes("/") || cmd.includes("\\"))
         return existsSync(cmd);
     const dirs = (process.env.PATH ?? "").split(delimiter).filter(Boolean);
-    return dirs.some((d) => {
+    // Windows resolves bare names through PATHEXT (npx -> npx.cmd); X_OK is
+    // meaningless there, so existence of any PATHEXT variant counts.
+    const exts = process.platform === "win32"
+        ? ["", ...(process.env.PATHEXT ?? ".COM;.EXE;.BAT;.CMD").split(";").filter(Boolean)]
+        : [""];
+    return dirs.some((d) => exts.some((ext) => {
         try {
-            accessSync(join(d, cmd), constants.X_OK);
+            accessSync(join(d, cmd + ext), constants.X_OK);
             return true;
         }
         catch {
             return false;
         }
-    });
+    }));
 }
 function scanSecrets(server, cfg, out) {
     const fields = [];
@@ -81,12 +90,12 @@ function scanDangerous(server, cfg, out) {
         out.push(finding("shell-access-tool", "high", server, "This server gives the agent shell/terminal access — a prompt injection becomes remote code execution", "Prefer scoped tools; if you keep it, run it sandboxed and require per-command approval in your client."));
     }
     if (FS_SERVERS.test(server) || FS_SERVERS.test(commandLine)) {
-        const broad = (cfg.args ?? []).some((a) => ["/", "~", "$HOME", "C:\\"].includes(a.trim()));
+        const broad = (cfg.args ?? []).some((a) => ["/", "~", "$HOME", "C:\\", "C:/"].includes(a.trim()));
         out.push(finding("filesystem-access", broad ? "critical" : "medium", server, broad ? "Filesystem server exposes your whole disk/home directory" : "Filesystem server can read/write local files", "Scope it to one project directory; never /, ~ or your home folder."));
     }
     // Unpinned package runners: supply-chain drift on every launch.
     const args = cfg.args ?? [];
-    const runner = (cfg.command ?? "").split("/").pop();
+    const runner = runnerName(cfg.command ?? "");
     if ((runner === "npx" || runner === "uvx" || runner === "bunx") && args.some((a) => a === "-y" || a === "--yes")) {
         const pkg = args.find((a) => !a.startsWith("-"));
         if (pkg && !/@\d+\.\d+\.\d+/.test(pkg) && !pkg.includes("==")) {

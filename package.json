@@ -43,7 +43,7 @@
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm test",
     "scan:example": "npm run build && node dist/index.js scan examples/bad-config.json; true",
-    "test": "npm run build && node --test test/scanner.test.mjs test/server.test.mjs test/features.test.mjs test/ui.test.mjs",
+    "test": "npm run build && node --test test/scanner.test.mjs test/server.test.mjs test/features.test.mjs test/ui.test.mjs test/configs.test.mjs",
     "serve": "npm run build && node dist/index.js serve"
   },
   "type": "module",

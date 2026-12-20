@@ -20,6 +20,8 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 <a href="#use-it-as-an-mcp-server">MCP server mode</a> ·
 <a href="#mac-app--pro">Mac app</a> ·
 <a href="#mcp-doctor-verified--for-server-authors">Verified for authors</a> ·
+<a href="documentation/README.md">Documentation</a> ·
+<a href="CHANGELOG.md">Changelog</a> ·
 <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a>
 </p>
 <p><a href="https://mcp-doctor.omnilert.tech"><strong>🌐 Website: mcp-doctor.omnilert.tech</strong></a></p>
@@ -33,7 +35,7 @@ package or one hard-coded API key is all it takes. `mcp-doctor` audits every
 MCP config on your machine, explains each risk in plain language, tells you
 exactly how to fix it, and scores your setup from 0–100.
 
-| 🔒 Local & private | ⚡ Zero setup | 🧪 26 tests | 📦 Zero dependencies |
+| 🔒 Local & private | ⚡ Zero setup | 🧪 33 tests | 📦 Zero dependencies |
 |---|---|---|---|
 | Nothing leaves your machine; secrets are always redacted | Auto-discovers Claude, Cursor, VS Code & Windsurf configs | CLI + MCP server modes covered end-to-end | Pure TypeScript, Node ≥ 18, MIT licensed |
 
@@ -225,7 +227,7 @@ applied — that's this.
 
 ```bash
 npm install
-npm test          # build + 26 tests
+npm test          # build + 33 tests (Ubuntu/Windows/macOS CI)
 npm run scan:example
 ```
 
@@ -272,6 +274,17 @@ Polar to verify the licence — never your configs.
 **CI?** `--json` plus exit code `1` on findings at/above `--fail-on` (default `high`).
 
 **npm package?** Yes — [`@omnilertlab/mcp-doctor`](https://www.npmjs.com/package/@omnilertlab/mcp-doctor) on npm; `npx @omnilertlab/mcp-doctor` runs it with zero install.
+
+## Documentation
+
+Full docs live in [documentation/](documentation/README.md):
+[getting started](documentation/getting-started.md) ·
+[CLI reference](documentation/cli-reference.md) ·
+[MCP server mode](documentation/mcp-server.md) ·
+[CI usage](documentation/ci.md) ·
+[Mac app guide](documentation/mac-app.md) ·
+[mcp-doctor Verified](documentation/verified.md).
+Release history: [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing
 

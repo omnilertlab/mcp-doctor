@@ -7,15 +7,23 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
         node-version: [20, 22]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
-      - run: npm install
+      - run: npm ci
       - run: npm test
+      - name: Scan fixtures (good must pass, bad must fail the gate)
+        shell: bash
+        run: |
+          node dist/index.js scan examples/good-config.json --no-animation
+          if node dist/index.js scan examples/bad-config.json --no-animation; then
+            echo "bad-config unexpectedly passed the gate" && exit 1
+          fi

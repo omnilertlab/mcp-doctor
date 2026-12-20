@@ -1,4 +1,4 @@
-import { extractServers, scanServers, scoreFindings } from "./scanner.js";
+import { extractServers, runnerName, scanServers, scoreFindings } from "./scanner.js";
 import type { Finding, McpServerConfig, ScanReport, Severity } from "./types.js";
 
 export const VERSION = "0.3.1";
@@ -30,7 +30,7 @@ const SECRET_RE = /\bsk-(?:ant-)?[A-Za-z0-9_-]{16,}\b|\b(?:ghp|gho|ghu|ghs|ghr)_
 const SECRET_NAME = /(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|AUTH)/i;
 const INVISIBLE = /[​-‏‪-‮⁠-⁤﻿]/g;
 const DROP_ARGS = new Set(["--allow-all", "--dangerously-skip-permissions", "--yolo", "--privileged", "--insecure"]);
-const BROAD_PATHS = new Set(["/", "~", "$HOME", "C:\\"]);
+const BROAD_PATHS = new Set(["/", "~", "$HOME", "C:\\", "C:/"]);
 
 function serverMaps(node: unknown, out: Array<Record<string, McpServerConfig>> = []): Array<Record<string, McpServerConfig>> {
   if (!node || typeof node !== "object") return out;
@@ -76,7 +76,7 @@ export function fixConfig(parsed: unknown): FixResult {
           if (BROAD_PATHS.has(a.trim())) { act(`scoped broad path "${a}" to \${workspaceFolder}`); return "${workspaceFolder}"; }
           return a;
         });
-        const runner = (cfg.command ?? "").split("/").pop();
+        const runner = runnerName(cfg.command ?? "");
         if ((runner === "npx" || runner === "uvx" || runner === "bunx") && cfg.args.some((a) => a === "-y" || a === "--yes")) {
           const pkg = cfg.args.find((a) => !a.startsWith("-"));
           if (pkg && !/@\d+\.\d+\.\d+/.test(pkg) && !pkg.includes("==")) {

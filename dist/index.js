@@ -1,29 +1,49 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, watch, writeFileSync } from "node:fs";
 import { discoverConfigs } from "./configs.js";
+import { VERSION, diffReports, explainRule, fixConfig, formatDiff, scoreConfig, toBadge, toGithubAnnotations, toHtml, toMarkdown, toSarif, } from "./features.js";
 import { formatReport } from "./report.js";
 import { buildLock, extractServers, scanFiles } from "./scanner.js";
 import { serve } from "./server.js";
+import { banner, printAnimatedReport, uiOptions, withSpinner } from "./ui.js";
 const HELP = `mcp-doctor — scan your MCP configs for dangerous tools, leaked secrets,
 dead servers and schema drift. One command, security score out.
 
 Usage:
-  npx @omnilertlab/mcp-doctor [scan] [config.json ...] [options]
-  npx @omnilertlab/mcp-doctor lock [config.json ...] [--out mcp-lock.json]
-  npx @omnilertlab/mcp-doctor serve   # MCP server (stdio) with scan + score tools
-
-With no files, auto-discovers Claude Desktop, Cursor, VS Code and Windsurf configs.
+  mcp-doctor [scan] [config.json ...] [options]   scan (auto-discovers configs)
+  mcp-doctor fix [config.json ...] [--write]       safe autofix (dry-run by default)
+  mcp-doctor diff <before.json> <after.json>       score + finding delta
+  mcp-doctor explain <rule>                        why a rule matters + how to fix it
+  mcp-doctor lock [config.json ...] [--out file]   write mcp-lock.json baseline
+  mcp-doctor serve                                 MCP server (stdio): scan/score/fix/explain
 
 Options:
-  --json              Machine-readable output (CI-friendly)
-  --check-network     Also probe remote (http) servers for reachability
-  --lock <file>       Compare against an mcp-lock baseline (schema drift)
-  --fail-on <level>   Exit 1 at/above this severity: critical|high|medium|low (default: high)
-  --out <file>        lock: where to write the baseline (default: mcp-lock.json)
-  -h, --help          This help
-  -v, --version       Version
+  --format <fmt>      text|json|sarif|markdown|html|badge|github (default: text)
+  --json              shorthand for --format json
+  --check-network     probe remote (http) servers for reachability
+  --lock <file>       compare against an mcp-lock baseline (schema drift)
+  --baseline <file>   compare against a previous --json report (score delta)
+  --fail-on <level>   exit 1 at/above: critical|high|medium|low (default: high)
+  --min-score <n>     exit 1 if the score is below n (CI gate)
+  --watch             re-scan whenever a config file changes
+  --no-animation      plain output (also: NO_COLOR, CI, non-TTY auto-disable)
+  --write             fix: actually write files (keeps a .bak backup)
+  --out <file>        lock baseline / report output file
+  -h, --help · -v, --version
 `;
 const RANK = { info: 0, low: 1, medium: 2, high: 3, critical: 4 };
+const FORMATS = ["text", "json", "sarif", "markdown", "html", "badge", "github"];
+function render(report, format) {
+    switch (format) {
+        case "json": return JSON.stringify(report, null, 2);
+        case "sarif": return toSarif(report);
+        case "markdown": return toMarkdown(report);
+        case "html": return toHtml(report);
+        case "badge": return toBadge(report);
+        case "github": return toGithubAnnotations(report);
+        default: return formatReport(report);
+    }
+}
 async function main(argv) {
     const args = [...argv];
     if (args.includes("-h") || args.includes("--help")) {
@@ -31,31 +51,51 @@ async function main(argv) {
         return 0;
     }
     if (args.includes("-v") || args.includes("--version")) {
-        console.log("0.2.0");
+        console.log(VERSION);
         return 0;
     }
     if (args[0] === "serve") {
         serve();
         return await new Promise(() => { });
     }
-    const command = args[0] === "lock" ? "lock" : "scan";
-    if (args[0] === "lock" || args[0] === "scan")
-        args.shift();
+    if (args[0] === "explain") {
+        console.log(explainRule(args[1] ?? ""));
+        return args[1] ? 0 : 2;
+    }
+    const command = ["lock", "fix", "diff"].includes(args[0]) ? args.shift() : (args[0] === "scan" ? (args.shift(), "scan") : "scan");
     const files = [];
-    let json = false, checkNetwork = false, lockFile = null;
-    let failOn = "high", out = "mcp-lock.json";
+    let format = "text", checkNetwork = false, watchMode = false, write = false;
+    let lockFile = null, baselineFile = null;
+    let failOn = "high", out = null, minScore = null;
     for (let i = 0; i < args.length; i++) {
         const a = args[i];
         if (a === "--json")
-            json = true;
+            format = "json";
+        else if (a === "--format") {
+            const f = args[++i];
+            if (!FORMATS.includes(f)) {
+                console.error(`Unknown format: ${f}\n\n${HELP}`);
+                return 2;
+            }
+            format = f;
+        }
         else if (a === "--check-network")
             checkNetwork = true;
+        else if (a === "--watch")
+            watchMode = true;
+        else if (a === "--write")
+            write = true;
         else if (a === "--lock")
             lockFile = args[++i];
+        else if (a === "--baseline")
+            baselineFile = args[++i];
         else if (a === "--fail-on")
             failOn = args[++i];
+        else if (a === "--min-score")
+            minScore = Number(args[++i]);
         else if (a === "--out")
             out = args[++i];
+        else if (["--no-animation", "--no-color", "--plain"].includes(a)) { /* handled by uiOptions */ }
         else if (a.startsWith("-")) {
             console.error(`Unknown option: ${a}\n\n${HELP}`);
             return 2;
@@ -63,25 +103,64 @@ async function main(argv) {
         else
             files.push(a);
     }
+    if (command === "diff") {
+        if (files.length !== 2) {
+            console.error("Usage: mcp-doctor diff <before.json> <after.json>");
+            return 2;
+        }
+        for (const f of files)
+            if (!existsSync(f)) {
+                console.error(`Config not found: ${f}`);
+                return 2;
+            }
+        const [before, after] = await Promise.all(files.map((f) => scanFiles([f])));
+        console.log(formatDiff(diffReports(before, after)));
+        return after.score < before.score ? 1 : 0;
+    }
     const targets = files.length ? files : discoverConfigs();
     if (!targets.length) {
-        console.error("No MCP configs found. Pass a config path explicitly, e.g.:\n  npx @omnilertlab/mcp-doctor ~/.cursor/mcp.json");
+        console.error("No MCP configs found. Pass a config path explicitly, e.g.:\n  mcp-doctor ~/.cursor/mcp.json");
         return 2;
     }
-    for (const f of targets) {
+    for (const f of targets)
         if (!existsSync(f)) {
             console.error(`Config not found: ${f}`);
             return 2;
         }
-    }
     if (command === "lock") {
         const merged = {};
         for (const f of targets)
             Object.assign(merged, extractServers(JSON.parse(readFileSync(f, "utf8"))));
         const lock = buildLock(merged);
-        writeFileSync(out, JSON.stringify(lock, null, 2) + "\n");
-        console.log(`🔒 Baseline for ${Object.keys(lock.servers).length} server(s) written to ${out}`);
-        console.log(`   Re-run with --lock ${out} to catch schema drift.`);
+        const dest = out ?? "mcp-lock.json";
+        writeFileSync(dest, JSON.stringify(lock, null, 2) + "\n");
+        console.log(`🔒 Baseline for ${Object.keys(lock.servers).length} server(s) written to ${dest}`);
+        console.log(`   Re-run with --lock ${dest} to catch schema drift.`);
+        return 0;
+    }
+    if (command === "fix") {
+        let anyActions = false;
+        for (const f of targets) {
+            const parsed = JSON.parse(readFileSync(f, "utf8"));
+            const before = await scoreConfig(parsed);
+            const result = fixConfig(parsed);
+            const after = await scoreConfig(result.config);
+            console.log(`\n🩺 fix ${f} — score ${before.score} (${before.grade}) → ${after.score} (${after.grade})`);
+            for (const a of result.actions)
+                console.log(`  ✅ ${a.server}: ${a.action}`);
+            for (const m of result.manual)
+                console.log(`  ✋ ${m.server}: manual — ${m.action}`);
+            if (!result.actions.length)
+                console.log("  Nothing safe to auto-fix.");
+            anyActions ||= result.actions.length > 0;
+            if (write && result.actions.length) {
+                copyFileSync(f, `${f}.bak`);
+                writeFileSync(f, JSON.stringify(result.config, null, 2) + "\n");
+                console.log(`  💾 written (backup: ${f}.bak)`);
+            }
+        }
+        if (!write && anyActions)
+            console.log("\nDry-run only. Re-run with --write to apply (a .bak backup is kept).");
         return 0;
     }
     let lock = null;
@@ -92,9 +171,49 @@ async function main(argv) {
         }
         lock = JSON.parse(readFileSync(lockFile, "utf8"));
     }
-    const report = await scanFiles(targets, { checkNetwork, lock });
-    console.log(json ? JSON.stringify(report, null, 2) : formatReport(report));
-    const worst = report.findings.reduce((m, f) => Math.max(m, RANK[f.severity]), 0);
-    return worst >= RANK[failOn] ? 1 : 0;
+    const ui = uiOptions(argv);
+    const interactive = format === "text" && !out && ui.color;
+    const runOnce = async () => {
+        if (interactive && !watchMode)
+            console.log(banner(ui, VERSION));
+        const report = interactive
+            ? await withSpinner(ui, ["Discovering MCP configs…", "Scanning servers & tools…", "Checking secrets & permissions…", "Scoring your setup…"], () => scanFiles(targets, { checkNetwork, lock }))
+            : await scanFiles(targets, { checkNetwork, lock });
+        if (interactive)
+            await printAnimatedReport(report, ui);
+        else {
+            const rendered = render(report, format);
+            if (out) {
+                writeFileSync(out, rendered + "\n");
+                console.log(`Report written to ${out} — score ${report.score}/100 (grade ${report.grade})`);
+            }
+            else
+                console.log(rendered);
+        }
+        if (baselineFile) {
+            if (!existsSync(baselineFile)) {
+                console.error(`Baseline not found: ${baselineFile}`);
+                return 2;
+            }
+            const base = JSON.parse(readFileSync(baselineFile, "utf8"));
+            console.log("\n" + formatDiff(diffReports(base, report)));
+        }
+        const worst = report.findings.reduce((m, f) => Math.max(m, RANK[f.severity]), 0);
+        if (minScore !== null && report.score < minScore)
+            return 1;
+        return worst >= RANK[failOn] ? 1 : 0;
+    };
+    const code = await runOnce();
+    if (!watchMode)
+        return code;
+    console.log(`\n👀 Watching ${targets.join(", ")} — Ctrl+C to stop.`);
+    let timer;
+    for (const f of targets) {
+        watch(f, () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => { console.log(`\n— ${new Date().toLocaleTimeString()} change detected —`); void runOnce(); }, 250);
+        });
+    }
+    return await new Promise(() => { });
 }
 main(process.argv.slice(2)).then((code) => process.exit(code), (err) => { console.error(err); process.exit(2); });
