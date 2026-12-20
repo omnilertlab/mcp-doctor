@@ -4,7 +4,14 @@ All notable changes to `@omnilertlab/mcp-doctor` (CLI + MCP server).
 Format follows [Keep a Changelog](https://keepachangelog.com); versions are
 the npm releases.
 
-## Unreleased
+## Unreleased (0.4.0, pending npm publish)
+
+- **Opt-in analytics + crash reporting, off by default**: `telemetry
+  on|off|status|preview|delete`, `--telemetry/--no-telemetry`,
+  `DO_NOT_TRACK` honoured, never prompts or sends in CI/non-TTY. Payload
+  allowlist only (version, OS, score band, finding counts by category,
+  scrubbed crash frames) — never configs, secrets, paths or server names.
+  40 tests.
 
 - **Windows + Linux support, tested**: config discovery for Claude Desktop,
   Cursor, VS Code and Windsurf on Windows (`%APPDATA%`) and Linux (`~/.config`),

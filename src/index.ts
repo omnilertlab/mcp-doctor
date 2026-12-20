@@ -8,6 +8,10 @@ import {
 import { formatReport } from "./report.js";
 import { buildLock, extractServers, scanFiles } from "./scanner.js";
 import { serve } from "./server.js";
+import {
+  buildCrashEvent, buildScanEvent, deleteConsent, maybePromptConsent,
+  readConsent, sendEvent, telemetryEnabled, writeConsent,
+} from "./telemetry.js";
 import { banner, printAnimatedReport, uiOptions, withSpinner } from "./ui.js";
 import type { LockBaseline, ScanReport, Severity } from "./types.js";
 
@@ -21,6 +25,7 @@ Usage:
   mcp-doctor explain <rule>                        why a rule matters + how to fix it
   mcp-doctor lock [config.json ...] [--out file]   write mcp-lock.json baseline
   mcp-doctor serve                                 MCP server (stdio): scan/score/fix/explain
+  mcp-doctor telemetry on|off|status|preview|delete  anonymous stats consent (default: off)
 
 Options:
   --format <fmt>      text|json|sarif|markdown|html|badge|github (default: text)
@@ -32,6 +37,8 @@ Options:
   --min-score <n>     exit 1 if the score is below n (CI gate)
   --watch             re-scan whenever a config file changes
   --no-animation      plain output (also: NO_COLOR, CI, non-TTY auto-disable)
+  --telemetry         send anonymous aggregate stats for this run (opt-in)
+  --no-telemetry      never send stats for this run (default)
   --write             fix: actually write files (keeps a .bak backup)
   --out <file>        lock baseline / report output file
   -h, --help · -v, --version
@@ -59,12 +66,27 @@ async function main(argv: string[]): Promise<number> {
   if (args.includes("-v") || args.includes("--version")) { console.log(VERSION); return 0; }
   if (args[0] === "serve") { serve(); return await new Promise<number>(() => {}); }
   if (args[0] === "explain") { console.log(explainRule(args[1] ?? "")); return args[1] ? 0 : 2; }
+  if (args[0] === "telemetry") {
+    const sub = args[1] ?? "status";
+    if (sub === "on") { writeConsent("opted-in"); console.log("Anonymous stats ON. Sends only version, OS, score band, finding counts by category, scrubbed crash frames. Turn off: mcp-doctor telemetry off"); return 0; }
+    if (sub === "off") { writeConsent("opted-out"); console.log("Anonymous stats OFF. Nothing will be sent."); return 0; }
+    if (sub === "delete") { deleteConsent(); console.log("Telemetry consent deleted. Default is OFF; you may be asked once on an interactive run."); return 0; }
+    if (sub === "status") { console.log(`telemetry: ${readConsent()} (effective this run: ${telemetryEnabled() ? "on" : "off"})`); return 0; }
+    if (sub === "preview") {
+      const report = await scanFiles(args.slice(2).length ? args.slice(2) : discoverConfigs());
+      console.log(JSON.stringify(buildScanEvent(report), null, 2));
+      console.log("Preview only — nothing was sent.");
+      return 0;
+    }
+    console.error("Usage: mcp-doctor telemetry on|off|status|preview|delete"); return 2;
+  }
 
   const command = ["lock", "fix", "diff"].includes(args[0]) ? args.shift()! : (args[0] === "scan" ? (args.shift(), "scan") : "scan");
   const files: string[] = [];
   let format: Format = "text", checkNetwork = false, watchMode = false, write = false;
   let lockFile: string | null = null, baselineFile: string | null = null;
   let failOn: Severity = "high", out: string | null = null, minScore: number | null = null;
+  let telemetryFlag: boolean | null = null;
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === "--json") format = "json";
@@ -81,6 +103,8 @@ async function main(argv: string[]): Promise<number> {
     else if (a === "--fail-on") failOn = args[++i] as Severity;
     else if (a === "--min-score") minScore = Number(args[++i]);
     else if (a === "--out") out = args[++i];
+    else if (a === "--telemetry") telemetryFlag = true;
+    else if (a === "--no-telemetry") telemetryFlag = false;
     else if (["--no-animation","--no-color","--plain"].includes(a)) { /* handled by uiOptions */ }
     else if (a.startsWith("-")) { console.error(`Unknown option: ${a}\n\n${HELP}`); return 2; }
     else files.push(a);
@@ -143,6 +167,7 @@ async function main(argv: string[]): Promise<number> {
   const ui = uiOptions(argv);
   const interactive = format === "text" && !out && ui.color;
   const runOnce = async (): Promise<number> => {
+    if (interactive && !watchMode) await maybePromptConsent({ flag: telemetryFlag });
     if (interactive && !watchMode) console.log(banner(ui, VERSION));
     const report = interactive
       ? await withSpinner(ui, ["Discovering MCP configs…", "Scanning servers & tools…", "Checking secrets & permissions…", "Scoring your setup…"], () => scanFiles(targets, { checkNetwork, lock }))
@@ -153,6 +178,7 @@ async function main(argv: string[]): Promise<number> {
       if (out) { writeFileSync(out, rendered + "\n"); console.log(`Report written to ${out} — score ${report.score}/100 (grade ${report.grade})`); }
       else console.log(rendered);
     }
+    void sendEvent(buildScanEvent(report), { flag: telemetryFlag });
     if (baselineFile) {
       if (!existsSync(baselineFile)) { console.error(`Baseline not found: ${baselineFile}`); return 2; }
       const base = JSON.parse(readFileSync(baselineFile, "utf8")) as ScanReport;
@@ -178,5 +204,12 @@ async function main(argv: string[]): Promise<number> {
 
 main(process.argv.slice(2)).then(
   (code) => process.exit(code),
-  (err) => { console.error(err); process.exit(2); },
+  async (err) => {
+    // Crash reporting is opt-in like everything else; message never sent.
+    await sendEvent(buildCrashEvent(err), {
+      flag: process.argv.includes("--telemetry") ? true
+        : process.argv.includes("--no-telemetry") ? false : null,
+    }).catch(() => false);
+    console.error(err); process.exit(2);
+  },
 );

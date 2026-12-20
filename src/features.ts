@@ -1,7 +1,7 @@
 import { extractServers, runnerName, scanServers, scoreFindings } from "./scanner.js";
 import type { Finding, McpServerConfig, ScanReport, Severity } from "./types.js";
 
-export const VERSION = "0.3.1";
+export const VERSION = "0.4.0";
 
 /* ---------------- explain: rule catalog ---------------- */
 export const RULE_INFO: Record<string, { title: string; why: string; fix: string }> = {

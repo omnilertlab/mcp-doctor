@@ -36,7 +36,7 @@ package or one hard-coded API key is all it takes. `mcp-doctor` audits every
 MCP config on your machine, explains each risk in plain language, tells you
 exactly how to fix it, and scores your setup from 0–100.
 
-| 🔒 Local & private | ⚡ Zero setup | 🧪 33 tests | 📦 Zero dependencies |
+| 🔒 Local & private | ⚡ Zero setup | 🧪 40 tests | 📦 Zero dependencies |
 |---|---|---|---|
 | Nothing leaves your machine; secrets are always redacted | Auto-discovers Claude, Cursor, VS Code & Windsurf configs | CLI + MCP server modes covered end-to-end | Pure TypeScript, Node ≥ 18, MIT licensed |
 
@@ -310,9 +310,12 @@ mcp-doctor Verified ($49 once) is an optional paid audit for server authors.
 share the `mcp-doctor` name; always install with the `@omnilertlab` scope.
 
 **Does it send my config anywhere?** No. The CLI and Mac scan are fully local,
-zero runtime dependencies, secrets always redacted in output. The one exception
-is Mac Pro licence activation, which sends your licence key and hostname to
-Polar to verify the licence — never your configs.
+zero runtime dependencies, secrets always redacted in output. Analytics and
+crash reporting are opt-in and off by default (`mcp-doctor telemetry
+on|off|status|preview|delete`, aggregate counts only, `DO_NOT_TRACK` honoured;
+in 0.4.0 — the published 0.3.1 sends nothing at all). Mac Pro licence
+activation sends your licence key and hostname to Polar to verify the licence
+— never your configs.
 
 **Can my agent run it?** Yes — `serve` mode exposes `scan`, `score`, `fix`, and
 `explain` MCP tools, so an agent can audit its own setup and prepare safe fixes.
