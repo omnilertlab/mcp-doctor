@@ -11,6 +11,7 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor"><img src="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg" alt="Glama"></a>
 <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.omnilertlab%2Fmcp-doctor/versions/latest"><img src="https://img.shields.io/badge/MCP%20Registry-io.github.omnilertlab%2Fmcp--doctor-blue.svg" alt="Official MCP Registry"></a>
 <a href="https://mcpservers.org/servers/omnilertlab/mcp-doctor"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org"></a>
+<a href="https://github.com/Sagargupta16/awesome-mcp-servers"><img src="https://sagargupta.online/awesome-mcp-servers/badge.svg" alt="Listed in Awesome MCP Servers"></a>
 <a href="https://ledger.omnilert.tech/verified/mcp-doctor"><img src="https://ledger-api.omnilert.tech/v1/badge/verified/mcp-doctor.svg" alt="mcp-doctor Verified"></a>
 </p>
 <p>
