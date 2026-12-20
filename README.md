@@ -27,6 +27,8 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 </p>
 <p><a href="https://mcp-doctor.omnilert.tech"><strong>🌐 Website: mcp-doctor.omnilert.tech</strong></a></p>
 </div>
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-omnilertlab-mcp-doctor-b1910885/badge.svg)](https://www.tensorblock.co/mcp/servers/github-omnilertlab-mcp-doctor-b1910885)
+
 
 > **Your MCP config is probably leaking a key and giving an agent root. Find out in 10 seconds.**
 
