@@ -1,0 +1,178 @@
+name: "mcp-doctor MCP config scan"
+description: >-
+  Scan MCP client configs (Claude, Cursor, VS Code, Windsurf) for leaked
+  secrets, dangerous tools, tool poisoning and schema drift. Fails CI on
+  findings at/above a severity, or below a minimum security score.
+author: "OmniLertLab"
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  paths:
+    description: >-
+      MCP config files to scan, space- or newline-separated
+      (e.g. ".cursor/mcp.json .vscode/mcp.json"). Empty = auto-discover
+      local client configs (rarely useful in CI).
+    required: false
+    default: ""
+  fail-on:
+    description: "Fail if a finding is at/above this severity: critical|high|medium|low"
+    required: false
+    default: "high"
+  min-score:
+    description: "Fail if the security score (0-100) is below this. 0 disables the gate."
+    required: false
+    default: "0"
+  format:
+    description: "Log output format: text|json|sarif|markdown|github"
+    required: false
+    default: "text"
+  version:
+    description: "Pinned @omnilertlab/mcp-doctor npm version to run"
+    required: false
+    default: "0.3.1"
+  sarif-file:
+    description: >-
+      If set, also write a SARIF report to this path (for
+      github/codeql-action/upload-sarif).
+    required: false
+    default: ""
+
+outputs:
+  score:
+    description: "Security score, 0-100"
+    value: ${{ steps.scan.outputs.score }}
+  grade:
+    description: "Letter grade, A-F"
+    value: ${{ steps.scan.outputs.grade }}
+  findings:
+    description: "Total number of findings"
+    value: ${{ steps.scan.outputs.findings }}
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+
+    - id: scan
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_MIN_SCORE: ${{ inputs.min-score }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: |
+        # Validate inputs (passed via env, never interpolated into the script).
+        case "$INPUT_FAIL_ON" in
+          critical|high|medium|low) ;;
+          *) echo "::error::fail-on must be critical|high|medium|low (got '$INPUT_FAIL_ON')"; exit 2 ;;
+        esac
+        case "$INPUT_FORMAT" in
+          text|json|sarif|markdown|github) ;;
+          *) echo "::error::format must be text|json|sarif|markdown|github (got '$INPUT_FORMAT')"; exit 2 ;;
+        esac
+        case "$INPUT_MIN_SCORE" in
+          ''|*[!0-9]*) echo "::error::min-score must be an integer 0-100 (got '$INPUT_MIN_SCORE')"; exit 2 ;;
+        esac
+        if [ "$INPUT_MIN_SCORE" -gt 100 ]; then
+          echo "::error::min-score must be 0-100 (got '$INPUT_MIN_SCORE')"; exit 2
+        fi
+        if ! printf '%s' "$INPUT_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$'; then
+          echo "::error::version must be an exact semver pin (got '$INPUT_VERSION')"; exit 2
+        fi
+
+        # Split paths on whitespace/newlines.
+        PATHS_FLAT=$(printf '%s' "$INPUT_PATHS" | tr '\n' ' ')
+        read -ra PATHS_ARR <<< "$PATHS_FLAT"
+
+        PKG="@omnilertlab/mcp-doctor@$INPUT_VERSION"
+        JSON_FILE=$(mktemp)
+
+        # Resolve paths to absolute, then run npx from a temp dir so a
+        # same-named local package.json (e.g. this repo itself) cannot
+        # shadow the pinned npm release.
+        ABS_PATHS=()
+        for p in "${PATHS_ARR[@]}"; do
+          case "$p" in
+            /*) ABS_PATHS+=("$p") ;;
+            *) ABS_PATHS+=("$PWD/$p") ;;
+          esac
+        done
+        RUN_DIR=$(mktemp -d)
+        run_scan() {
+          (cd "$RUN_DIR" && npx --yes "$PKG" scan "${ABS_PATHS[@]}" "$@")
+        }
+
+        set +e
+        run_scan --format json --fail-on "$INPUT_FAIL_ON" > "$JSON_FILE"
+        SCAN_CODE=$?
+        set -e
+
+        # Parse score/grade/findings; a parse failure means the scanner itself
+        # crashed (bad path, download failure) — surface it distinctly.
+        if ! PARSED=$(node -e '
+          const fs = require("fs");
+          let r;
+          try { r = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); }
+          catch (e) { console.error("mcp-doctor did not produce JSON: " + e.message); process.exit(1); }
+          if (typeof r.score !== "number" || !r.grade) { console.error("Unexpected mcp-doctor JSON shape"); process.exit(1); }
+          const s = r.summary || {};
+          console.log([r.score, r.grade, (r.findings || []).length,
+            s.critical || 0, s.high || 0, s.medium || 0, s.low || 0].join(" "));
+        ' "$JSON_FILE"); then
+          echo "::error::mcp-doctor scan failed to run (exit $SCAN_CODE). Check paths and version."
+          cat "$JSON_FILE" || true
+          exit 2
+        fi
+        read -r SCORE GRADE FINDINGS N_CRIT N_HIGH N_MED N_LOW <<< "$PARSED"
+
+        {
+          echo "score=$SCORE"
+          echo "grade=$GRADE"
+          echo "findings=$FINDINGS"
+        } >> "$GITHUB_OUTPUT"
+
+        echo "mcp-doctor: score $SCORE/100 (grade $GRADE) — $FINDINGS finding(s): $N_CRIT critical, $N_HIGH high, $N_MED medium, $N_LOW low"
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          {
+            echo "### 🩺 mcp-doctor MCP config scan"
+            echo ""
+            echo "| Score | Grade | Critical | High | Medium | Low |"
+            echo "|---|---|---|---|---|---|"
+            echo "| $SCORE/100 | $GRADE | $N_CRIT | $N_HIGH | $N_MED | $N_LOW |"
+          } >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+        # Display run in the requested format (never decides pass/fail).
+        if [ "$INPUT_FORMAT" != "json" ]; then
+          set +e
+          if [ "$INPUT_FORMAT" = "sarif" ] && [ -n "$INPUT_SARIF_FILE" ]; then
+            run_scan --format sarif --fail-on "$INPUT_FAIL_ON" > "$INPUT_SARIF_FILE"
+            cat "$INPUT_SARIF_FILE"
+          else
+            run_scan --format "$INPUT_FORMAT" --fail-on "$INPUT_FAIL_ON"
+          fi
+          set -e
+        fi
+
+        # SARIF side-file for code-scanning upload.
+        if [ -n "$INPUT_SARIF_FILE" ] && [ "$INPUT_FORMAT" != "sarif" ]; then
+          set +e
+          run_scan --format sarif --fail-on "$INPUT_FAIL_ON" > "$INPUT_SARIF_FILE"
+          set -e
+        fi
+
+        if [ "$SCAN_CODE" -ne 0 ]; then
+          echo "::error::mcp-doctor found findings at/above '$INPUT_FAIL_ON' severity (score $SCORE/100, grade $GRADE)."
+          exit "$SCAN_CODE"
+        fi
+        if [ "$SCORE" -lt "$INPUT_MIN_SCORE" ]; then
+          echo "::error::mcp-doctor score $SCORE/100 is below min-score $INPUT_MIN_SCORE."
+          exit 1
+        fi
+        echo "mcp-doctor: pass (fail-on=$INPUT_FAIL_ON, min-score=$INPUT_MIN_SCORE)."

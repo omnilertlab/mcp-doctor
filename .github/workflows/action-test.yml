@@ -1,0 +1,61 @@
+name: Action test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  good-config:
+    name: Good config passes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: scan
+        uses: ./
+        with:
+          paths: examples/good-config.json
+          fail-on: high
+          min-score: "80"
+          format: github
+          sarif-file: mcp-doctor.sarif
+      - name: Assert outputs
+        env:
+          SCORE: ${{ steps.scan.outputs.score }}
+          GRADE: ${{ steps.scan.outputs.grade }}
+        run: |
+          echo "score=$SCORE grade=$GRADE"
+          test "$SCORE" -ge 80
+          test -s mcp-doctor.sarif
+          node -e 'const s=require("./mcp-doctor.sarif"); if(s.version!=="2.1.0") process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcp-doctor-sarif
+          path: mcp-doctor.sarif
+
+  bad-config:
+    name: Bad config fails the gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: scan
+        continue-on-error: true
+        uses: ./
+        with:
+          paths: examples/bad-config.json
+          fail-on: high
+          format: text
+      - name: Assert the action failed
+        env:
+          OUTCOME: ${{ steps.scan.outcome }}
+          SCORE: ${{ steps.scan.outputs.score }}
+        run: |
+          echo "outcome=$OUTCOME score=$SCORE"
+          if [ "$OUTCOME" != "failure" ]; then
+            echo "::error::Action should have failed on examples/bad-config.json but outcome was '$OUTCOME'"
+            exit 1
+          fi

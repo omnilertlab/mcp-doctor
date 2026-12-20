@@ -112,6 +112,51 @@ or a pre-commit hook so a dangerous MCP config never lands in your repo.
 Supported config shapes: `mcpServers` (Claude/Cursor/Windsurf), `servers` (VS Code),
 and nested per-project `.claude.json`.
 
+## GitHub Action — scan MCP configs in CI
+
+Gate pull requests on your MCP config security score:
+
+```yaml
+name: MCP config scan
+on: [push, pull_request]
+permissions:
+  contents: read
+  security-events: write # only needed for the SARIF upload below
+jobs:
+  mcp-doctor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: scan
+        uses: omnilertlab/mcp-doctor@v1
+        with:
+          paths: .cursor/mcp.json .vscode/mcp.json
+          fail-on: high        # critical|high|medium|low
+          min-score: "80"      # 0 disables the score gate
+          format: github       # text|json|sarif|markdown|github
+          sarif-file: mcp-doctor.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: mcp-doctor.sarif
+      - run: echo "score=${{ steps.scan.outputs.score }} grade=${{ steps.scan.outputs.grade }}"
+```
+
+Inputs: `paths` (space/newline separated), `fail-on`, `min-score`, `format`,
+`version` (pinned npm version, default `0.3.1`), `sarif-file`.
+Outputs: `score`, `grade`, `findings`. The action runs the pinned npm
+release — a security scanner should not auto-install whatever shipped today.
+
+## Install with Homebrew
+
+```bash
+brew tap omnilertlab/tap
+brew install mcp-doctor
+```
+
+Or the one-liner that needs no install at all:
+`npx @omnilertlab/mcp-doctor@0.3.1`.
+
 ## Use it as an MCP server
 
 `mcp-doctor` also speaks MCP itself, so your agent can audit its own setup.
