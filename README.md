@@ -276,7 +276,7 @@ applied — that's this.
 
 ```bash
 npm install
-npm test          # build + 33 tests (Ubuntu/Windows/macOS CI)
+npm test          # build + 40 tests (Ubuntu/Windows/macOS CI)
 npm run scan:example
 ```
 
