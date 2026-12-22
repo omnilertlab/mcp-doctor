@@ -5,7 +5,7 @@
 Find leaked secrets, dangerous permissions, tool poisoning and schema drift<br>
 in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you.</p>
 <p><code>npx @omnilertlab/mcp-doctor@0.3.1</code></p>
-<p>Free, local, no account. If it catches something in your config, a ⭐ <a href="https://github.com/omnilertlab/mcp-doctor">star</a> helps other MCP users find it.</p>
+<p><strong>100% offline · zero telemetry · secrets always redacted.</strong> Free, local, no account. If it catches something in your config, a ⭐ <a href="https://github.com/omnilertlab/mcp-doctor">star</a> helps other MCP users find it.</p>
 <p>
 <a href="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml"><img src="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
@@ -15,6 +15,8 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 <a href="https://mcpservers.org/servers/omnilertlab/mcp-doctor"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org"></a>
 <a href="https://github.com/Sagargupta16/awesome-mcp-servers"><img src="https://sagargupta.online/awesome-mcp-servers/badge.svg" alt="Listed in Awesome MCP Servers"></a>
 <a href="https://www.tensorblock.co/mcp/servers/github-omnilertlab-mcp-doctor-b1910885"><img src="https://mcp-index.tensorblock.co/v1/servers/github-omnilertlab-mcp-doctor-b1910885/badge.svg" alt="Indexed on TensorBlock MCP Index"></a>
+<a href="https://peerpush.com/p/mcp-doctor"><img src="https://img.shields.io/badge/PeerPush-mcp--doctor-blue.svg" alt="PeerPush"></a>
+<a href="https://mcprush.com/omnilertlab/doctor-mcp"><img src="https://img.shields.io/badge/mcprush-Grade_A_96%2F100-green.svg" alt="mcprush Grade A"></a>
 <a href="https://ledger.omnilert.tech/verified/mcp-doctor"><img src="https://ledger-api.omnilert.tech/v1/badge/verified/mcp-doctor.svg" alt="mcp-doctor Verified"></a>
 </p>
 <p>
@@ -32,6 +34,8 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 </div>
 
 > **Your MCP config is probably leaking a key and giving an agent root. Find out in 10 seconds.**
+>
+> Broken server, dead binary, `spawn … ENOENT`, leaked token, unpinned `npx -y` — mcp-doctor names the exact problem and the fix, locally, with nothing transmitted.
 
 MCP servers run with your privileges, and your agent decides when to call them.
 One filesystem server pointed at `/`, one shell server, one unpinned `npx -y`
