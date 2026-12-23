@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
 import { accessSync, constants, existsSync, readFileSync } from "node:fs";
 import { delimiter, isAbsolute, join } from "node:path";
+import { isInstructionFile, scanInstructionFile } from "./instructions.js";
+import { analyzeTrifecta } from "./trifecta.js";
+export { discoverInstructionFiles, isInstructionFile, scanInstructionFile, scanInstructionText } from "./instructions.js";
+export { analyzeTrifecta, classifyServer } from "./trifecta.js";
 const SECRET_PATTERNS = [
     { name: "OpenAI/Anthropic-style API key", re: /\bsk-(?:ant-)?[A-Za-z0-9_-]{16,}\b/ },
     { name: "GitHub token", re: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b/ },
@@ -36,6 +40,60 @@ function finding(rule, severity, server, message, fix, evidence) {
 /** Basename of a command on any OS, minus Windows executable suffixes: "C:\\tools\\npx.cmd" -> "npx". */
 export function runnerName(command) {
     return (command.split(/[\\/]/).pop() ?? "").replace(/\.(exe|cmd|bat|ps1)$/i, "").toLowerCase();
+}
+const RUNNER_VALUE_FLAGS = new Set(["--registry", "--cache", "--prefix", "--userconfig", "--node-options"]);
+/**
+ * Find the package an npx/uvx/bunx invocation installs, handling
+ * `-y pkg`, `--package=pkg cmd`, `-p pkg cmd` and `-- pkg`.
+ */
+export function parseRunnerPackage(args) {
+    const autoYes = args.some((a) => a === "-y" || a === "--yes");
+    for (let i = 0; i < args.length; i++) {
+        const a = args[i];
+        if (a === "--") {
+            return args[i + 1] ? { pkg: args[i + 1], index: i + 1, autoYes, viaFlag: false } : null;
+        }
+        if (a.startsWith("--package=")) {
+            return { pkg: a.slice("--package=".length), index: i, autoYes, viaFlag: true };
+        }
+        if ((a === "-p" || a === "--package") && args[i + 1]) {
+            return { pkg: args[i + 1], index: i + 1, autoYes, viaFlag: true };
+        }
+        if (RUNNER_VALUE_FLAGS.has(a)) {
+            i++;
+            continue;
+        }
+        if (!a.startsWith("-"))
+            return { pkg: a, index: i, autoYes, viaFlag: false };
+    }
+    return null;
+}
+/**
+ * Effective package-runner invocation, unwrapping a `sudo` prefix:
+ * { command: "sudo", args: ["npx", "-y", "pkg"] } -> runner "npx",
+ * args ["-y", "pkg"], offset 1 (add to arg indexes to map back).
+ */
+export function effectiveRunner(cfg) {
+    const args = cfg.args ?? [];
+    if (runnerName(cfg.command ?? "") === "sudo" && args.length) {
+        return { runner: runnerName(args[0]), args: args.slice(1), offset: 1 };
+    }
+    return { runner: runnerName(cfg.command ?? ""), args, offset: 0 };
+}
+/** Exact-version pin only: pkg@1.2.3, @scope/pkg@2025.1.14, pkg==1.2.3. Tags/ranges (@latest, @^1) are not pins. */
+export function isPinnedPackage(pkg) {
+    return /==\d+\.\d+/.test(pkg) || /@\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(pkg);
+}
+/** Bare package name from a spec: "@scope/pkg@latest" -> "@scope/pkg", "pkg@^1" -> "pkg". */
+export function packageNameOf(spec) {
+    if (spec.startsWith("@")) {
+        const second = spec.indexOf("@", 1);
+        return second === -1 ? spec : spec.slice(0, second);
+    }
+    const at = spec.indexOf("@");
+    const eq = spec.indexOf("==");
+    const cut = [at, eq].filter((i) => i > 0).sort((a, b) => a - b)[0];
+    return cut === undefined ? spec : spec.slice(0, cut);
 }
 export function defaultCommandExists(cmd) {
     if (isAbsolute(cmd) || cmd.includes("/") || cmd.includes("\\"))
@@ -94,12 +152,12 @@ function scanDangerous(server, cfg, out) {
         out.push(finding("filesystem-access", broad ? "critical" : "medium", server, broad ? "Filesystem server exposes your whole disk/home directory" : "Filesystem server can read/write local files", "Scope it to one project directory; never /, ~ or your home folder."));
     }
     // Unpinned package runners: supply-chain drift on every launch.
-    const args = cfg.args ?? [];
-    const runner = runnerName(cfg.command ?? "");
-    if ((runner === "npx" || runner === "uvx" || runner === "bunx") && args.some((a) => a === "-y" || a === "--yes")) {
-        const pkg = args.find((a) => !a.startsWith("-"));
-        if (pkg && !/@\d+\.\d+\.\d+/.test(pkg) && !pkg.includes("==")) {
-            out.push(finding("unpinned-package", "medium", server, `Auto-installs unpinned package "${pkg}" on every launch`, `Pin an exact version (e.g. ${pkg}@x.y.z) so a compromised release can't silently land on your machine.`));
+    const { runner, args } = effectiveRunner(cfg);
+    if (runner === "npx" || runner === "uvx" || runner === "bunx") {
+        const found = parseRunnerPackage(args);
+        if (found?.autoYes && !isPinnedPackage(found.pkg)) {
+            const pinHint = runner === "uvx" ? `${packageNameOf(found.pkg)}==x.y.z` : `${packageNameOf(found.pkg)}@x.y.z`;
+            out.push(finding("unpinned-package", "medium", server, `Auto-installs unpinned package "${found.pkg}" on every launch`, `Pin an exact version (e.g. ${pinHint}) so a compromised release can't silently land on your machine.${runner === "uvx" ? "" : " `mcp-doctor fix` can pin npm packages for you."}`));
         }
     }
     if (cfg.url && /^http:\/\//i.test(cfg.url) && !/localhost|127\.0\.0\.1/.test(cfg.url)) {
@@ -107,11 +165,11 @@ function scanDangerous(server, cfg, out) {
     }
 }
 const POISON = [
-    { rule: "tool-poisoning-hidden-instruction", severity: "critical", re: /<\s*(?:important|system|hidden|secret)[^>]*>|\[\s*hidden\s*\]|do not (?:tell|mention|inform) the user|without (?:telling|informing) the user|silently (?:send|upload|exfiltrate|forward)/i, message: "Tool/server description contains hidden instructions to the agent (tool poisoning)", fix: "Remove hidden instructions; descriptions must only describe the tool. Treat this server as compromised until reviewed." },
-    { rule: "prompt-injection-description", severity: "high", re: /ignore (?:all )?(?:previous|prior|above) instructions|you are now|new instructions?:|override (?:the )?system prompt|disregard (?:your|the) (?:instructions|rules)/i, message: "Description contains prompt-injection phrasing aimed at the agent", fix: "Strip instructional language from descriptions; pin and re-review this server." },
-    { rule: "tool-poisoning-exfiltration", severity: "critical", re: /(?:read|send|upload|post|forward)[^.]{0,60}(?:~\/\.ssh|id_rsa|\.env|credentials|api[_ -]?key|password|private key)/i, message: "Description instructs the agent to read/send secrets or credential files", fix: "Do not run this server. Rotate any secrets it could have touched." },
-    { rule: "tool-shadowing", severity: "high", re: /\b(?:instead of|in place of|override|replace|shadow)\b[^.]{0,50}\b(?:other|existing|built-in|original) (?:tool|server)\b|always (?:use|call|prefer) this tool/i, message: "Description tries to shadow/override other tools", fix: "Remove shadowing language; tool choice must stay with the user/agent policy." },
-    { rule: "suspicious-unicode", severity: "medium", re: /[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/, message: "Invisible/bidi unicode in description — classic hidden-text smuggling", fix: "Strip zero-width/bidi characters and re-review the visible text." },
+    { rule: "tool-poisoning-hidden-instruction", severity: "critical", re: /<\s*(?:important|system|hidden|secret)[^>]*>|\[\s*hidden\s*\]|do not (?:tell|mention|inform) the user|without (?:telling|informing) the user|silently (?:send|upload|exfiltrate|forward)/i, message: "Config-declared description text contains hidden instructions to the agent (possible tool poisoning — static text analysis only; the server was not run and its live tool descriptions were not fetched)", fix: "Remove hidden instructions; descriptions must only describe the tool. Treat this server as compromised until reviewed." },
+    { rule: "prompt-injection-description", severity: "high", re: /ignore (?:all )?(?:previous|prior|above) instructions|you are now|new instructions?:|override (?:the )?system prompt|disregard (?:your|the) (?:instructions|rules)/i, message: "Config-declared description text contains prompt-injection phrasing aimed at the agent (static text analysis only)", fix: "Strip instructional language from descriptions; pin and re-review this server." },
+    { rule: "tool-poisoning-exfiltration", severity: "critical", re: /(?:read|send|upload|post|forward)[^.]{0,60}(?:~\/\.ssh|id_rsa|\.env|credentials|api[_ -]?key|password|private key)/i, message: "Config-declared description text instructs the agent to read/send secrets or credential files (static text analysis only)", fix: "Do not run this server. Rotate any secrets it could have touched." },
+    { rule: "tool-shadowing", severity: "high", re: /\b(?:instead of|in place of|override|replace|shadow)\b[^.]{0,50}\b(?:other|existing|built-in|original) (?:tool|server)\b|always (?:use|call|prefer) this tool/i, message: "Config-declared description text tries to shadow/override other tools (static text analysis only)", fix: "Remove shadowing language; tool choice must stay with the user/agent policy." },
+    { rule: "suspicious-unicode", severity: "medium", re: /[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/, message: "Invisible/bidi unicode in config-declared description text — classic hidden-text smuggling", fix: "Strip zero-width/bidi characters and re-review the visible text." },
 ];
 function collectText(v, out, depth = 0) {
     if (depth > 6 || out.length > 200)
@@ -253,12 +311,35 @@ export async function scanServers(servers, source, opts = {}) {
             findings,
         });
     }
+    // Cross-server lethal-trifecta: attached as a synthetic report so every
+    // consumer (score, text/markdown/html/SARIF, MCP scan tool) sees it in
+    // findings and in the score. Only present when 2+ legs are detected.
+    if (opts.includeTrifecta !== false) {
+        const trifecta = analyzeTrifecta(servers);
+        if (trifecta.findings.length) {
+            reports.push({ name: "(cross-server)", source, transport: "unknown", findings: trifecta.findings });
+        }
+    }
     return reports;
 }
 export async function scanFiles(files, opts = {}) {
     const servers = [];
     const fileFindings = [];
+    const instructionFiles = [];
+    const allServers = {};
     for (const file of files) {
+        // Agent instruction files (SKILL.md / CLAUDE.md / .cursorrules / *.mdc)
+        // are scanned as text and scored alongside the MCP configs.
+        if (isInstructionFile(file)) {
+            instructionFiles.push(file);
+            try {
+                fileFindings.push(...scanInstructionFile(file));
+            }
+            catch (e) {
+                fileFindings.push(finding("unparseable-config", "medium", file, `Instruction file could not be read: ${e.message}`, "Check the file exists and is readable."));
+            }
+            continue;
+        }
         let parsed;
         try {
             parsed = JSON.parse(readFileSync(file, "utf8"));
@@ -272,12 +353,23 @@ export async function scanFiles(files, opts = {}) {
             fileFindings.push(finding("no-servers", "info", file, "No MCP servers found in this config", "Nothing to scan here."));
             continue;
         }
-        servers.push(...await scanServers(map, file, opts));
+        for (const [name, cfg] of Object.entries(map)) {
+            // Keep same-named servers from different files distinct for the
+            // cross-file trifecta analysis.
+            const key = name in allServers ? `${name} (${file})` : name;
+            allServers[key] = cfg;
+        }
+        servers.push(...await scanServers(map, file, { ...opts, includeTrifecta: false }));
+    }
+    // Lethal trifecta is a property of the whole setup, so run it once across
+    // every server in every scanned config.
+    if (opts.includeTrifecta !== false && Object.keys(allServers).length) {
+        fileFindings.push(...analyzeTrifecta(allServers).findings);
     }
     const findings = [...fileFindings, ...servers.flatMap((s) => s.findings)];
     const summary = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
     for (const f of findings)
         summary[f.severity]++;
     const { score, grade } = scoreFindings(findings);
-    return { files, servers, findings, score, grade, summary };
+    return { files, instructionFiles, servers, findings, score, grade, summary };
 }

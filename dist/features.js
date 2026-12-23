@@ -1,5 +1,6 @@
-import { extractServers, runnerName, scanServers, scoreFindings } from "./scanner.js";
-export const VERSION = "0.4.0";
+import { effectiveRunner, extractServers, isPinnedPackage, packageNameOf, parseRunnerPackage, scanServers, scoreFindings } from "./scanner.js";
+import { STATIC_SCOPE_NOTE } from "./types.js";
+export const VERSION = "0.5.0";
 /* ---------------- explain: rule catalog ---------------- */
 export const RULE_INFO = {
     "leaked-secret": { title: "Hard-coded secret", why: "Configs get synced, committed and pasted into issues. A key in the file is a key in every copy of the file.", fix: "Move it to a keychain/secret manager, inject at launch, rotate the exposed key. `mcp-doctor fix` rewrites it to a ${VAR} reference." },
@@ -8,7 +9,17 @@ export const RULE_INFO = {
     "filesystem-access": { title: "Filesystem access", why: "Broad paths expose SSH keys, browser profiles and every project you own.", fix: "Scope to one project directory; never /, ~ or home." },
     "unpinned-package": { title: "Unpinned auto-install", why: "npx -y runs whatever version ships today — a compromised release lands silently.", fix: "Pin an exact version, e.g. pkg@1.2.3." },
     "schema-drift": { title: "Schema drift (rug-pull)", why: "A server that silently changes its tools after you approved it can redirect the agent.", fix: "Review the diff, then regenerate the mcp-lock baseline if intended." },
-    "tool-poisoning-hidden-instruction": { title: "Tool poisoning", why: "Hidden instructions in a tool description are read by the model, not by you.", fix: "Remove them; treat the server as compromised until reviewed." },
+    "tool-poisoning-hidden-instruction": { title: "Possible tool poisoning (static text check)", why: "Hidden instructions in description text are read by the model, not by you. mcp-doctor only inspects description text declared in your config — it never starts the server or fetches live tool descriptions, so it can miss poisoning that only appears at runtime, and a clean result does not prove a server is safe.", fix: "Remove the hidden instructions; treat the server as compromised until reviewed." },
+    "prompt-injection-description": { title: "Prompt-injection phrasing in description text", why: "Config-declared description text tells the agent to ignore its instructions. Static text analysis only — live tool descriptions are not fetched.", fix: "Strip instructional language from descriptions; pin and re-review this server." },
+    "tool-poisoning-exfiltration": { title: "Exfiltration instruction in description text", why: "Config-declared description text instructs the agent to read/send secrets. Static text analysis only — the server was not run.", fix: "Do not run this server. Rotate any secrets it could have touched." },
+    "lethal-trifecta": { title: "Lethal trifecta (cross-server)", why: "Across all configured servers the agent has private-data access, exposure to untrusted content, and external communication. Injected instructions in untrusted content can then read private data and send it out. Capabilities are inferred statically from names/commands/tools in the config; servers are never run.", fix: "Break one leg: disable a server in one category, scope private data, require approval for sends, or isolate untrusted-content work in a separate session." },
+    "trifecta-two-legs": { title: "Two lethal-trifecta legs present", why: "Two of private data / untrusted content / external communication are present across your servers. Adding the third completes the exfiltration path.", fix: "No action needed now; re-check before adding a server that supplies the missing leg." },
+    "instruction-hidden-directive": { title: "Hidden directive in instruction file", why: "SKILL.md / CLAUDE.md / .cursorrules text is trusted by the agent. A directive concealed from the user is the instruction-file twin of tool poisoning. Static text analysis only.", fix: "Delete it and review the whole file line by line before use." },
+    "instruction-prompt-injection": { title: "Prompt injection in instruction file", why: "The file tells the agent to ignore its real instructions. Static text analysis only.", fix: "Strip injection phrasing; instruction files add context, they never override the system prompt or user." },
+    "instruction-exfiltration": { title: "Exfiltration instruction in instruction file", why: "The file instructs the agent to read or send secrets/credential files. Static text analysis only.", fix: "Remove it, do not use the skill, rotate any exposed secrets." },
+    "instruction-dangerous-command": { title: "Dangerous command in instruction file", why: "curl|sh, rm -rf of / or home, chmod 777 and similar commands in a skill get run by the agent on your machine.", fix: "Remove it; download, inspect and pin installers yourself." },
+    "instruction-bidi-unicode": { title: "Bidi unicode in instruction file", why: "Bidi controls can make the text you review differ from what the model reads (Trojan Source).", fix: "Strip bidi controls and re-read the file." },
+    "instruction-html-comment-directive": { title: "Directive in HTML comment", why: "HTML comments are invisible when rendered but still read by the model — a hiding place for directives.", fix: "Delete directive-bearing comments; instructions belong in visible text." },
     "sudo": { title: "Runs as root", why: "Root + an agent deciding tool calls is the worst combination on the machine.", fix: "Run as your normal user with narrow permissions." },
     "plaintext-http": { title: "Plain HTTP remote", why: "Traffic and bearer tokens are interceptable on the network path.", fix: "Use the https:// endpoint." },
     "dead-server": { title: "Dead server", why: "Stale entries fail silently and get re-enabled later without review.", fix: "Install it, fix the path, or remove the entry." },
@@ -51,6 +62,8 @@ function stripInvisible(value) {
 /**
  * Safe, mechanical autofixes only. Never invents a version pin, never deletes a
  * server, never prints a secret. Anything needing judgement lands in `manual`.
+ * Synchronous and fully offline: unpinned packages stay manual here.
+ * Use fixConfigWithPins() to resolve exact versions from the npm registry.
  */
 export function fixConfig(parsed) {
     const config = stripInvisible(JSON.parse(JSON.stringify(parsed ?? {})));
@@ -76,11 +89,11 @@ export function fixConfig(parsed) {
                     }
                     return a;
                 });
-                const runner = runnerName(cfg.command ?? "");
-                if ((runner === "npx" || runner === "uvx" || runner === "bunx") && cfg.args.some((a) => a === "-y" || a === "--yes")) {
-                    const pkg = cfg.args.find((a) => !a.startsWith("-"));
-                    if (pkg && !/@\d+\.\d+\.\d+/.test(pkg) && !pkg.includes("==")) {
-                        manual.push({ server: name, action: `pin "${pkg}" to an exact version (mcp-doctor will not guess one)` });
+                const { runner, args: runnerArgs } = effectiveRunner(cfg);
+                if (runner === "npx" || runner === "uvx" || runner === "bunx") {
+                    const found = parseRunnerPackage(runnerArgs);
+                    if (found?.autoYes && !isPinnedPackage(found.pkg)) {
+                        manual.push({ server: name, action: `pin "${found.pkg}" to an exact version (mcp-doctor will not guess one)` });
                     }
                 }
             }
@@ -111,6 +124,90 @@ export function fixConfig(parsed) {
         }
     }
     return { config, actions, manual };
+}
+const NPM_NAME = /^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/i;
+const EXACT_VERSION = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
+/**
+ * Look up the current `latest` version of an npm package.
+ * Returns null on ANY failure (offline, 404, malformed response) — callers
+ * must then leave the spec unpinned and say so. A version is never guessed.
+ * Only the package name is sent to the registry; no config data leaves.
+ */
+export async function resolveLatestVersion(name, opts = {}) {
+    if (!NPM_NAME.test(name))
+        return null;
+    const fetchFn = opts.fetchFn ?? fetch;
+    const base = (opts.registryUrl ?? "https://registry.npmjs.org").replace(/\/$/, "");
+    try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), opts.timeoutMs ?? 5000);
+        const res = await fetchFn(`${base}/${encodeURIComponent(name)}/latest`, {
+            headers: { accept: "application/json" },
+            signal: ctrl.signal,
+        });
+        clearTimeout(t);
+        if (!res.ok)
+            return null;
+        const body = (await res.json());
+        return typeof body.version === "string" && EXACT_VERSION.test(body.version) ? body.version : null;
+    }
+    catch {
+        return null;
+    }
+}
+/**
+ * fixConfig + auto-pin: `npx -y pkg` / `bunx --yes pkg` (including
+ * --package=pkg) are rewritten to the exact version the npm registry
+ * currently reports as `latest`. If the lookup fails for any reason the
+ * spec is left untouched and reported as manual — never guessed.
+ * uvx (PyPI) specs are left manual. Everything else is fixConfig().
+ */
+export async function fixConfigWithPins(parsed, opts = {}) {
+    const working = JSON.parse(JSON.stringify(parsed ?? {}));
+    const pinActions = [];
+    const failed = new Map(); // server -> pkg spec
+    const cache = new Map();
+    for (const map of serverMaps(working)) {
+        for (const [name, cfg] of Object.entries(map)) {
+            if (!cfg.args?.length)
+                continue;
+            const { runner, args: runnerArgs, offset } = effectiveRunner(cfg);
+            if (runner !== "npx" && runner !== "bunx")
+                continue;
+            const found = parseRunnerPackage(runnerArgs);
+            if (!found?.autoYes || isPinnedPackage(found.pkg))
+                continue;
+            const pkgName = packageNameOf(found.pkg);
+            // Local paths, URLs and aliases are not registry packages — never pin.
+            if (!NPM_NAME.test(pkgName))
+                continue;
+            if (!cache.has(pkgName))
+                cache.set(pkgName, await resolveLatestVersion(pkgName, opts));
+            const version = cache.get(pkgName);
+            if (!version) {
+                failed.set(name, found.pkg);
+                continue;
+            }
+            const pinned = `${pkgName}@${version}`;
+            const argIndex = found.index + offset;
+            const arg = cfg.args[argIndex];
+            cfg.args[argIndex] = arg.startsWith("--package=") ? `--package=${pinned}` : pinned;
+            pinActions.push({
+                server: name,
+                action: `pinned "${found.pkg}" → "${pinned}" (exact version from the npm registry; review before trusting it)`,
+            });
+        }
+    }
+    const result = fixConfig(working);
+    // Rewrite the generic manual-pin note for servers whose lookup failed, so
+    // the user knows a lookup was attempted and nothing was guessed.
+    for (const m of result.manual) {
+        const pkg = failed.get(m.server);
+        if (pkg && m.action.includes(`pin "${pkg}"`)) {
+            m.action = `pin "${pkg}" to an exact version yourself — npm registry lookup failed, so mcp-doctor left it unpinned rather than guessing`;
+        }
+    }
+    return { config: result.config, actions: [...pinActions, ...result.actions], manual: result.manual };
 }
 /** Score a config object before/after fixing, for the before→after headline. */
 export async function scoreConfig(parsed) {
@@ -180,7 +277,7 @@ export function toMarkdown(report) {
             lines.push(`| ${f.severity} | \`${cell(f.server)}\` | ${cell(f.message)}${f.evidence ? ` (${cell(f.evidence)})` : ""} | ${cell(f.fix)} |`);
         }
     }
-    lines.push("", "_Generated by [mcp-doctor](https://github.com/omnilertlab/mcp-doctor) — secrets are always redacted._");
+    lines.push("", `_${STATIC_SCOPE_NOTE}_`, "", "_Generated by [mcp-doctor](https://github.com/omnilertlab/mcp-doctor) — secrets are always redacted._");
     return lines.join("\n");
 }
 export function toHtml(report) {
@@ -192,7 +289,8 @@ export function toHtml(report) {
 <body><h1>🩺 mcp-doctor report</h1><div class="score">${report.score}<small>/100 · grade ${report.grade}</small></div>
 <p>${report.servers.length} server(s) · ${report.summary.critical} critical · ${report.summary.high} high · ${report.summary.medium} medium · ${report.summary.low} low</p>
 ${report.findings.length ? `<table>${rows}</table>` : "<p>✅ No findings. This MCP setup looks clean.</p>"}
-<p><small>Generated locally by <a href="https://github.com/omnilertlab/mcp-doctor">mcp-doctor</a>. Secrets are always redacted; nothing left this machine.</small></p>
+<p><small>${esc(STATIC_SCOPE_NOTE)}</small></p>
+<p><small>Generated locally by <a href="https://github.com/omnilertlab/mcp-doctor">mcp-doctor</a>. Secrets are always redacted.</small></p>
 </body></html>`;
 }
 /** Shields-style score badge SVG — drop it in your README. */

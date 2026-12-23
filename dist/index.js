@@ -1,18 +1,25 @@
 #!/usr/bin/env node
 import { copyFileSync, existsSync, readFileSync, watch, writeFileSync } from "node:fs";
 import { discoverConfigs } from "./configs.js";
-import { VERSION, diffReports, explainRule, fixConfig, formatDiff, scoreConfig, toBadge, toGithubAnnotations, toHtml, toMarkdown, toSarif, } from "./features.js";
+import { VERSION, diffReports, explainRule, fixConfig, fixConfigWithPins, formatDiff, scoreConfig, toBadge, toGithubAnnotations, toHtml, toMarkdown, toSarif, } from "./features.js";
 import { formatReport } from "./report.js";
-import { buildLock, extractServers, scanFiles } from "./scanner.js";
+import { buildLock, discoverInstructionFiles, extractServers, isInstructionFile, scanFiles } from "./scanner.js";
 import { serve } from "./server.js";
 import { buildCrashEvent, buildScanEvent, deleteConsent, maybePromptConsent, readConsent, sendEvent, telemetryEnabled, writeConsent, } from "./telemetry.js";
 import { banner, printAnimatedReport, uiOptions, withSpinner } from "./ui.js";
 const HELP = `mcp-doctor — scan your MCP configs for dangerous tools, leaked secrets,
 dead servers and schema drift. One command, security score out.
+Static, local text analysis only: servers are never started, live tool
+descriptions are not fetched, and a clean score does not prove a server safe.
 
 Usage:
-  mcp-doctor [scan] [config.json ...] [options]   scan (auto-discovers configs)
-  mcp-doctor fix [config.json ...] [--write]       safe autofix (dry-run by default)
+  mcp-doctor [scan] [config.json ...] [options]   scan configs and/or instruction
+                                                  files (SKILL.md, CLAUDE.md,
+                                                  .cursorrules); auto-discovers
+                                                  configs + instruction files in cwd
+  mcp-doctor fix [config.json ...] [--write]       safe autofix (dry-run by default);
+                                                  auto-pins npx -y packages to the
+                                                  exact npm registry version
   mcp-doctor diff <before.json> <after.json>       score + finding delta
   mcp-doctor explain <rule>                        why a rule matters + how to fix it
   mcp-doctor lock [config.json ...] [--out file]   write mcp-lock.json baseline
@@ -32,6 +39,8 @@ Options:
   --telemetry         send anonymous aggregate stats for this run (opt-in)
   --no-telemetry      never send stats for this run (default)
   --write             fix: actually write files (keeps a .bak backup)
+  --no-pin            fix: stay fully offline; do not look up package versions
+                      on the npm registry (only package names are ever sent)
   --out <file>        lock baseline / report output file
   -h, --help · -v, --version
 `;
@@ -101,7 +110,7 @@ async function main(argv) {
     let format = "text", checkNetwork = false, watchMode = false, write = false;
     let lockFile = null, baselineFile = null;
     let failOn = "high", out = null, minScore = null;
-    let telemetryFlag = null;
+    let telemetryFlag = null, noPin = false;
     for (let i = 0; i < args.length; i++) {
         const a = args[i];
         if (a === "--json")
@@ -134,6 +143,8 @@ async function main(argv) {
             telemetryFlag = true;
         else if (a === "--no-telemetry")
             telemetryFlag = false;
+        else if (a === "--no-pin")
+            noPin = true;
         else if (["--no-animation", "--no-color", "--plain"].includes(a)) { /* handled by uiOptions */ }
         else if (a.startsWith("-")) {
             console.error(`Unknown option: ${a}\n\n${HELP}`);
@@ -147,6 +158,10 @@ async function main(argv) {
             console.error("Usage: mcp-doctor diff <before.json> <after.json>");
             return 2;
         }
+        if (files.some(isInstructionFile)) {
+            console.error("diff compares MCP config JSON files; instruction files (SKILL.md/CLAUDE.md/.cursorrules) can be scanned but not diffed.");
+            return 2;
+        }
         for (const f of files)
             if (!existsSync(f)) {
                 console.error(`Config not found: ${f}`);
@@ -156,9 +171,15 @@ async function main(argv) {
         console.log(formatDiff(diffReports(before, after)));
         return after.score < before.score ? 1 : 0;
     }
-    const targets = files.length ? files : discoverConfigs();
+    const targets = files.length ? files
+        : command === "scan" ? [...discoverConfigs(), ...discoverInstructionFiles()]
+            : discoverConfigs();
     if (!targets.length) {
-        console.error("No MCP configs found. Pass a config path explicitly, e.g.:\n  mcp-doctor ~/.cursor/mcp.json");
+        console.error("No MCP configs or instruction files found. Pass a path explicitly, e.g.:\n  mcp-doctor ~/.cursor/mcp.json\n  mcp-doctor ./CLAUDE.md");
+        return 2;
+    }
+    if (command !== "scan" && targets.some(isInstructionFile)) {
+        console.error(`${command} works on MCP config JSON files; instruction files (SKILL.md/CLAUDE.md/.cursorrules) can be scanned but not ${command === "fix" ? "auto-fixed" : "locked"}.`);
         return 2;
     }
     for (const f of targets)
@@ -182,7 +203,7 @@ async function main(argv) {
         for (const f of targets) {
             const parsed = JSON.parse(readFileSync(f, "utf8"));
             const before = await scoreConfig(parsed);
-            const result = fixConfig(parsed);
+            const result = noPin ? fixConfig(parsed) : await fixConfigWithPins(parsed);
             const after = await scoreConfig(result.config);
             console.log(`\n🩺 fix ${f} — score ${before.score} (${before.grade}) → ${after.score} (${after.grade})`);
             for (const a of result.actions)
@@ -191,6 +212,9 @@ async function main(argv) {
                 console.log(`  ✋ ${m.server}: manual — ${m.action}`);
             if (!result.actions.length)
                 console.log("  Nothing safe to auto-fix.");
+            if (!noPin && [...result.actions, ...result.manual].some((a) => /pinned|registry/.test(a.action))) {
+                console.log("  ℹ️  Pin lookup sent only package names to registry.npmjs.org (--no-pin stays fully offline).");
+            }
             anyActions ||= result.actions.length > 0;
             if (write && result.actions.length) {
                 copyFileSync(f, `${f}.bak`);

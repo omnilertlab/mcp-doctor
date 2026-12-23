@@ -29,6 +29,8 @@ export interface ServerReport {
 }
 export interface ScanReport {
     files: string[];
+    /** Agent instruction files (SKILL.md / CLAUDE.md / .cursorrules) included in this scan. */
+    instructionFiles?: string[];
     servers: ServerReport[];
     findings: Finding[];
     score: number;
@@ -49,5 +51,14 @@ export interface ScanOptions {
     lock?: LockBaseline | null;
     /** Injectable for tests. */
     commandExists?: (cmd: string) => boolean;
+    /** Cross-server lethal-trifecta analysis (default true). scanFiles disables
+     *  it per-file and runs it once across all files instead. */
+    includeTrifecta?: boolean;
     fetchFn?: typeof fetch;
 }
+/**
+ * Honest scope, printed in every report format: mcp-doctor is static,
+ * local text analysis. It never starts a server, never fetches live tool
+ * descriptions, and a clean score does not prove a server/skill is safe.
+ */
+export declare const STATIC_SCOPE_NOTE: string;

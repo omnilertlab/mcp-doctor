@@ -4,7 +4,36 @@ All notable changes to `@omnilertlab/mcp-doctor` (CLI + MCP server).
 Format follows [Keep a Changelog](https://keepachangelog.com); versions are
 the npm releases.
 
-## Unreleased (0.4.0, pending npm publish)
+## 0.5.0
+
+- **Instruction-file scanning**: `SKILL.md`, `CLAUDE.md`, `.cursorrules`
+  (and `.cursor/rules/*.mdc`) are scanned alongside MCP configs — hidden
+  directives, prompt-injection phrasing, exfiltration instructions,
+  bidi/zero-width unicode smuggling, directive-bearing HTML comments,
+  dangerous commands (`curl|sh`, `rm -rf /`, `chmod 777`), wildcard shell
+  grants and hard-coded secrets. Pass them explicitly or let auto-discovery
+  pick them up from the project directory. Static, local text analysis
+  only; findings count toward the score.
+- **Lethal-trifecta analysis**: across all configured servers, warns when
+  private-data access + untrusted content + external communication are all
+  present (critical when a shell server is involved), and notes two-leg
+  setups at info level. Capabilities are inferred statically from
+  names/commands/tools; servers are never run.
+- **Autofix auto-pin**: `mcp-doctor fix` now rewrites `npx -y pkg` /
+  `bunx --yes pkg` (including `--package=pkg` and `sudo npx …`) to the
+  exact version the npm registry reports as `latest`. Only package names
+  are sent to the registry; `--no-pin` stays fully offline. If the lookup
+  fails the spec is left unpinned and reported as manual — a version is
+  never guessed. Dry-run and `.bak` behaviour unchanged.
+- **Honest scope wording**: tool-poisoning findings and every report
+  format now state that analysis is static and local, servers are never
+  started, live tool descriptions are not fetched, and a clean score does
+  not prove a server or skill is safe.
+- **Tests**: 40 → 85, including clean known-good fixtures (pinned
+  sequential-thinking/memory/time/git, https remote, clean
+  SKILL.md/CLAUDE.md/.cursorrules) asserted to produce zero findings.
+
+## 0.4.0
 
 - **Opt-in analytics + crash reporting, off by default**: `telemetry
   on|off|status|preview|delete`, `--telemetry/--no-telemetry`,

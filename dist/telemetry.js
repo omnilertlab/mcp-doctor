@@ -37,6 +37,17 @@ const RULE_CATEGORY = {
     "oversized-description": "config_hygiene", "suspicious-unicode": "config_hygiene",
     "tool-shadowing": "config_hygiene", "unparseable-config": "config_hygiene",
     "disabled-server": "config_hygiene", "no-servers": "config_hygiene",
+    "lethal-trifecta": "permissions", "trifecta-two-legs": "permissions",
+    "instruction-hidden-directive": "config_hygiene",
+    "instruction-prompt-injection": "config_hygiene",
+    "instruction-exfiltration": "config_hygiene",
+    "instruction-dangerous-command": "permissions",
+    "instruction-permission-bypass": "permissions",
+    "instruction-tool-shadowing": "config_hygiene",
+    "instruction-bidi-unicode": "config_hygiene",
+    "instruction-zero-width-unicode": "config_hygiene",
+    "instruction-html-comment-directive": "config_hygiene",
+    "instruction-leaked-secret": "secrets",
 };
 export function categoryForRule(rule) {
     return RULE_CATEGORY[rule] ?? "other";

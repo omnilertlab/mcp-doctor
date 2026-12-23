@@ -1,3 +1,4 @@
+import { STATIC_SCOPE_NOTE } from "./types.js";
 import type { ScanReport, Severity } from "./types.js";
 
 const ICON: Record<Severity, string> = { critical: "🔴", high: "🟠", medium: "🟡", low: "🔵", info: "ℹ️ " };
@@ -7,7 +8,8 @@ export function formatReport(report: ScanReport): string {
   const lines: string[] = [];
   lines.push("");
   lines.push("🩺 mcp-doctor — MCP config health check");
-  lines.push(`   files: ${report.files.length} · servers: ${report.servers.length}`);
+  const instructionCount = report.instructionFiles?.length ?? 0;
+  lines.push(`   files: ${report.files.length} · servers: ${report.servers.length}${instructionCount ? ` · instruction files: ${instructionCount}` : ""}`);
   lines.push("");
   if (!report.findings.length) {
     lines.push("✅ No findings. Your MCP setup looks clean.");
@@ -21,6 +23,8 @@ export function formatReport(report: ScanReport): string {
   lines.push("");
   lines.push(`Security score: ${report.score}/100  (grade ${report.grade})`);
   lines.push(`critical ${report.summary.critical} · high ${report.summary.high} · medium ${report.summary.medium} · low ${report.summary.low}`);
+  lines.push("");
+  lines.push(STATIC_SCOPE_NOTE);
   lines.push("");
   lines.push("Want this watched continuously — drift alerts when a server's tools change?");
   lines.push("mcp-lock Team Guard: https://github.com/omnilertlab/mcp-lock");

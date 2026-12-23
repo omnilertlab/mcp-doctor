@@ -5,7 +5,7 @@ export declare const SERVER_INFO: {
 export declare const PROTOCOL_VERSION = "2024-11-05";
 export declare const TOOLS: readonly [{
     readonly name: "scan";
-    readonly description: "Scan MCP client configs for leaked secrets, dangerous tools, tool poisoning/prompt injection, dead servers, unpinned packages and schema drift. Returns the full report with redacted evidence and fixes.";
+    readonly description: "Static, local scan of MCP client configs (and SKILL.md/CLAUDE.md/.cursorrules instruction files) for leaked secrets, dangerous tools, possible tool poisoning/prompt injection in config-declared description text, cross-server lethal-trifecta risk, dead servers, unpinned packages and schema drift. Servers are never started and live tool descriptions are not fetched, so a clean score does not prove a server is safe. Returns the full report with redacted evidence and fixes.";
     readonly inputSchema: {
         readonly type: "object";
         readonly properties: {
@@ -14,7 +14,7 @@ export declare const TOOLS: readonly [{
                 readonly items: {
                     readonly type: "string";
                 };
-                readonly description: "MCP config file paths to scan. Omit to auto-discover Claude Desktop, Cursor, VS Code and Windsurf configs.";
+                readonly description: "MCP config file paths to scan; SKILL.md / CLAUDE.md / .cursorrules instruction files are also accepted and scanned as text. Omit to auto-discover Claude Desktop, Cursor, VS Code and Windsurf configs.";
             };
             readonly config: {
                 readonly type: "object";
@@ -38,7 +38,7 @@ export declare const TOOLS: readonly [{
     };
 }, {
     readonly name: "fix";
-    readonly description: "Return a safely auto-fixed copy of an MCP config (secrets moved to ${VAR} references, sudo/blanket flags removed, broad filesystem paths scoped, http upgraded to https) plus the action list and score before/after. Read-only: never writes files, never returns a secret. Pass config inline.";
+    readonly description: "Return a safely auto-fixed copy of an MCP config (secrets moved to ${VAR} references, sudo/blanket flags removed, broad filesystem paths scoped, http upgraded to https) plus the action list and score before/after. Read-only and offline: never writes files, never returns a secret, and unpinned packages are reported as manual (the CLI fix command can auto-pin them via the npm registry). Pass config inline.";
     readonly inputSchema: {
         readonly type: "object";
         readonly properties: {
@@ -47,7 +47,7 @@ export declare const TOOLS: readonly [{
                 readonly items: {
                     readonly type: "string";
                 };
-                readonly description: "MCP config file paths to scan. Omit to auto-discover Claude Desktop, Cursor, VS Code and Windsurf configs.";
+                readonly description: "MCP config file paths to scan; SKILL.md / CLAUDE.md / .cursorrules instruction files are also accepted and scanned as text. Omit to auto-discover Claude Desktop, Cursor, VS Code and Windsurf configs.";
             };
             readonly config: {
                 readonly type: "object";
@@ -98,7 +98,7 @@ export declare const TOOLS: readonly [{
                 readonly items: {
                     readonly type: "string";
                 };
-                readonly description: "MCP config file paths to scan. Omit to auto-discover Claude Desktop, Cursor, VS Code and Windsurf configs.";
+                readonly description: "MCP config file paths to scan; SKILL.md / CLAUDE.md / .cursorrules instruction files are also accepted and scanned as text. Omit to auto-discover Claude Desktop, Cursor, VS Code and Windsurf configs.";
             };
             readonly config: {
                 readonly type: "object";

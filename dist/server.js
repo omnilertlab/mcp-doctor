@@ -8,7 +8,7 @@ export const PROTOCOL_VERSION = "2024-11-05";
 const inputSchema = {
     type: "object",
     properties: {
-        paths: { type: "array", items: { type: "string" }, description: "MCP config file paths to scan. Omit to auto-discover Claude Desktop, Cursor, VS Code and Windsurf configs." },
+        paths: { type: "array", items: { type: "string" }, description: "MCP config file paths to scan; SKILL.md / CLAUDE.md / .cursorrules instruction files are also accepted and scanned as text. Omit to auto-discover Claude Desktop, Cursor, VS Code and Windsurf configs." },
         config: { type: "object", description: "Inline MCP config object (mcpServers/servers shape) to scan instead of files." },
         check_network: { type: "boolean", description: "Probe remote http servers for reachability." },
         lock_path: { type: "string", description: "Path to an mcp-lock baseline JSON for schema-drift detection." },
@@ -18,13 +18,13 @@ const inputSchema = {
 export const TOOLS = [
     {
         name: "scan",
-        description: "Scan MCP client configs for leaked secrets, dangerous tools, tool poisoning/prompt injection, dead servers, unpinned packages and schema drift. Returns the full report with redacted evidence and fixes.",
+        description: "Static, local scan of MCP client configs (and SKILL.md/CLAUDE.md/.cursorrules instruction files) for leaked secrets, dangerous tools, possible tool poisoning/prompt injection in config-declared description text, cross-server lethal-trifecta risk, dead servers, unpinned packages and schema drift. Servers are never started and live tool descriptions are not fetched, so a clean score does not prove a server is safe. Returns the full report with redacted evidence and fixes.",
         inputSchema,
         annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     },
     {
         name: "fix",
-        description: "Return a safely auto-fixed copy of an MCP config (secrets moved to ${VAR} references, sudo/blanket flags removed, broad filesystem paths scoped, http upgraded to https) plus the action list and score before/after. Read-only: never writes files, never returns a secret. Pass config inline.",
+        description: "Return a safely auto-fixed copy of an MCP config (secrets moved to ${VAR} references, sudo/blanket flags removed, broad filesystem paths scoped, http upgraded to https) plus the action list and score before/after. Read-only and offline: never writes files, never returns a secret, and unpinned packages are reported as manual (the CLI fix command can auto-pin them via the npm registry). Pass config inline.",
         inputSchema,
         annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     },

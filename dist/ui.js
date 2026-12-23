@@ -1,3 +1,7 @@
+// Terminal UX: colors, spinner, progress steps and an animated score.
+// Zero dependencies. Animation is opt-out and auto-disabled anywhere it
+// would hurt: non-TTY (pipes/CI), NO_COLOR, TERM=dumb, CI, --no-animation.
+import { STATIC_SCOPE_NOTE } from "./types.js";
 export function uiOptions(argv, stream = process.stdout) {
     const tty = Boolean(stream.isTTY);
     const noColor = "NO_COLOR" in process.env || process.env.TERM === "dumb" || argv.includes("--no-color");
@@ -102,5 +106,6 @@ export async function printAnimatedReport(report, ui) {
     if (report.findings.length) {
         out.write(`  ${c.cyan("→")} Run ${c.bold("mcp-doctor fix")} to auto-repair the safe ones (dry-run first).\n`);
     }
+    out.write(`  ${c.dim(STATIC_SCOPE_NOTE)}\n\n`);
     out.write(`  ${c.dim("Want drift alerts when a server's tools change? mcp-lock Team Guard: https://github.com/omnilertlab/mcp-lock")}\n\n`);
 }
