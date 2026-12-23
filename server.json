@@ -3,7 +3,7 @@
   "name": "io.github.omnilertlab/mcp-doctor",
   "title": "mcp-doctor",
   "description": "Scan MCP configs for leaked secrets, dangerous tools and schema drift. Score out.",
-  "version": "0.3.1",
+  "version": "0.5.0",
   "repository": {
     "url": "https://github.com/omnilertlab/mcp-doctor",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "npm",
       "identifier": "@omnilertlab/mcp-doctor",
-      "version": "0.3.1",
+      "version": "0.5.0",
       "transport": {
         "type": "stdio"
       },

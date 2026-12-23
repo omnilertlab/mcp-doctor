@@ -116,7 +116,7 @@ test("instruction: file detection + discovery in a project tree", () => {
   writeFileSync(join(dir, "skills", "demo", "SKILL.md"), "# demo\n");
   mkdirSync(join(dir, ".cursor", "rules"), { recursive: true });
   writeFileSync(join(dir, ".cursor", "rules", "style.mdc"), "style\n");
-  const found = discoverInstructionFiles(dir).map((p) => p.slice(dir.length + 1)).sort();
+  const found = discoverInstructionFiles(dir).map((p) => p.slice(dir.length + 1).split("\\").join("/")).sort();
   assert.deepEqual(found, [".cursor/rules/style.mdc", ".cursorrules", "CLAUDE.md", "skills/demo/SKILL.md"]);
 });
 
