@@ -4,7 +4,7 @@
 <p><strong><code>@omnilertlab/mcp-doctor</code> — the MCP config security scanner.</strong><br>
 Find leaked secrets, dangerous permissions, tool poisoning and schema drift<br>
 in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you.</p>
-<p><code>npx @omnilertlab/mcp-doctor@0.3.1</code></p>
+<p><code>npx @omnilertlab/mcp-doctor@0.4.0</code></p>
 <p><strong>100% offline · zero telemetry · secrets always redacted.</strong> Free, local, no account. If it catches something in your config, a ⭐ <a href="https://github.com/omnilertlab/mcp-doctor">star</a> helps other MCP users find it.</p>
 <p>
 <a href="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml"><img src="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -50,13 +50,13 @@ exactly how to fix it, and scores your setup from 0–100.
 ## Quick start
 
 ```bash
-npx @omnilertlab/mcp-doctor@0.3.1
+npx @omnilertlab/mcp-doctor@0.4.0
 ```
 
 That's it. No config, no account, nothing leaves your machine. The version is
 pinned on purpose — a security scanner should not auto-install whatever shipped
-today. Prefer a global install? `npm install -g @omnilertlab/mcp-doctor@0.3.1`,
-then run `mcp-doctor`. In CI: `npx @omnilertlab/mcp-doctor@0.3.1 --json`.
+today. Prefer a global install? `npm install -g @omnilertlab/mcp-doctor@0.4.0`,
+then run `mcp-doctor`. In CI: `npx @omnilertlab/mcp-doctor@0.4.0 --json`.
 
 ## Demo
 
@@ -163,7 +163,7 @@ brew install mcp-doctor
 ```
 
 Or the one-liner that needs no install at all:
-`npx @omnilertlab/mcp-doctor@0.3.1`.
+`npx @omnilertlab/mcp-doctor@0.4.0`.
 
 ## Use it as an MCP server
 
@@ -175,7 +175,7 @@ Add it to any MCP client (stdio transport):
   "mcpServers": {
     "mcp-doctor": {
       "command": "npx",
-      "args": ["-y", "@omnilertlab/mcp-doctor@0.3.1", "serve"]
+      "args": ["-y", "@omnilertlab/mcp-doctor@0.4.0", "serve"]
     }
   }
 }
