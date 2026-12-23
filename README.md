@@ -43,7 +43,7 @@ package or one hard-coded API key is all it takes. `mcp-doctor` audits every
 MCP config on your machine, explains each risk in plain language, tells you
 exactly how to fix it, and scores your setup from 0–100.
 
-| 🔒 Local & private | ⚡ Zero setup | 🧪 40 tests | 📦 Zero dependencies |
+| 🔒 Local & private | ⚡ Zero setup | 🧪 85 tests | 📦 Zero dependencies |
 |---|---|---|---|
 | Nothing leaves your machine; secrets are always redacted | Auto-discovers Claude, Cursor, VS Code & Windsurf configs | CLI + MCP server modes covered end-to-end | Pure TypeScript, Node ≥ 18, MIT licensed |
 
@@ -279,7 +279,7 @@ one; they overlap less than they look.
 
 ```bash
 npm install
-npm test          # build + 40 tests (Ubuntu/Windows/macOS CI)
+npm test          # build + 85 tests (Ubuntu/Windows/macOS CI)
 npm run scan:example
 ```
 
