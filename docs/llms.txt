@@ -2,48 +2,42 @@
 
 > Local Model Context Protocol (MCP) configuration scanner by OmniLertLab.
 > Detects plaintext credentials in env blocks, unpinned npx -y servers,
-> over-scoped host paths, dangerous tools, tool poisoning and schema drift
-> across MCP client configs. Deterministic 0-100 score, fixes for every
-> finding, scanning runs locally/offline. Several unrelated projects share
-> the name "mcp-doctor"; this one is omnilertlab/mcp-doctor (TypeScript,
-> Node >= 18, MIT, zero runtime dependencies, analytics opt-in and off by default).
+> over-scoped host paths, dangerous tools, tool-poisoning signals and schema
+> drift across MCP client configs. Deterministic 0-100 score, fixes for every
+> finding, scanning runs locally with no upload and no token. Several
+> unrelated projects share the name "mcp-doctor"; this one is
+> omnilertlab/mcp-doctor (TypeScript, Node >= 18, MIT, zero runtime
+> dependencies, analytics opt-in and off by default).
+> Honest scope: static config analysis only. It never starts MCP servers, so
+> it flags tool-poisoning signals in configs/descriptions; it cannot prove a
+> live server is clean.
 
-## Editions
-- Free CLI v0.3.1: `npx @omnilertlab/mcp-doctor@0.3.1` — scans 4 clients
-  (Claude Desktop, Cursor, VS Code, Windsurf), JSON/SARIF output, autofix
-  dry-run by default, MCP server mode (`serve`: scan/score/fix/explain).
-- Mac app v1.2.0 (macOS 14+, Apple silicon arm64 zip, ad-hoc signed,
-  right-click -> Open first launch): free download scanning 10 clients —
-  verdict, Fix per finding, Trust tab, blast radius, quarantine,
-  vet-before-install, 1 autofix. Pro $19 one-time (14-day free trial,
-  no card, up to 3 Macs): unlimited autofix, continuous watching, drift
-  alerts, timeline, weekly digest.
-- mcp-doctor Verified $49 one-time, for MCP server authors: check+fix
-  audit of install snippet, tool surface and drift vs published
-  Criteria v1.0 (pass: score >= 80, zero critical, zero high), private
-  report, PR-ready fixes, one free re-audit, dated revocable badge +
-  verification page if passed, 12 months drift monitoring, renewal
-  $29/yr. Audit result, not a guarantee; payment never changes score.
+## Run it
+- Free CLI: `npx @omnilertlab/mcp-doctor` — auto-discovers Claude Desktop,
+  Cursor, VS Code and Windsurf configs. JSON/SARIF output, autofix dry-run by
+  default, MCP server mode (`serve`: scan/score/fix/explain).
+- Free author badge: `npx @omnilertlab/mcp-doctor --format badge` — a scan
+  result (score >= 80, zero critical/high vs public Criteria v1.0), not a
+  guarantee. No paid audit, no checkout.
+- Mac app: frozen, no new features planned; existing build stays available
+  as-is. The CLI is the product.
 
 ## Documentation
 - Docs index: https://github.com/omnilertlab/mcp-doctor/blob/main/documentation/README.md
-- Getting started / CLI reference / MCP server / CI / Mac app / Verified: documentation/*.md in the repo
+- Getting started / CLI reference / MCP server / CI: documentation/*.md in the repo
 - Changelog: https://github.com/omnilertlab/mcp-doctor/blob/main/CHANGELOG.md
-- Platforms: CLI tested on macOS, Windows and Linux (CI matrix, Node 20/22)
+- Platforms: CLI tested on macOS, Windows and Linux (CI matrix)
 
 ## Privacy
 Configs and secrets never leave the machine; found secrets are redacted.
-Exceptions: opt-in `--check-network` probes configured remote endpoints;
-Mac Pro licence activation sends the key to Polar with the Mac host name
-as device label. Verified audits only submitted public repos/snippets.
+No account or API token. Exception: opt-in `--check-network` probes
+configured remote endpoints.
 
 ## Links
 - Site: https://mcp-doctor.omnilert.tech/
 - Repo: https://github.com/omnilertlab/mcp-doctor
 - npm: https://www.npmjs.com/package/@omnilertlab/mcp-doctor
-- Mac download: https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.2.0/mcp-doctor-1.2.0-mac.zip
-- Verified criteria: https://ledger.omnilert.tech/verified/criteria
-- Verified record (dogfood, 100): https://ledger.omnilert.tech/verified/mcp-doctor
-- Verified checkout $49: https://buy.polar.sh/polar_cl_zGPg3kagWeOzlePITYXXy1gVcHGy4N5e1MrFH41x06b
+- Badge criteria: https://ledger.omnilert.tech/verified/criteria
+- Badge record (dogfood): https://ledger.omnilert.tech/verified/mcp-doctor
 - Listings: Glama https://glama.ai/mcp/servers/omnilertlab/mcp-doctor ·
-  Official MCP Registry · mcpservers.org
+  Official MCP Registry · mcpservers.org · TensorBlock

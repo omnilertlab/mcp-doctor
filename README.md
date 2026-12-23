@@ -4,8 +4,8 @@
 <p><strong><code>@omnilertlab/mcp-doctor</code> — the MCP config security scanner.</strong><br>
 Find leaked secrets, dangerous permissions, tool poisoning and schema drift<br>
 in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you.</p>
-<p><code>npx @omnilertlab/mcp-doctor@0.4.0</code></p>
-<p><strong>100% offline · zero telemetry · secrets always redacted.</strong> Free, local, no account. If it catches something in your config, a ⭐ <a href="https://github.com/omnilertlab/mcp-doctor">star</a> helps other MCP users find it.</p>
+<p><code>npx @omnilertlab/mcp-doctor</code></p>
+<p><strong>100% local · no upload · no token · secrets always redacted.</strong> Free (MIT), no account, no API key — unlike cloud scanners, your config never leaves your machine. If it catches something in your config, a ⭐ <a href="https://github.com/omnilertlab/mcp-doctor">star</a> helps other MCP users find it.</p>
 <p>
 <a href="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml"><img src="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
@@ -24,8 +24,8 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 <a href="#demo">Demo</a> ·
 <a href="#what-it-checks">Checks</a> ·
 <a href="#use-it-as-an-mcp-server">MCP server mode</a> ·
-<a href="#mac-app--pro">Mac app</a> ·
-<a href="#mcp-doctor-verified--for-server-authors">Verified for authors</a> ·
+<a href="#how-it-compares">Comparison</a> ·
+<a href="#free-scan-badge--for-server-authors">Free badge for authors</a> ·
 <a href="documentation/README.md">Documentation</a> ·
 <a href="CHANGELOG.md">Changelog</a> ·
 <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a>
@@ -50,15 +50,20 @@ exactly how to fix it, and scores your setup from 0–100.
 ## Quick start
 
 ```bash
-npx @omnilertlab/mcp-doctor@0.4.0
+npx @omnilertlab/mcp-doctor
 ```
 
-That's it. No config, no account, nothing leaves your machine. The version is
-pinned on purpose — a security scanner should not auto-install whatever shipped
-today. Prefer a global install? `npm install -g @omnilertlab/mcp-doctor@0.4.0`,
-then run `mcp-doctor`. In CI: `npx @omnilertlab/mcp-doctor@0.4.0 --json`.
+That's it. No config, no account, no token, nothing uploaded. Prefer a global
+install? `npm install -g @omnilertlab/mcp-doctor`, then run `mcp-doctor`.
+In CI, pin an exact version (`npx @omnilertlab/mcp-doctor@<version> --json`) —
+a security scanner should not auto-install whatever shipped today.
 
 ## Demo
+
+![mcp-doctor scanning a deliberately bad MCP config: critical leaked key and whole-disk filesystem access, security score 0/100](assets/demo.gif)
+
+Real output from the bundled `examples/bad-config.json` (12 seconds, unedited findings).
+
 
 ```
 $ node dist/index.js examples/bad-config.json
@@ -88,8 +93,15 @@ Security score: 0/100  (grade F)
 | 💥 Dangerous tools | shell/terminal servers, filesystem at `/` or `~`, `sudo`, `curl \| sh`, `rm -rf`, `chmod 777`, `--privileged`, TLS verification off, `--allow-all` |
 | 📦 Supply chain | `npx -y <unpinned-package>` auto-installing whatever ships today |
 | 💀 Dead servers | missing binaries, missing server scripts, unreachable remote endpoints (`--check-network`) |
-| 🧪 Tool poisoning | hidden instructions, prompt injection, secret-exfiltration prompts, tool shadowing, invisible/bidi unicode in tool & server descriptions |
+| 🧪 Tool-poisoning *signals* | Static patterns only: hidden instructions, prompt-injection phrasing, secret-exfiltration prompts, tool shadowing, invisible/bidi unicode in tool & server descriptions present in the config |
 | 🔀 Schema drift | config/tool-surface changes vs an [mcp-lock](https://github.com/omnilertlab/mcp-lock) baseline — the rug-pull detector |
+
+**Honest scope:** mcp-doctor is a static config scanner. It never starts your
+MCP servers and never sees live tool lists, so it cannot prove a server is
+free of tool poisoning at runtime — it flags poisoning *signals* written into
+configs and descriptions, plus the permissions and secrets that make poisoning
+dangerous. For live tool-surface analysis, use a scanner that connects to
+servers (see comparison below); the two are complementary.
 
 ## Usage
 
@@ -151,7 +163,7 @@ jobs:
 ```
 
 Inputs: `paths` (space/newline separated), `fail-on`, `min-score`, `format`,
-`version` (pinned npm version, default `0.3.1`), `sarif-file`.
+`version` (pinned npm version; defaults to the version pinned in `action.yml`), `sarif-file`.
 Outputs: `score`, `grade`, `findings`. The action runs the pinned npm
 release — a security scanner should not auto-install whatever shipped today.
 
@@ -163,7 +175,7 @@ brew install mcp-doctor
 ```
 
 Or the one-liner that needs no install at all:
-`npx @omnilertlab/mcp-doctor@0.4.0`.
+`npx @omnilertlab/mcp-doctor`.
 
 ## Use it as an MCP server
 
@@ -175,7 +187,7 @@ Add it to any MCP client (stdio transport):
   "mcpServers": {
     "mcp-doctor": {
       "command": "npx",
-      "args": ["-y", "@omnilertlab/mcp-doctor@0.4.0", "serve"]
+      "args": ["-y", "@omnilertlab/mcp-doctor", "serve"]
     }
   }
 }
@@ -218,63 +230,50 @@ A filesystem server pointed at `/`, a shell server, an unpinned `npx -y` package
 hard-coded API key in a config that gets synced to the cloud is all it takes.
 Most people have at least one of these. Now you can check.
 
-## Mac app + Pro
+## Mac app (frozen)
 
-Free fixes today. **Pro catches the rug-pull tomorrow.**
+The native Mac app is **frozen**: no new features are planned, and the CLI is
+where development happens. The existing build stays available as-is for anyone
+who prefers a menu-bar UI — [mcp-doctor for Mac](https://github.com/omnilertlab/mcp-doctor-mac/releases/latest)
+(Apple silicon, macOS 14+) — but everything in this README works without it,
+for free.
 
-[**mcp-doctor for Mac**](https://github.com/omnilertlab/mcp-doctor-mac/releases/latest)
-(v1.1.0, Apple Silicon, macOS 14+) is the native menu-bar version: it discovers
-10 clients (the CLI covers Claude Desktop, Cursor, VS Code and Windsurf), shows
-every finding with a visible **Fix** button, and scores your setup with the same
-weights as the CLI. Free includes the scan, verdict, Trust tab, fix plan and
-your first applied autofix.
+## Free scan badge — for server authors
 
-**Pro is $19 once** — not a subscription — with a **14-day free trial, no card**:
-continuous watching with alerts for new critical/high findings, schema-drift
-alerts against an [mcp-lock](https://github.com/omnilertlab/mcp-lock) baseline,
-unlimited one-click autofix, a config-change timeline and a weekly digest.
-One licence covers 3 Macs.
+Server authors: run the same scan your users will run, fix what it finds, and
+show the result. The badge is **free** — there is no paid audit and no
+checkout. A badge means one thing only: the published install snippet scored
+**≥ 80 with zero critical/high findings** against the public
+[Criteria v1.0](https://ledger.omnilert.tech/verified/criteria) on the date
+shown. It is a scan result, not a guarantee, and it can be revoked if the
+tool surface drifts.
 
-[Download for Mac](https://github.com/omnilertlab/mcp-doctor-mac/releases/latest) ·
-[See it in action](https://mcp-doctor.omnilert.tech/#mac)
+```bash
+npx @omnilertlab/mcp-doctor --format badge > mcp-doctor-badge.svg
+```
 
-## mcp-doctor Verified — for server authors
-
-Authors compete on trust. **mcp-doctor Verified** is a **$49 one-time**
-check-and-fix audit of what installing your server does to a user's machine:
-install snippet, tool surface and schema drift, scored against the published
-[Criteria v1.0](https://ledger.omnilert.tech/verified/criteria).
-
-- **Pass bar:** score **≥ 80** with **zero critical/high** findings — stricter
-  than a directory quality grade, and payment never changes the score.
-- **You get:** a private findings report, PR-ready fixes, one free re-audit
-  after fixes, and — on pass — a dated, revocable Verified badge linked to a
-  public verification page, plus 12 months of drift monitoring
-  (renewal $29/yr; the badge expires without it, which is what makes it mean
-  something).
-- **Honest terms:** an audit result, not a guarantee. If the re-audit still
-  fails, you keep the report and fixes; no badge, and no refund except if we
-  miss the 3-business-day SLA.
-
-We dogfood it: this repo scores
-[100/100](https://ledger.omnilert.tech/verified/mcp-doctor) under its own criteria.
-
-[Get Verified — $49](https://buy.polar.sh/polar_cl_zGPg3kagWeOzlePITYXXy1gVcHGy4N5e1MrFH41x06b) ·
-[Read the criteria](https://ledger.omnilert.tech/verified/criteria)
+We dogfood it: this repo's own record is public at
+[ledger.omnilert.tech/verified/mcp-doctor](https://ledger.omnilert.tech/verified/mcp-doctor).
+[Read the criteria](https://ledger.omnilert.tech/verified/criteria) ·
+[Get the free badge](https://ledger.omnilert.tech/verified)
 
 ## How it compares
 
-| | @omnilertlab/mcp-doctor | Snyk Agent Scan | Cisco mcp-scanner | CheckMCP |
+| | **mcp-doctor** (this) | [Snyk Agent Scan](https://github.com/snyk/agent-scan) | [Cisco mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner) | [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) |
 |---|---|---|---|---|
-| Focus | Your local MCP **configs** + install impact | Agent/MCP/skill inventory | Server/tool analysis | Hosted audit of public servers |
-| Runs | Fully local, zero dependencies, no account or token | Sends tool descriptions to Snyk API, needs token | YARA/LLM analyzers, API analyzer is paid | Hosted service |
-| Fix | Safe autofix with diff + backup, score before → after | Report | Report | Report |
-| Price | CLI free (MIT) · Mac Pro $19 once · Verified $49 once | Free tier, enterprise via Snyk | Free, API analyzer paid | Free audits · Verified badge $79 once |
+| Focus | Your local MCP **client configs**: leaked secrets, dangerous permissions, unpinned packages, dead servers | Installed agents, MCP servers and skills across many clients | MCP server/tool analysis (remote + stdio) | AI agent **skills** (`SKILL.md`, plugins) before install |
+| Runs where | Fully local, static, zero runtime dependencies | Local discovery + Snyk analysis API; starts stdio servers (with consent) to fetch tool descriptions | YARA locally; optional Cisco AI Defense API and LLM analyzers | Static analysis locally; optional LLM semantic pass (`--no-llm` for static-only) |
+| Account / token | **None** | Snyk API token required | API/LLM keys only for those analyzers; YARA needs none | None for static-only; provider key for LLM pass |
+| Data leaving your machine | **Nothing** (opt-in `--check-network` probes only endpoints you configured) | Component info incl. MCP configs/signatures, tool names/descriptions, skill content (secrets redacted) sent to Snyk API | Whatever you send to the Cisco/LLM APIs if you enable them | Nothing in static-only mode; skill content to your LLM provider if enabled |
+| Fixes | Safe autofix with diff + `.bak`, score before → after | Report | Report | Report + install recommendation |
+| Price | Free, MIT | Free tier; enterprise via Snyk | Free/open source; API analyzer needs Cisco access | Free/open source |
 
-Different tools for different jobs: if you want fleet-wide agent inventory or
-deep server-code analysis, Snyk and Cisco are built for that. If you want to
-know what your own configs are leaking — locally, in 10 seconds, with the fix
-applied — that's this.
+Different tools for different jobs, honestly: Snyk gives fleet-wide agent
+inventory with cloud analysis, Cisco does deep server/tool analysis, and
+SkillSpector is the one to run before installing a skill. mcp-doctor answers
+one narrower question — *what is my own MCP config leaking or over-permitting,
+right now, without uploading it anywhere?* — and then fixes it. Run more than
+one; they overlap less than they look.
 
 ## Development
 
@@ -308,9 +307,9 @@ Zero runtime dependencies. Node ≥ 18. TypeScript.
 
 ## FAQ
 
-**Is it free?** The CLI is free forever (MIT, everything included). The Mac app
-is free with an optional Pro upgrade ($19 once, 14-day no-card trial).
-mcp-doctor Verified ($49 once) is an optional paid audit for server authors.
+**Is it free?** Yes — the CLI is free forever (MIT, everything included), and
+the author scan badge is free too. There is no paid tier to unlock checks.
+The Mac app is frozen (see above); you do not need it.
 
 **Which mcp-doctor is this?** This is the scoped package
 `@omnilertlab/mcp-doctor` — the MCP **config** scanner. Other unrelated tools
@@ -319,10 +318,8 @@ share the `mcp-doctor` name; always install with the `@omnilertlab` scope.
 **Does it send my config anywhere?** No. The CLI and Mac scan are fully local,
 zero runtime dependencies, secrets always redacted in output. Analytics and
 crash reporting are opt-in and off by default (`mcp-doctor telemetry
-on|off|status|preview|delete`, aggregate counts only, `DO_NOT_TRACK` honoured;
-in 0.4.0 — the published 0.3.1 sends nothing at all). Mac Pro licence
-activation sends your licence key and hostname to Polar to verify the licence
-— never your configs.
+on|off|status|preview|delete`, aggregate counts only, `DO_NOT_TRACK` honoured).
+Scanning itself makes no network calls unless you pass `--check-network`.
 
 **Can my agent run it?** Yes — `serve` mode exposes `scan`, `score`, `fix`, and
 `explain` MCP tools, so an agent can audit its own setup and prepare safe fixes.
@@ -339,7 +336,7 @@ Full docs live in [documentation/](documentation/README.md):
 [MCP server mode](documentation/mcp-server.md) ·
 [CI usage](documentation/ci.md) ·
 [Mac app guide](documentation/mac-app.md) ·
-[mcp-doctor Verified](documentation/verified.md).
+[Free scan badge](documentation/verified.md).
 Release history: [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing

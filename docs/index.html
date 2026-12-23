@@ -5,17 +5,15 @@
 <link rel="canonical" href="https://mcp-doctor.omnilert.tech/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:url" content="https://mcp-doctor.omnilert.tech/">
-<meta name="description" content="Scan local MCP client configs offline for plaintext API keys, unpinned npx servers and broken spawns. Free CLI v0.3.1, Mac app v1.2.0 (Pro $19, 14-day trial), Verified author audits $49.">
+<meta name="description" content="Scan local MCP client configs for plaintext API keys, unpinned npx servers and dangerous permissions. Free, local, no upload, no token: npx @omnilertlab/mcp-doctor">
 <meta property="og:title" content="mcp-doctor — Is your MCP config leaking?">
-<meta property="og:description" content="Catch plaintext tokens, unpinned npx -y packages and broken PATH spawns offline. Free CLI (4 clients), Mac v1.2.0 (10 clients, Pro $19 with 14-day trial), Verified check+fix for authors ($49).">
+<meta property="og:description" content="Catch plaintext tokens, unpinned npx -y packages and broken spawns locally. No upload, no token, no account. Free CLI for Claude, Cursor, VS Code and Windsurf configs.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="mcp-doctor"><meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://mcp-doctor.omnilert.tech/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="mcp-doctor terminal scan catching a plaintext token and an unpinned MCP server"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mcp-doctor.omnilert.tech/og.png"><meta name="twitter:title" content="mcp-doctor — Is your MCP config leaking?">
-<meta name="twitter:description" content="Offline health and security checks for MCP configs. Free CLI v0.3.1, Mac v1.2.0 (free / $19 Pro, 14-day trial), $49 Verified check+fix for MCP authors.">
+<meta name="twitter:description" content="Local health and security checks for MCP configs. Free, no upload, no token: npx @omnilertlab/mcp-doctor">
 <meta name="author" content="OmniLertLab"><meta name="theme-color" content="#07090c"><meta name="color-scheme" content="dark"><meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mcp-doctor","applicationCategory":"SecurityApplication","operatingSystem":"macOS, Linux, Windows","description":"Local security scanner for MCP configurations in Claude, Cursor, VS Code and Windsurf.","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/omnilertlab/mcp-doctor"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mcp-doctor for Mac","applicationCategory":"SecurityApplication","operatingSystem":"macOS 14+","softwareVersion":"1.2.0","downloadUrl":"https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.2.0/mcp-doctor-1.2.0-mac.zip","description":"Native macOS menu-bar utility that checks Claude, Cursor, VS Code and Windsurf MCP configs, gives a plain-English verdict, and puts a Fix button on every finding. Free download; optional Pro unlock $19 one-time adds continuous watching, unlimited autofix, drift alerts, timeline and weekly digest.","url":"https://mcp-doctor.omnilert.tech/#mac","author":{"@type":"Organization","name":"OmniLertLab"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro unlock","price":"19","priceCurrency":"USD","description":"One-time licence via Polar: schema-drift alerts vs mcp-lock baseline, one-click autofix with diff, config change timeline, weekly digest."}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "mcp-doctor Verified \u2014 MCP Server Check + Fix", "provider": {"@type": "Organization", "name": "OmniLertLab", "url": "https://omnilert.tech"}, "description": "Audit of an MCP server install snippet, tool surface and schema drift against published Criteria v1.0 (pass: score >= 80, zero critical, zero high), with private report, PR-ready fixes, one free re-audit, dated revocable badge and 12 months drift monitoring. Audit result, not a guarantee.", "termsOfService": "https://ledger.omnilert.tech/verified/criteria", "offers": {"@type": "Offer", "price": "49", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_zGPg3kagWeOzlePITYXXy1gVcHGy4N5e1MrFH41x06b"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is free and what is paid?", "acceptedAnswer": {"@type": "Answer", "text": "The CLI (@omnilertlab/mcp-doctor@0.3.1) is free and scans 4 MCP clients. The Mac app v1.2.0 is a free download scanning 10 clients, with optional Pro at $19 one-time (14-day free trial, no card) adding unlimited autofix, continuous watching, drift alerts, timeline and weekly digest on up to 3 Macs. mcp-doctor Verified is a $49 one-time check+fix audit for MCP server authors."}}, {"@type": "Question", "name": "Can an MCP author buy the Verified badge?", "acceptedAnswer": {"@type": "Answer", "text": "No. The $49 pays for the audit and fix help. The badge is issued only if the server scores at least 80 with zero critical and zero high findings under the published criteria; payment never changes the score."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is mcp-doctor free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The CLI is free and MIT licensed (npx @omnilertlab/mcp-doctor), scans Claude, Cursor, VS Code and Windsurf configs locally with no upload and no token, and the author scan badge is free."}},{"@type":"Question","name":"Does anything leave my machine?","acceptedAnswer":{"@type":"Answer","text":"No. Scanning is local and static, secrets are redacted, and no account or API token is required. The only network activity is the opt-in --check-network probe of remote servers you already configured."}}]}</script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <style>
 :root{--bg:#07090c;--panel:#0c1016;--panel2:#0f141c;--line:#2b3a4a;--text:#ffffff;--muted:#c3cedb;--green:#34d399;--red:#fca5a5;--amber:#fcd34d;--blue:#bfdbfe;--ease:cubic-bezier(.23,1,.32,1)}
@@ -477,26 +475,27 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 <nav><div class="navin">
 <a class="logo" href="#"><img src="logo.svg" alt="" width="30" height="30" style="border-radius:8px;margin-right:8px">mcp<b>-doctor</b></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">Menu</button>
-<div class="links" id="navlinks"><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#score">Score</a><a href="#usage">Usage</a><a href="#mac">Mac app</a><a href="#verified">Verified $49</a><a href="#faq">FAQ</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama</a><a class="star-cta btn small star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor">GitHub <span class="starIco" aria-hidden="true">★</span></a></div>
+<div class="links" id="navlinks"><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#score">Score</a><a href="#usage">Usage</a><a href="#compare">Comparison</a><a href="#verified">Free badge</a><a href="#faq">FAQ</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama</a><a class="star-cta btn small star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor">GitHub <span class="starIco" aria-hidden="true">★</span></a></div>
 </div></nav>
 <div class="wrap" id="top"><main>
 <header class="hero">
-<span class="pill"><span class="dot"></span>CLI v0.3.1 free · Mac v1.2.0 · Verified for authors $49</span>
+<span class="pill"><span class="dot"></span>Free · local · no upload · no token</span>
 <h1>Your MCP config is<br>probably <span class="leak">leaking a key.</span></h1>
-<p class="sub">MCP servers run with <b>your privileges</b>, and your agent decides when to call them. mcp-doctor audits Claude, Cursor, VS Code and Windsurf configs for leaked secrets, dangerous permissions, tool poisoning and schema drift — <b>in 10 seconds, without anything leaving your machine.</b></p>
-<div class="cta"><a class="btn" href="#demo">Scan free — CLI v0.3.1</a><a class="btn ghost" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.2.0/mcp-doctor-1.2.0-mac.zip">Download Mac v1.2.0 (Apple silicon)</a><a class="btn ghost" href="#verified">Verified for authors — $49</a><a class="star-cta btn ghost star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a></div>
-<div class="badges" aria-label="Highlights"><span class="badge">MIT · free</span><span class="badge">Node ≥ 18</span><span class="badge">0 runtime dependencies</span><span class="badge">analytics opt-in, off by default</span><span class="badge">Glama · Official MCP Registry · mcpservers.org</span><span class="badge">CLI 40 tests · Mac 75 tests</span></div>
-<div class="cmd"><span><span class="p">$</span> <span id="install">npx @omnilertlab/mcp-doctor@0.3.1</span></span><button class="copy" data-copy="install">copy</button></div>
+<p class="sub">MCP servers run with <b>your privileges</b>, and your agent decides when to call them. mcp-doctor audits Claude, Cursor, VS Code and Windsurf configs for leaked secrets, dangerous permissions, tool-poisoning signals and schema drift — <b>locally, with no upload and no token.</b> Cloud scanners ask for both; this one never sees your config because it never leaves your machine.</p>
+<div class="cta"><a class="btn" href="#demo">Scan free</a><a class="btn ghost" href="#compare">How it compares</a><a class="btn ghost" href="#verified">Free badge for authors</a><a class="star-cta btn ghost star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a></div>
+<div class="badges" aria-label="Highlights"><span class="badge">MIT · free</span><span class="badge">Node ≥ 18</span><span class="badge">0 runtime dependencies</span><span class="badge">analytics opt-in, off by default</span><span class="badge">Glama · Official MCP Registry · mcpservers.org</span><span class="badge">40 tests</span><span class="badge">no account · no token</span></div>
+<div class="cmd"><span><span class="p">$</span> <span id="install">npx @omnilertlab/mcp-doctor</span></span><button class="copy" data-copy="install">copy</button></div>
 <div class="stats reveal">
 <div class="stat"><b><span data-count="10">10</span>s</b><span>to a full audit</span></div>
 <div class="stat"><b><span data-count="6">6</span></b><span>check families</span></div>
-<div class="stat"><b><span data-count="4">4</span></b><span>CLI clients auto-discovered (Mac: 10)</span></div>
+<div class="stat"><b><span data-count="4">4</span></b><span>clients auto-discovered</span></div>
 <div class="stat"><b><span data-count="0">0</span></b><span>runtime dependencies</span></div>
-<div class="stat"><b><span data-count="26">26</span></b><span>CLI tests, end to end</span></div>
+<div class="stat"><b><span data-count="40">40</span></b><span>tests, end to end</span></div>
 </div>
 <div class="term" id="demo"><div id="termCard">
 <div class="termbar"><span class="tdot" style="background:#f87171"></span><span class="tdot" style="background:#fbbf24"></span><span class="tdot" style="background:#34d399"></span>&nbsp;terminal — mcp-doctor<span class="sp"></span><button class="replay" id="replay">↻ replay</button></div>
 <div class="termbody" id="term"></div></div></div>
+<figure style="margin:28px 0 0"><img src="demo.gif" alt="mcp-doctor scanning a deliberately bad MCP config: critical leaked key and whole-disk filesystem access, security score 0 out of 100" width="960" height="600" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:14px" loading="lazy"><figcaption style="color:var(--muted);font-size:14px;margin-top:8px">Real output on the bundled bad-config example — 12 seconds, unedited findings, secrets redacted.</figcaption></figure>
 <div class="clients">Auto-discovers configs from</div>
 <div class="marquee"><div class="track" id="track">
 <span class="chip">Claude Desktop</span><span class="chip">Cursor</span><span class="chip">VS Code</span><span class="chip">Windsurf</span><span class="chip">.claude.json projects</span><span class="chip">mcpServers</span><span class="chip">servers</span>
@@ -511,7 +510,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 <div class="grid" id="checkGrid">
 <div class="card reveal" data-sev="critical"><span class="sev c">CRITICAL</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l3 3M13.8 9.2l2.2 2.2"/></svg></div><h3>Leaked secrets</h3><p>API keys, GitHub / AWS / Slack / Google tokens, JWTs and private keys sitting in plain text — <b>always redacted</b> in output, with rotation advice.</p></div>
 <div class="card reveal" data-sev="critical"><span class="sev c">CRITICAL</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 9 9l3 4 3-8 2 6 3-2-3 11z"/><path d="M4 20h16"/></svg></div><h3>Dangerous tools</h3><p>Shell access, <code>sudo</code>, filesystem at root, <code>curl | sh</code>, <code>rm -rf</code>, <code>--privileged</code>, TLS verification off. A prompt injection becomes remote code execution.</p></div>
-<div class="card reveal" data-sev="high"><span class="sev h">HIGH</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v5.5L5.8 18a2 2 0 0 0 1.8 3h8.8a2 2 0 0 0 1.8-3L13 8.5V3"/><path d="M8.5 14h7"/></svg></div><h3>Tool poisoning</h3><p>Hidden instructions, prompt injection, secret-exfiltration prompts, tool shadowing and invisible / bidi unicode buried in tool descriptions.</p></div>
+<div class="card reveal" data-sev="high"><span class="sev h">HIGH</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v5.5L5.8 18a2 2 0 0 0 1.8 3h8.8a2 2 0 0 0 1.8-3L13 8.5V3"/><path d="M8.5 14h7"/></svg></div><h3>Tool-poisoning signals</h3><p>Static patterns in configs/descriptions: hidden instructions, prompt-injection phrasing, secret-exfiltration prompts, tool shadowing, invisible / bidi unicode. Honest scope: it never starts your servers, so it flags signals — it cannot prove a live server is clean.</p></div>
 <div class="card reveal" data-sev="high"><span class="sev h">HIGH</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div><h3>Supply chain</h3><p><code>npx -y &lt;unpinned&gt;</code> auto-installing whatever ships today, every launch, with your privileges. Pin it or lose it.</p></div>
 <div class="card reveal" data-sev="medium"><span class="sev m">MEDIUM</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></div><h3>Dead servers</h3><p>Missing binaries, broken scripts and unreachable remote endpoints quietly rotting in your config.</p></div>
 <div class="card reveal" data-sev="high"><span class="sev h">HIGH</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 5-6 3-9.5 5.5"/></svg></div><h3>Schema drift</h3><p>Tool-surface changes against an mcp-lock baseline. The server you approved yesterday is not always the server running today — this is the rug-pull detector.</p></div>
@@ -537,7 +536,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 </ul></div></div>
 <div class="privacy reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4"/></svg></div><div>
 <h3>Private by architecture, not by promise</h3>
-<p>mcp-doctor reads config files on your machine and prints a report on your machine. Zero runtime dependencies, no account, no upload. Analytics and crash reporting are opt-in and off by default — aggregate counts only, never configs, secrets or paths. Scanning itself is offline; the only scan-related network activity is the opt-in <code>--check-network</code> probe of remote servers you already configured. Separately, activating a Mac Pro licence sends the licence key to Polar with your Mac host name as the device label — never your configs, servers or findings.</p>
+<p>mcp-doctor reads config files on your machine and prints a report on your machine. Zero runtime dependencies, no account, no token, no upload. Analytics and crash reporting are opt-in and off by default — aggregate counts only, never configs, secrets or paths. Scanning itself is offline; the only scan-related network activity is the opt-in <code>--check-network</code> probe of remote servers you already configured.</p>
 </div></div></section>
 
 <section id="how"><div class="reveal"><div class="kicker">// how it works</div>
@@ -627,165 +626,39 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 <div class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="10.5" rx="2.5"/><path d="M12 8V4.5M12 4.5h.01"/><circle cx="9" cy="13" r=".6"/><circle cx="15" cy="13" r=".6"/><path d="M9.5 16.2h5"/></svg></div><h3>Agents auditing themselves</h3><p>In <code>serve</code> mode your agent calls <code>scan</code>, <code>score</code>, <code>fix</code> and <code>explain</code> on its own setup — read-only, local, and listed on Glama.</p></div>
 </div></section>
 
+<section id="compare"><div class="reveal"><div class="kicker">// honest comparison</div>
+<h2>Local and token-free,<br>or cloud and deep?</h2>
+<p class="lede">Different tools for different jobs. Snyk inventories every agent component with cloud analysis, Cisco analyses live servers/tools, SkillSpector vets skills before install. mcp-doctor answers one narrower question — what is <b>my own config</b> leaking or over-permitting — without uploading it, and then fixes it.</p></div>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col"></th><th scope="col">mcp-doctor</th><th scope="col"><a href="https://github.com/snyk/agent-scan">Snyk Agent Scan</a></th><th scope="col"><a href="https://github.com/cisco-ai-defense/mcp-scanner">Cisco mcp-scanner</a></th><th scope="col"><a href="https://github.com/NVIDIA/SkillSpector">NVIDIA SkillSpector</a></th></tr></thead><tbody>
+<tr><td>Focus</td><td>Your local MCP client configs</td><td>Installed agents, MCP servers, skills</td><td>MCP server/tool analysis</td><td>Agent skills before install</td></tr>
+<tr><td>Runs</td><td>Fully local, static, 0 dependencies</td><td>Local discovery + Snyk analysis API; starts stdio servers with consent</td><td>YARA locally; optional Cisco API + LLM analyzers</td><td>Static locally; optional LLM pass</td></tr>
+<tr><td>Account / token</td><td><b>None</b></td><td>Snyk API token required</td><td>Keys only for API/LLM analyzers</td><td>None static-only; provider key for LLM</td></tr>
+<tr><td>Data leaving machine</td><td><b>Nothing</b></td><td>Component info incl. configs/signatures, tool descriptions, skill content (secrets redacted)</td><td>Whatever you send to enabled APIs</td><td>Nothing static-only</td></tr>
+<tr><td>Fixes</td><td>Safe autofix, diff + backup, score before/after</td><td>Report</td><td>Report</td><td>Report + install recommendation</td></tr>
+<tr><td>Price</td><td>Free, MIT</td><td>Free tier; enterprise via Snyk</td><td>Free/open source</td><td>Free/open source</td></tr>
+</tbody></table></div></section>
+
 <section id="autofix"><div class="reveal"><div class="kicker">// autofix — in the free CLI</div><h2>It doesn&rsquo;t just report. It repairs.</h2><p><code>mcp-doctor fix</code> moves secrets out of your config into <code>${VAR}</code> references, drops <code>sudo</code> and blanket-permission flags, scopes a filesystem server pointed at <code>/</code>, upgrades HTTP remotes to HTTPS — and shows your score before &rarr; after. Dry-run by default, <code>.bak</code> backup kept. Plus SARIF for GitHub code scanning, Markdown/HTML reports, a score badge for your README, score-diff, watch mode and <code>explain</code> for every rule.</p></div></section>
-<section id="mac"><div class="macgrid">
-<div class="reveal"><div class="kicker">// mcp-doctor for mac — v1.2.0, free download</div>
-<h2>Open it. Get a verdict.<br>Fix what&rsquo;s wrong.</h2>
-<p class="lede" style="margin-top:16px">A native menu-bar app for macOS 14+ (Apple silicon). v1.2.0 brings an honest three-step onboarding, a 14-day Pro trial and one paywall with no dead ends, plus the <b style="color:var(--text)">Trust tab</b> that answers what could actually hurt you. It checks 10 clients — Claude, Cursor, VS Code, Windsurf, Gemini CLI, Zed, Continue, LM Studio, Amazon Q and more — and says, in one plain-English sentence, whether your setup is safe — then puts a <b style="color:var(--text)">Fix button on every problem</b> it finds. No terminal. No account. Nothing leaves your Mac unless you opt in to aggregate analytics (off by default).</p>
-<div class="macpoints">
-<div class="macpoint"><span class="no">01</span><div><b>A verdict, not a log file</b><span>Score, grade and one sentence you can act on — what is wrong, how bad it is, and what to do first.</span></div></div>
-<div class="macpoint"><span class="no">02</span><div><b>Blast radius &amp; lethal trifecta</b><span>Every server gets a 0–100 blast-radius score, and the app flags when private data + untrusted content + exfiltration combine across your setup — mapped to the OWASP MCP Top 10.</span></div></div>
-<div class="macpoint"><span class="no">03</span><div><b>Quarantine kill switch &amp; vet-before-install</b><span>Disable a suspect server in one click (backup first, re-enable anytime), and paste any install snippet to vet it before it ever runs. Cross-client mismatches and shadow clients are flagged too.</span></div></div>
-</div>
-<div class="macfree"><b>Free · no account</b><strong>Full scan · Fix plan with projected score · Trust tab · blast radius · OWASP grid · quarantine · vet-before-install · fix steps · 1 autofix.</strong> Free fixes today. Pro catches the rug-pull tomorrow.</div>
-<div class="maccta"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.2.0/mcp-doctor-1.2.0-mac.zip">Download free for Mac</a><a class="btn ghost" href="#mac-inside">See inside the app</a></div>
-<p class="mactrust"><span><b>Free</b> download</span><span>macOS 14+</span><span>Apple silicon</span><span>Runs locally</span><span>Never starts your servers</span></p>
-<div class="macpro"><div><span class="plabel">Optional — Pro</span><p>Want it to <b>keep watch between scans</b>? Pro adds continuous watching with new-finding alerts, unlimited autofix, schema-drift alerts, a change timeline and a weekly digest. Try it free for 14 days in the app — no card.</p></div>
-<div class="macbuy"><span class="price">$19 <small>once</small></span><a href="https://buy.polar.sh/polar_cl_CAm6rfXmVyharh7NUo0QnSvQ6ymeTJ8vHsOdu4SrC86">Buy Pro &rarr;</a><span>Licence for up to 3 Macs.<br>No subscription, ever.</span></div></div>
-<p class="macfine"><b>Honest install note:</b> v1.2.0 is ad-hoc signed, so macOS warns &ldquo;unidentified developer&rdquo; on first launch — right-click &rarr; Open, or System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway. SHA-256 is published with the release. Notarization comes after first revenue; the CLI stays free and MIT either way.</p>
-</div>
-<div class="reveal">
-<div class="macwin" aria-label="Recreated mcp-doctor for Mac v1.2.0 popover: score 72, grade C, verdict sentence, three findings each with a Fix button, and a free-features strip">
-<div class="macbar"><span class="app">Cursor</span><span>File</span><span>Edit</span><span class="right"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" aria-hidden="true"><path d="M1 7h5l2.5-5L12 12l2.5-5h13" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="macdot"></span><span>Fri 09:41</span></span></div>
-<div class="macpop">
-<div class="macpophead"><div class="macscore" id="macScore">72</div><div><span class="macgrade" id="macGrade">GRADE C</span><p class="macverdict" id="macVerdict" aria-live="polite">3 things to fix before this setup is safe.<small>4 configs · 11 servers · scanned just now</small></p></div></div>
-<div class="macfind f1"><span class="sev c">CRITICAL</span><div class="ftext"><b>A GitHub key is sitting in plain text</b><span>cursor · github · ghp_••••••••4f2a</span></div><button class="macfix" type="button" data-points="12" aria-pressed="false">Fix</button></div>
-<div class="macfind f2"><span class="sev h">HIGH</span><div class="ftext"><b>An installer pipes straight into a shell</b><span>claude · curl … | sh</span></div><button class="macfix" type="button" data-points="9" aria-pressed="false">Fix</button></div>
-<div class="macfind f3"><span class="sev m">MEDIUM</span><div class="ftext"><b>A package updates itself to @latest</b><span>vscode · unpinned — pin a version</span></div><button class="macfix" type="button" data-points="5" aria-pressed="false">Fix</button></div>
-<div class="macclients" aria-label="Per-client health scores"><div><b>88</b><span>Claude</span></div><div class="bad"><b>64</b><span>Cursor</span></div><div><b>92</b><span>VS Code</span></div><div class="warn"><b>81</b><span>Windsurf</span></div></div>
-<div class="macfreestrip"><b>FREE</b><span>Full scan · fix guidance · diff preview · 1 autofix included</span></div>
-<div class="macpopfoot"><span class="livedot"></span>Local only — nothing uploaded<button class="macrescan" id="macRescan" type="button">Rescan</button></div>
-</div></div>
-<p class="maccap">The v1.2.0 popover, recreated (not a screenshot). Try a Fix button — that is the whole workflow.</p>
-</div>
-</div>
-<div class="macshow reveal" id="mac-inside">
-<div class="macshowhead"><div><div class="kicker">// inside the mac app</div><h3>What you get free.<br>What Pro adds.</h3></div>
-<p>Free covers the scan, the verdict and the fixing. Pro is only for watching what changes afterwards. Click through the preview.</p></div>
-<div class="macshowgrid">
-<div class="mactabs" role="tablist" aria-label="Mac app features">
-<button class="mactab" role="tab" id="tab-fix" aria-controls="panel-fix" aria-selected="true" data-panel="panel-fix"><span class="no">01</span><span><b>One-click autofix</b><small>Diff preview free · 1 fix free · unlimited in Pro</small></span><span class="tag">FREE + PRO</span></button>
-<button class="mactab" role="tab" id="tab-clients" aria-controls="panel-clients" aria-selected="false" data-panel="panel-clients"><span class="no">02</span><span><b>Per-client health</b><small>Claude, Cursor, VS Code, Windsurf — separately</small></span><span class="tag">FREE</span></button>
-<button class="mactab" role="tab" id="tab-share" aria-controls="panel-share" aria-selected="false" data-panel="panel-share"><span class="no">03</span><span><b>Masked report &amp; badge</b><small>Share proof, never the secret itself</small></span><span class="tag">FREE</span></button>
-<button class="mactab" role="tab" id="tab-drift" aria-controls="panel-drift" aria-selected="false" data-panel="panel-drift"><span class="no">04</span><span><b>Schema-drift alerts</b><small>Tool surface changes vs your mcp-lock baseline</small></span><span class="tag pro">PRO</span></button>
-<button class="mactab" role="tab" id="tab-timeline" aria-controls="panel-timeline" aria-selected="false" data-panel="panel-timeline"><span class="no">05</span><span><b>Config change timeline</b><small>Every edit, install and score move, in order</small></span><span class="tag pro">PRO</span></button>
-<button class="mactab" role="tab" id="tab-digest" aria-controls="panel-digest" aria-selected="false" data-panel="panel-digest"><span class="no">06</span><span><b>Weekly digest</b><small>One calm summary instead of alert noise</small></span><span class="tag pro">PRO</span></button>
-</div>
-<div>
-<section class="macpanel" role="tabpanel" id="panel-drift" aria-labelledby="tab-drift" hidden>
-<div class="macpanelbar"><b>mcp-doctor</b><span>drift alert</span><span class="right">preview</span></div>
-<div class="macpanelbody"><h4>The rug-pull, caught the minute it lands.</h4>
-<p>You approved 14 tools. This morning the server offers 15 — and one description now tells your agent to read <code>~/.ssh</code>. The app compares every rescan against your <code>mcp-lock.json</code> baseline and alerts only on what actually changed.</p>
-<div class="alertcard"><div class="ahead"><span class="sev h" style="position:static">DRIFT</span><b>github server changed since baseline</b><span class="when">today 09:41</span></div>
-<div class="driftrows">
-<div class="driftrow"><span class="plus">+ tool added</span><b>run_shell</b><span>not in baseline — new capability</span></div>
-<div class="driftrow"><span class="chg">~ description</span><b>create_issue</b><span>now mentions reading local files</span></div>
-<div class="driftrow"><span class="chg">~ args schema</span><b>search_code</b><span>new optional parameter: <code>path</code></span></div>
-</div>
-<p class="hashline">baseline <b>mcp-lock.json</b> · sha256 9f2c…a41b · locked 12 Dec · 14 tools → 15 tools</p></div>
-<div class="panelactions"><button class="panelbtn" type="button" data-demo="Drift kept flagged. Nothing was re-locked — review first, then update the baseline deliberately.">Review drift</button><button class="panelbtn ghost" type="button" data-demo="Baseline unchanged. Re-locking is always a deliberate click, never automatic.">Re-lock baseline</button><span class="panelstatus" aria-live="polite"></span></div>
-</div></section>
+<section id="mac"><div class="reveal"><div class="kicker">// mac app — frozen</div>
+<h2>The CLI is the product.</h2>
+<p class="lede">The native Mac app is <b>frozen</b>: no new features are planned and development happens in the free CLI. The existing build stays available as-is for anyone who prefers a menu-bar UI (<a href="https://github.com/omnilertlab/mcp-doctor-mac/releases/latest">releases</a>), but everything on this page works without it.</p></div></section>
 
-<section class="macpanel on" role="tabpanel" id="panel-fix" aria-labelledby="tab-fix">
-<div class="macpanelbar"><b>autofix</b><span>~/.cursor/mcp.json</span><span class="right">.bak written first</span></div>
-<div class="macpanelbody"><h4>Fix it in one click. Read the diff first.</h4>
-<p>No silent rewrites: the app shows the exact change, keeps a timestamped backup, and re-scores immediately so you see the before → after.</p>
-<div class="diff"><div class="diffhead"><span>mcp.json — 2 fixes</span><span class="right">score 64 → 88</span></div>
-<div class="diffbody">
-<div class="diffline del">- "GITHUB_TOKEN": "ghp_••••••••••••4f2a"</div>
-<div class="diffline add">+ "GITHUB_TOKEN": "${GITHUB_TOKEN}"</div>
-<div class="diffline del">- "args": ["-y", "@modelcontextprotocol/server-github@latest"]</div>
-<div class="diffline add">+ "args": ["-y", "@modelcontextprotocol/server-github@2025.4.8"]</div>
-<div class="diffline">  "command": "npx"</div>
-</div></div>
-<div class="panelactions"><button class="panelbtn" type="button" id="applyFix">Apply fix</button><span class="panelstatus" id="fixStatus" aria-live="polite">Secret moves to an environment reference — the key itself never leaves this Mac.</span></div>
-</div></section>
-
-<section class="macpanel" role="tabpanel" id="panel-timeline" aria-labelledby="tab-timeline" hidden>
-<div class="macpanelbar"><b>history</b><span>config change timeline</span><span class="right">last 7 days</span></div>
-<div class="macpanelbody"><h4>“When did my score drop?” — answered.</h4>
-<p>Every config edit, server install and drift event is logged locally with its score impact, so a bad tutorial install is easy to find and undo.</p>
-<div class="timeline">
-<div class="tlevent bad"><span class="t">TODAY 09:41 · CURSOR</span><b>Schema drift on github server<span class="delta" style="color:var(--red)">−9</span></b><p>New tool <code>run_shell</code> appeared vs mcp-lock baseline. Alert sent.</p></div>
-<div class="tlevent"><span class="t">YESTERDAY 16:02 · CURSOR</span><b>Autofix applied<span class="delta" style="color:var(--green)">+24</span></b><p>Token moved to <code>${GITHUB_TOKEN}</code>, package pinned. Backup kept.</p></div>
-<div class="tlevent warn"><span class="t">TUE 11:18 · CLAUDE</span><b>New server added: filesystem at <code>~</code><span class="delta" style="color:var(--amber)">−12</span></b><p>Home directory exposed. Suggested scope: one project folder.</p></div>
-<div class="tlevent"><span class="t">MON 09:00 · ALL CLIENTS</span><b>Weekly digest sent<span class="delta" style="color:var(--green)">88 · B</span></b><p>4 configs watched, 0 new criticals, 1 drift event reviewed.</p></div>
-</div></div></section>
-
-<section class="macpanel" role="tabpanel" id="panel-clients" aria-labelledby="tab-clients" hidden>
-<div class="macpanelbar"><b>clients</b><span>per-client health</span><span class="right">scanned just now</span></div>
-<div class="macpanelbody"><h4>One blended score hides the broken client.</h4>
-<p>Each client is scored on its own config, servers and findings — so a clean VS Code never averages away a leaking Cursor.</p>
-<div>
-<div class="clientrow"><div class="cname">Claude<small>3 servers</small></div><div class="healthbar"><i style="--w:88%"></i></div><div class="cscore">88<small>GRADE B</small></div></div>
-<div class="clientrow"><div class="cname">Cursor<small>5 servers · 2 findings</small></div><div class="healthbar"><i class="bad" style="--w:64%"></i></div><div class="cscore">64<small>GRADE D</small></div></div>
-<div class="clientrow"><div class="cname">VS Code<small>2 servers</small></div><div class="healthbar"><i style="--w:92%"></i></div><div class="cscore">92<small>GRADE A</small></div></div>
-<div class="clientrow"><div class="cname">Windsurf<small>1 server · 1 finding</small></div><div class="healthbar"><i class="warn" style="--w:81%"></i></div><div class="cscore">81<small>GRADE B</small></div></div>
-</div>
-<p class="panelstatus" style="margin-top:18px">Menu-bar dot follows the <b>worst</b> client, not the average.</p>
-</div></section>
-
-<section class="macpanel" role="tabpanel" id="panel-share" aria-labelledby="tab-share" hidden>
-<div class="macpanelbar"><b>share</b><span>masked report</span><span class="right">secrets never included</span></div>
-<div class="macpanelbody"><h4>Prove it to your team — without pasting a key.</h4>
-<p>Export a report or README badge with every secret masked to its last four characters. Safe for a pull request, a security review, or your repo front page.</p>
-<div class="reportcard"><div class="rhead"><span class="rscore">88</span><span class="macgrade" style="color:var(--green);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)">GRADE B</span><span class="scorebadge"><span>mcp-doctor</span><b>score 88 · B</b></span></div>
-<div class="reportrows">
-<div><span>configs scanned</span><b>4 · 11 servers</b></div>
-<div><span>critical findings</span><b>0</b></div>
-<div><span>masked evidence</span><b>ghp_••••4f2a → ${GITHUB_TOKEN}</b></div>
-<div><span>drift vs baseline</span><b>1 event, reviewed</b></div>
-</div></div>
-<div class="panelactions"><button class="panelbtn" type="button" id="copyBadge">Copy badge Markdown</button><span class="panelstatus" id="badgeStatus" aria-live="polite">Badge updates from your latest local scan.</span></div>
-</div></section>
-
-<section class="macpanel" role="tabpanel" id="panel-digest" aria-labelledby="tab-digest" hidden>
-<div class="macpanelbar"><b>digest</b><span>weekly summary</span><span class="right">local · no account</span></div>
-<div class="macpanelbody"><h4>Quiet all week. One useful summary.</h4>
-<p>Critical drift alerts you instantly; everything else waits for a single Monday digest — score trend, new servers, unresolved findings. No streaks, no noise.</p>
-<div class="digestcard"><div class="digesthead"><b>Your MCP week</b><span>MON 09:00</span></div>
-<div class="digeststats">
-<div><b>88</b><span>score · grade B</span></div>
-<div><b>+6</b><span>vs last week</span></div>
-<div><b>1</b><span>drift event</span></div>
-<div><b>0</b><span>new criticals</span></div>
-</div>
-<div class="digestlist">
-<div><b>Fixed:</b> token moved out of Cursor config, package pinned.</div>
-<div><b>Watch:</b> filesystem server still scoped to your home folder.</div>
-<div><b>New:</b> 1 server added in Claude — baseline updated by you.</div>
-</div></div>
-<div class="panelactions"><button class="switch" type="button" role="switch" aria-checked="true" id="digestSwitch"><span class="track"></span><span id="digestLabel">Weekly digest on — Mondays 09:00</span></button></div>
-</div></section>
-</div>
-</div>
-<p class="maccap" style="text-align:left">Preview of the v1.2.0 app, recreated. Free: scan, verdict, fix plan, fix guidance, diff preview, 1 autofix, per-client health, masked report. Pro ($19 once) adds watching, unlimited autofix, drift alerts, timeline and digest.</p>
-</div>
-</section>
-<section><div class="maccta" style="justify-content:center"><a class="btn" href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.2.0/mcp-doctor-1.2.0-mac.zip">Download mcp-doctor for Mac — free</a></div><p class="mactrust" style="justify-content:center"><span>macOS 14+</span><span>Apple silicon</span><span><a href="https://buy.polar.sh/polar_cl_CAm6rfXmVyharh7NUo0QnSvQ6ymeTJ8vHsOdu4SrC86" style="color:inherit;text-decoration:none">Pro $19 once · 14-day free trial in app</a></span></p></section>
-
-<section id="verified"><div class="reveal"><div class="kicker">// for mcp server authors — $49 check + fix</div>
+<section id="verified"><div class="reveal"><div class="kicker">// for mcp server authors — free</div>
 <h2>Ship an install snippet<br>users can trust.</h2>
-<p class="lede" style="margin-top:16px">Registry listings prove your server exists. They don&rsquo;t prove your README snippet is safe to paste. <b style="color:var(--text)">mcp-doctor Verified</b> audits what installing your server does to a user&rsquo;s machine — install snippet, tool surface, and schema drift against a pinned baseline — then helps you fix what fails.</p></div>
-<div class="grid">
-<div class="card reveal"><h3>The pass bar is public</h3><p>Score <b>&ge;80</b>, <b>zero critical</b>, <b>zero high</b>, no instant-fail (leaked secret, tool poisoning, <code>curl | sh</code>, TLS off). Criteria are published and versioned: <a href="https://ledger.omnilert.tech/verified/criteria">ledger.omnilert.tech/verified/criteria</a>. Payment never changes the score.</p></div>
-<div class="card reveal"><h3>Fail privately, fix concretely</h3><p>You get a private findings report with PR-ready fixes — version pinning, least-privilege args, secret handling — and <b>one free re-audit</b>. No public shaming, no dead-end PDF.</p></div>
-<div class="card reveal"><h3>Pass, and prove it</h3><p>A dated, revocable badge and a public verification page, plus <b>12 months of drift monitoring</b>: if your tool surface changes silently, the badge turns amber, then revoked. Renewal $29/yr; without it the badge greys out as expired.</p></div>
-</div>
-<p style="margin-top:22px"><a href="https://ledger.omnilert.tech/verified/mcp-doctor"><img src="https://ledger-api.omnilert.tech/v1/badge/verified/mcp-doctor.svg" alt="mcp-doctor Verified badge" height="20"></a> <span style="color:var(--muted)">Our own record — mcp-doctor audited itself: 100, zero findings. <a href="https://ledger.omnilert.tech/verified/mcp-doctor">Inspect it</a>.</span></p>
-<pre style="overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font:13px/1.6 ui-monospace,monospace">[![mcp-doctor Verified](https://ledger-api.omnilert.tech/v1/badge/verified/mcp-doctor.svg)](https://ledger.omnilert.tech/verified/mcp-doctor)</pre>
-<div class="cta" style="margin-top:22px"><a class="btn" href="https://buy.polar.sh/polar_cl_zGPg3kagWeOzlePITYXXy1gVcHGy4N5e1MrFH41x06b">Get Verified — $49 one-time</a><a class="btn ghost" href="https://ledger.omnilert.tech/verified/criteria">Read the criteria</a></div>
-<p style="color:var(--muted);font-size:14px;margin-top:14px">Honest terms: audit within 3 business days (refund if we miss that SLA). If the re-audit still fails, you keep the report and fixes — no badge, no refund. An audit result, not a guarantee.</p>
+<p class="lede" style="margin-top:16px">Run the same scan your users will run, fix what it finds, and show the result. The badge is <b>free</b> — no paid audit, no checkout. It means one thing only: the published install snippet scored <b>&ge;80 with zero critical/high findings</b> against the public <a href="https://ledger.omnilert.tech/verified/criteria">Criteria v1.0</a> on the date shown. A scan result, not a guarantee; revocable if the tool surface drifts.</p></div>
+<pre style="overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font:13px/1.6 ui-monospace,monospace">npx @omnilertlab/mcp-doctor --format badge &gt; mcp-doctor-badge.svg</pre>
+<p style="margin-top:22px"><a href="https://ledger.omnilert.tech/verified/mcp-doctor"><img src="https://ledger-api.omnilert.tech/v1/badge/verified/mcp-doctor.svg" alt="mcp-doctor scan badge" height="20"></a> <span style="color:var(--muted)">Our own record is public — <a href="https://ledger.omnilert.tech/verified/mcp-doctor">inspect it</a>.</span></p>
+<div class="cta" style="margin-top:22px"><a class="btn" href="https://ledger.omnilert.tech/verified">Get the free badge</a><a class="btn ghost" href="https://ledger.omnilert.tech/verified/criteria">Read the criteria</a></div>
 </section>
 <section id="faq"><div class="reveal"><div class="kicker">// faq</div><h2>Fair questions.</h2></div>
 <div class="faq">
-<details class="reveal"><summary>Is there a Mac app?</summary><p>Yes — <a href="#mac">mcp-doctor for Mac</a> v1.2.0 is a <a href="https://github.com/omnilertlab/mcp-doctor-mac/releases/download/v1.2.0/mcp-doctor-1.2.0-mac.zip">free download</a>: a native menu-bar app (macOS 14+, Apple silicon) that opens to a plain-English verdict with a Fix button on every finding, plus the Trust tab — blast radius per server, lethal-trifecta verdict, OWASP MCP Top 10 grid, one-click quarantine, vet-before-install, cross-client mismatch and shadow-client discovery across 10 clients — all free. <b>Pro ($19 one-time, no subscription)</b> unlocks unlimited autofix, continuous watching, drift alerts, timeline and weekly digest — try it free for 14 days in the app, no card. Free fixes today. Pro catches the rug-pull tomorrow. It is ad-hoc signed for now, so first launch needs right-click → Open. The free CLI runs the same checks anywhere: <code>npx @omnilertlab/mcp-doctor@0.3.1</code>.</p></details>
-<details class="reveal"><summary>Does anything leave my machine?</summary><p>Your configs and secrets never do. Scanning is local, zero runtime dependencies, and found secrets are always redacted. Analytics/crash reporting is opt-in and off by default (aggregate counts only, never configs, secrets or paths); turn it on or off any time. Two explicit exceptions: opt-in <code>--check-network</code> probes remote MCP endpoints you already configured, and activating a Mac Pro licence sends the licence key to Polar with your Mac host name as the device label. Verified audits only the public repo/snippet an author submits.</p></details>
-<details class="reveal"><summary>Which clients does it understand?</summary><p>The CLI scans 4 clients: Claude Desktop, Cursor and Windsurf (<code>mcpServers</code> shape), VS Code (<code>servers</code> shape), plus nested per-project <code>.claude.json</code> files — or pass any config path directly. The Mac app auto-discovers 10 clients, adding Gemini CLI, Zed, Continue, LM Studio, Amazon Q and more.</p></details>
+<details class="reveal"><summary>Is there a Mac app?</summary><p>There is an existing build, but it is <b>frozen</b> — no new features are planned and the free CLI is where development happens. Everything on this page works with <code>npx @omnilertlab/mcp-doctor</code> on macOS, Linux and Windows.</p></details>
+<details class="reveal"><summary>Does anything leave my machine?</summary><p>Your configs and secrets never do. Scanning is local and static, zero runtime dependencies, no account or token, and found secrets are always redacted. Analytics/crash reporting is opt-in and off by default (aggregate counts only). The only network activity is the opt-in <code>--check-network</code> probe of remote MCP endpoints you already configured.</p></details>
+<details class="reveal"><summary>Which clients does it understand?</summary><p>The CLI scans 4 clients: Claude Desktop, Cursor and Windsurf (<code>mcpServers</code> shape), VS Code (<code>servers</code> shape), plus nested per-project <code>.claude.json</code> files — or pass any config path directly.</p></details>
 <details class="reveal"><summary>Can my agent run it?</summary><p>Yes — that is the fun part. In <code>serve</code> mode mcp-doctor is itself an MCP server exposing <code>scan</code>, <code>score</code>, <code>fix</code> and <code>explain</code> tools, so your agent can audit its own setup and prepare safe fixes for what it finds. It is also listed on Glama.</p></details>
 <details class="reveal"><summary>What is schema drift, and why should I care?</summary><p>A server can change its tool surface after you approved it — new tools, new descriptions, new instructions for your agent. <code>lock</code> pins today's surface into <code>mcp-lock.json</code>; later scans fail if reality drifts from the baseline. Continuous drift alerts across many servers live in mcp-lock Team Guard.</p></details>
-<details class="reveal"><summary>What is free, and what is paid?</summary><p>The CLI is free and MIT licensed (<code>npx @omnilertlab/mcp-doctor@0.3.1</code>, Node ≥ 18, scans 4 clients). The Mac app v1.2.0 is a free download scanning 10 clients — scan, Trust, fix plan and 1 autofix included. <b>Pro is $19 one-time</b> (14-day free trial, no card, up to 3 Macs): unlimited autofix, continuous watching, drift alerts, timeline, weekly digest. <b>mcp-doctor Verified is $49 one-time</b> for MCP server authors: check + fix audit, badge only if you pass. If the free scan catches something scary, a star helps the next person find it first.</p></details>
-<details class="reveal"><summary>How do I install it — is it on npm?</summary><p>Yes — it is on npm as <a href="https://www.npmjs.com/package/@omnilertlab/mcp-doctor">@omnilertlab/mcp-doctor</a>. Run it with zero install: <code>npx @omnilertlab/mcp-doctor@0.3.1</code>. Prefer a global install? <code>npm install -g @omnilertlab/mcp-doctor@0.3.1</code>, then <code>mcp-doctor</code>. Node 18 or newer.</p></details>
+<details class="reveal"><summary>What is free, and what is paid?</summary><p>Everything here is free: the CLI is MIT licensed (<code>npx @omnilertlab/mcp-doctor</code>, Node ≥ 18, scans 4 clients) and the author scan badge is free. There is no paid tier unlocking checks. If the scan catches something scary, a star helps the next person find it first.</p></details>
+<details class="reveal"><summary>How do I install it — is it on npm?</summary><p>Yes — it is on npm as <a href="https://www.npmjs.com/package/@omnilertlab/mcp-doctor">@omnilertlab/mcp-doctor</a>. Run it with zero install: <code>npx @omnilertlab/mcp-doctor</code>. Prefer a global install? <code>npm install -g @omnilertlab/mcp-doctor</code>, then <code>mcp-doctor</code>. Node 18 or newer.</p></details>
 <details class="reveal"><summary>What if a finding is intentional?</summary><p>Sometimes a shell server is exactly what you want. The score is a prompt to decide deliberately, not a verdict: keep the capability, scope it as tightly as you can, lock the baseline, and let CI flag anything new that appears later.</p></details>
 </div></section>
 
@@ -803,7 +676,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 <p>Security scanner for MCP configurations. Local, private, free — nothing leaves your machine.</p>
 <a class="star-cta btn star" href="https://github.com/login?return_to=%2Fomnilertlab%2Fmcp-doctor"><span class="starIco" aria-hidden="true">★</span> Star on GitHub</a>
 </div>
-<nav class="footCol" aria-label="Product"><h3>Product</h3><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#score">Score</a><a href="#usage">Usage</a><a href="#autofix">Autofix</a><a href="#mac">Mac app</a><a href="#verified">Verified $49</a></nav>
+<nav class="footCol" aria-label="Product"><h3>Product</h3><a href="#checks">Checks</a><a href="#how">How it works</a><a href="#score">Score</a><a href="#usage">Usage</a><a href="#autofix">Autofix</a><a href="#compare">Comparison</a><a href="#verified">Free badge</a></nav>
 <nav class="footCol" aria-label="Resources"><h3>Resources</h3><a href="https://github.com/omnilertlab/mcp-doctor">GitHub repository</a>
 <a href="https://github.com/omnilertlab/mcp-doctor/blob/main/documentation/README.md">Documentation</a><a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a><a href="#faq">FAQ</a><a href="llms.txt">llms.txt</a></nav>
 <nav class="footCol" aria-label="Company"><h3>OmniLertLab</h3><a href="https://omnilert.tech/">omnilert.tech</a><a href="https://github.com/omnilertlab/mcp-lock">mcp-lock</a><a href="https://rattle.omnilert.tech/">Rattle by Example</a><a href="https://github.com/omnilertlab">All projects</a></nav>
