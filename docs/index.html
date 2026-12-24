@@ -540,7 +540,7 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 </div></div></section>
 
 <section id="how"><div class="reveal"><div class="kicker">// how it works</div>
-<h2>Clone. Run. Breathe.</h2><p class="lede">No account, no config. Analytics opt-in, off by default. Pure TypeScript on Node ≥ 18.</p></div>
+<h2>One command. Run. Breathe.</h2><p class="lede">No account, no config. Analytics opt-in, off by default. Pure TypeScript on Node ≥ 18.</p></div>
 <div class="steps">
 <div class="step reveal"><div class="n">1</div><h3>It finds your configs</h3><p>Claude Desktop, Cursor, VS Code, Windsurf and nested per-project <code>.claude.json</code> — auto-discovered, or point it at one file.</p></div>
 <div class="step reveal"><div class="n">2</div><h3>It explains every risk</h3><p>Each finding in plain language, severity-ranked, evidence redacted, with the exact fix. Not a wall of jargon.</p></div>
@@ -579,28 +579,28 @@ nav.footCol{position:static;background:none;border:0;backdrop-filter:none}
 <button class="copy" id="copyPane">copy</button>
 </div>
 <div class="pane on" id="p-cli"><span class="c"># auto-discover every client config on this machine</span>
-<span class="g">node</span> dist/index.js
+<span class="g">npx</span> @omnilertlab/mcp-doctor
 
 <span class="c"># scan one file</span>
-<span class="g">node</span> dist/index.js ~/.cursor/mcp.json
+<span class="g">npx</span> @omnilertlab/mcp-doctor ~/.cursor/mcp.json
 
 <span class="c"># probe remote servers too</span>
-<span class="g">node</span> dist/index.js --check-network</div>
+<span class="g">npx</span> @omnilertlab/mcp-doctor --check-network</div>
 <div class="pane" id="p-ci"><span class="c"># machine-readable output for pipelines</span>
-<span class="g">node</span> dist/index.js --json
+<span class="g">npx</span> @omnilertlab/mcp-doctor --json
 
 <span class="c"># pin today's tool surface as the baseline</span>
-<span class="g">node</span> dist/index.js lock
+<span class="g">npx</span> @omnilertlab/mcp-doctor lock
 
 <span class="c"># fail the build on schema drift or worse</span>
-<span class="g">node</span> dist/index.js --lock mcp-lock.json --fail-on high
+<span class="g">npx</span> @omnilertlab/mcp-doctor --lock mcp-lock.json --fail-on high
 <span class="c"># exit code 1 when a finding meets the threshold</span></div>
 <div class="pane" id="p-mcp"><span class="c">// add to any MCP client (stdio transport)</span>
 {
   <span class="b">"mcpServers"</span>: {
     <span class="b">"mcp-doctor"</span>: {
-      <span class="b">"command"</span>: <span class="y">"node"</span>,
-      <span class="b">"args"</span>: [<span class="y">"/path/to/mcp-doctor/dist/index.js"</span>, <span class="y">"serve"</span>]
+      <span class="b">"command"</span>: <span class="y">"npx"</span>,
+      <span class="b">"args"</span>: [<span class="y">"-y"</span>, <span class="y">"@omnilertlab/mcp-doctor"</span>, <span class="y">"serve"</span>]
     }
   }
 }
@@ -694,7 +694,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());b.textContent='copied ✓';setTimeout(()=>b.textContent='copy',1600)});
 /* terminal */
 const lines=[
-['$ node dist/index.js',''],
+['$ npx @omnilertlab/mcp-doctor',''],
 ['',''],
 ['mcp-doctor — MCP config health check',''],
 ['   files: 4 · servers: 11','muted'],
