@@ -66,7 +66,7 @@ Real output from the bundled `examples/bad-config.json` (12 seconds, unedited fi
 
 
 ```
-$ node dist/index.js examples/bad-config.json
+$ npx @omnilertlab/mcp-doctor examples/bad-config.json
 
 🩺 mcp-doctor — MCP config health check
    files: 1 · servers: 4
@@ -106,24 +106,24 @@ servers (see comparison below); the two are complementary.
 ## Usage
 
 ```bash
-node dist/index.js                       # auto-discover all client configs
-node dist/index.js ~/.cursor/mcp.json    # scan one file
-node dist/index.js --json                # CI-friendly output
-node dist/index.js --check-network       # probe remote servers too
-node dist/index.js lock                  # write mcp-lock.json baseline
-node dist/index.js --lock mcp-lock.json  # fail on schema drift
-node dist/index.js fix ~/.cursor/mcp.json          # safe autofix, dry-run
-node dist/index.js fix ~/.cursor/mcp.json --write  # apply (keeps .bak)
-node dist/index.js diff before.json after.json     # score delta ▲/▼
-node dist/index.js --format sarif --out results.sarif  # GitHub code scanning
-node dist/index.js --format markdown               # PR-comment report
-node dist/index.js --format html --out report.html # shareable report
-node dist/index.js --format badge                  # score badge SVG for your README
-node dist/index.js --format github                 # Actions annotations
-node dist/index.js --min-score 80                  # CI gate
-node dist/index.js --watch                         # re-scan on every config change
-node dist/index.js explain leaked-secret           # why + how to fix a rule
-node dist/index.js scan --no-animation             # plain output for scripts/CI (auto-off when piped)
+npx @omnilertlab/mcp-doctor                       # auto-discover all client configs
+npx @omnilertlab/mcp-doctor ~/.cursor/mcp.json    # scan one file
+npx @omnilertlab/mcp-doctor --json                # CI-friendly output
+npx @omnilertlab/mcp-doctor --check-network       # probe remote servers too
+npx @omnilertlab/mcp-doctor lock                  # write mcp-lock.json baseline
+npx @omnilertlab/mcp-doctor --lock mcp-lock.json  # fail on schema drift
+npx @omnilertlab/mcp-doctor fix ~/.cursor/mcp.json          # safe autofix, dry-run
+npx @omnilertlab/mcp-doctor fix ~/.cursor/mcp.json --write  # apply (keeps .bak)
+npx @omnilertlab/mcp-doctor diff before.json after.json     # score delta ▲/▼
+npx @omnilertlab/mcp-doctor --format sarif --out results.sarif  # GitHub code scanning
+npx @omnilertlab/mcp-doctor --format markdown               # PR-comment report
+npx @omnilertlab/mcp-doctor --format html --out report.html # shareable report
+npx @omnilertlab/mcp-doctor --format badge                  # score badge SVG for your README
+npx @omnilertlab/mcp-doctor --format github                 # Actions annotations
+npx @omnilertlab/mcp-doctor --min-score 80                  # CI gate
+npx @omnilertlab/mcp-doctor --watch                         # re-scan on every config change
+npx @omnilertlab/mcp-doctor explain leaked-secret           # why + how to fix a rule
+npx @omnilertlab/mcp-doctor scan --no-animation             # plain output for scripts/CI (auto-off when piped)
 ```
 
 Exit code is `1` when a finding at/above `--fail-on` (default `high`) exists — drop it in CI
