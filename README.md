@@ -33,7 +33,6 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 </p>
 <p><a href="https://mcp-doctor.omnilert.tech"><strong>🌐 Website: mcp-doctor.omnilert.tech</strong></a></p>
 </div>
-
 > **Your MCP config is probably leaking a key and giving an agent root. Find out in 10 seconds.**
 >
 > Broken server, dead binary, `spawn … ENOENT`, leaked token, unpinned `npx -y` — mcp-doctor names the exact problem and the fix, locally, with nothing transmitted.
@@ -254,8 +253,10 @@ for free.
 ## Free scan badge — for server authors
 
 Server authors: run the same scan your users will run, fix what it finds, and
-show the result. The badge is **free** — there is no paid audit and no
-checkout. A badge means one thing only: the published install snippet scored
+show the result. The badge is **free** — earning it never requires a
+checkout. (The optional [£149 48h Hardening Audit](#48h-mcp-hardening-audit)
+is separate human review time; it is not required for the badge and does
+not affect the score.) A badge means one thing only: the published install snippet scored
 **≥ 80 with zero critical/high findings** against the public
 [Criteria v1.0](https://ledger.omnilert.tech/verified/criteria) on the date
 shown. It is a scan result, not a guarantee, and it can be revoked if the
