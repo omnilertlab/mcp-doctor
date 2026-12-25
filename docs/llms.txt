@@ -18,7 +18,13 @@
   default, MCP server mode (`serve`: scan/score/fix/explain).
 - Free author badge: `npx @omnilertlab/mcp-doctor --format badge` — a scan
   result (score >= 80, zero critical/high vs public Criteria v1.0), not a
-  guarantee. No paid audit, no checkout.
+  guarantee. Earning it never requires a checkout.
+- Optional 48h MCP Hardening Audit: one MCP server/config, human review,
+  one-time £149 ($189 at checkout depending on presentment currency),
+  delivered within 48 hours of receiving repo/config access details.
+  Book: https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd — then email the repo URL (or config) to
+  hi@omnilert.tech from the checkout email address. It unlocks no CLI
+  checks; the CLI and badge are free.
 - Mac app: frozen, no new features planned; existing build stays available
   as-is. The CLI is the product.
 
