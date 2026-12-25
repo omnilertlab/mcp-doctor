@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>mcp-doctor vs Snyk Agent Scan — local, no-upload MCP config scanner</title>
+<meta name="description" content="Snyk Agent Scan needs a token and sends config data to its API. mcp-doctor scans MCP configs 100% locally: no upload, no token, no account. Free MIT CLI.">
+<link rel="canonical" href="https://mcp-doctor.omnilert.tech/compare/snyk-agent-scan-alternative.html"></head>
+<body><h1>mcp-doctor vs Snyk Agent Scan</h1>
+<p>Both scan MCP/agent configs. Difference: <strong>privacy model</strong>. Snyk requires a SNYK_TOKEN and analysis runs through its API. mcp-doctor never uploads, never starts your servers, needs no account.</p>
+<pre>npx @omnilertlab/mcp-doctor demo</pre>
+<p>We scanned 4,625 public MCP configs: mutable-default execution 5.88%, wildcard auto-approve 10, zero-click lethal trifecta 0 (popular-repo biased corpus, honest rates).</p>
+<p><a href="https://github.com/omnilertlab/mcp-doctor">GitHub</a> · <a href="../">mcp-doctor home</a></p></body></html>

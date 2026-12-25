@@ -43,14 +43,26 @@ package or one hard-coded API key is all it takes. `mcp-doctor` audits every
 MCP config on your machine, explains each risk in plain language, tells you
 exactly how to fix it, and scores your setup from 0–100.
 
-| 🔒 Local & private | ⚡ Zero setup | 🧪 85 tests | 📦 Zero dependencies |
+| 🔒 Local & private | ⚡ Zero setup | 🧪 91 tests | 📦 Zero dependencies |
 |---|---|---|---|
 | Nothing leaves your machine; secrets are always redacted | Auto-discovers Claude, Cursor, VS Code & Windsurf configs | CLI + MCP server modes covered end-to-end | Pure TypeScript, Node ≥ 18, MIT licensed |
+
+## Why not Snyk / Cisco?
+Cloud scanners need an account/token and send config/tool data to their API.
+mcp-doctor is **100% local: no upload, no token, no account** — it never starts
+your servers. We scanned 4,625 public MCP configs (popular-repo biased):
+mutable-default execution (unpinned `npx`/`uvx`, floating refs) was the real
+exposure at 5.88%; zero-click lethal trifecta was 0. Honest numbers, local tool.
+
+Share your score: `npx @omnilertlab/mcp-doctor --format card > score.svg`
+Weekly MCP threat digest is opt-in only (no account, unsubscribe anytime) — planned with the January launch; VS Code/Cursor extension is a later phase after the CLI gate.
+Update/star notices are once-only, dismissible (`MCP_DOCTOR_NO_NOTICES=1`), silent in CI.
 
 ## Quick start
 
 ```bash
-npx @omnilertlab/mcp-doctor
+npx @omnilertlab/mcp-doctor          # scan your real configs
+npx @omnilertlab/mcp-doctor demo     # 10-second demo, nothing to install
 ```
 
 That's it. No config, no account, no token, nothing uploaded. Prefer a global
@@ -279,7 +291,7 @@ one; they overlap less than they look.
 
 ```bash
 npm install
-npm test          # build + 85 tests (Ubuntu/Windows/macOS CI)
+npm test          # build + 91 tests (Ubuntu/Windows/macOS CI)
 npm run scan:example
 ```
 

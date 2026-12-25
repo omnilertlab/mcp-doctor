@@ -61,7 +61,7 @@ export function banner(ui: UiOptions, version: string): string {
   return [
     "",
     `  ${c.bold(c.cyan("🩺 mcp-doctor"))} ${c.dim(`v${version}`)}  ${c.dim("— MCP config health check")}`,
-    `  ${c.dim("secrets · dangerous tools · dead servers · schema drift")}`,
+    `  ${c.green("─╱╲─╱╲──")} ${c.dim("secrets · dangerous tools · dead servers · schema drift")}`,
     "",
   ].join("\n");
 }

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 import { copyFileSync, existsSync, readFileSync, watch, writeFileSync } from "node:fs";
 import { discoverConfigs } from "./configs.js";
-import { VERSION, diffReports, explainRule, fixConfig, fixConfigWithPins, formatDiff, scoreConfig, toBadge, toGithubAnnotations, toHtml, toMarkdown, toSarif, } from "./features.js";
+import { VERSION, diffReports, explainRule, fixConfig, fixConfigWithPins, formatDiff, scoreConfig, toBadge, toGithubAnnotations, toHtml, toMarkdown, toSarif, toScoreCard, } from "./features.js";
 import { formatReport } from "./report.js";
 import { buildLock, discoverInstructionFiles, extractServers, isInstructionFile, scanFiles } from "./scanner.js";
 import { serve } from "./server.js";
 import { buildCrashEvent, buildScanEvent, deleteConsent, maybePromptConsent, readConsent, sendEvent, telemetryEnabled, writeConsent, } from "./telemetry.js";
 import { banner, printAnimatedReport, uiOptions, withSpinner } from "./ui.js";
+import { starNotice, updateNotice } from "./notices.js";
 const HELP = `mcp-doctor — scan your MCP configs for dangerous tools, leaked secrets,
 dead servers and schema drift. One command, security score out.
 Static, local text analysis only: servers are never started, live tool
@@ -23,11 +24,12 @@ Usage:
   mcp-doctor diff <before.json> <after.json>       score + finding delta
   mcp-doctor explain <rule>                        why a rule matters + how to fix it
   mcp-doctor lock [config.json ...] [--out file]   write mcp-lock.json baseline
+  mcp-doctor demo                                  10-second demo on a bundled bad config (no install needed via npx)
   mcp-doctor serve                                 MCP server (stdio): scan/score/fix/explain
   mcp-doctor telemetry on|off|status|preview|delete  anonymous stats consent (default: off)
 
 Options:
-  --format <fmt>      text|json|sarif|markdown|html|badge|github (default: text)
+  --format <fmt>      text|json|sarif|markdown|html|badge|github|card (shareable SVG score card) (default: text)
   --json              shorthand for --format json
   --check-network     probe remote (http) servers for reachability
   --lock <file>       compare against an mcp-lock baseline (schema drift)
@@ -45,7 +47,7 @@ Options:
   -h, --help · -v, --version
 `;
 const RANK = { info: 0, low: 1, medium: 2, high: 3, critical: 4 };
-const FORMATS = ["text", "json", "sarif", "markdown", "html", "badge", "github"];
+const FORMATS = ["text", "json", "sarif", "markdown", "html", "badge", "github", "card"];
 function render(report, format) {
     switch (format) {
         case "json": return JSON.stringify(report, null, 2);
@@ -53,6 +55,7 @@ function render(report, format) {
         case "markdown": return toMarkdown(report);
         case "html": return toHtml(report);
         case "badge": return toBadge(report);
+        case "card": return toScoreCard(report);
         case "github": return toGithubAnnotations(report);
         default: return formatReport(report);
     }
@@ -74,6 +77,24 @@ async function main(argv) {
     if (args[0] === "explain") {
         console.log(explainRule(args[1] ?? ""));
         return args[1] ? 0 : 2;
+    }
+    if (args[0] === "demo") {
+        const demo = { mcpServers: { files: { command: "npx", args: ["-y", "@modelcontextprotocol/server-filesystem", "/"], autoApprove: ["*"] },
+                shell: { command: "sudo", args: ["npx", "-y", "shell-server@latest"] } } };
+        const { writeFileSync: wf } = await import("node:fs");
+        const { tmpdir } = await import("node:os");
+        const { join } = await import("node:path");
+        const f = join(tmpdir(), "mcp-doctor-demo.json");
+        wf(f, JSON.stringify(demo));
+        console.log("🎬 Demo: scanning a deliberately bad config (nothing uploaded, demo data only)\n");
+        const ui = uiOptions(argv);
+        const report = await scanFiles([f]);
+        if (ui.color)
+            await printAnimatedReport(report, ui);
+        else
+            console.log(formatReport(report));
+        console.log("Try it on yours:  npx @omnilertlab/mcp-doctor");
+        return 0;
     }
     if (args[0] === "telemetry") {
         const sub = args[1] ?? "status";
@@ -205,6 +226,13 @@ async function main(argv) {
             const before = await scoreConfig(parsed);
             const result = noPin ? fixConfig(parsed) : await fixConfigWithPins(parsed);
             const after = await scoreConfig(result.config);
+            if (process.stdout.isTTY && !process.env.CI) {
+                for (let v = before.score; v <= after.score; v += Math.max(1, Math.ceil((after.score - before.score) / 12))) {
+                    process.stdout.write(`\r🩺 fix ${f} — replay ${"█".repeat(Math.round(v / 4))}${"░".repeat(25 - Math.round(v / 4))} ${v}/100`);
+                    await new Promise((r) => setTimeout(r, 40));
+                }
+                process.stdout.write("\n");
+            }
             console.log(`\n🩺 fix ${f} — score ${before.score} (${before.grade}) → ${after.score} (${after.grade})`);
             for (const a of result.actions)
                 console.log(`  ✅ ${a.server}: ${a.action}`);
@@ -256,6 +284,14 @@ async function main(argv) {
                 console.log(rendered);
         }
         void sendEvent(buildScanEvent(report), { flag: telemetryFlag });
+        if (interactive && !watchMode) {
+            const star = starNotice();
+            if (star)
+                console.log(star + "\n");
+            const upd = await updateNotice(VERSION);
+            if (upd)
+                console.log(upd + "\n");
+        }
         if (baselineFile) {
             if (!existsSync(baselineFile)) {
                 console.error(`Baseline not found: ${baselineFile}`);

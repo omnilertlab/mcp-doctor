@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Wildcard auto-approve in MCP configs — mcp-doctor rule</title>
+<meta name="description" content="autoApprove: ['*'] removes the human checkpoint for MCP tools. How to detect and fix it locally with mcp-doctor.">
+<link rel="canonical" href="https://mcp-doctor.omnilert.tech/rules/wildcard-auto-approve.html"></head>
+<body><h1>Wildcard auto-approve</h1><p><code>autoApprove: ["*"]</code> lets a server run any tool without asking — injected instructions inherit that permission. Found in 10 of 3,485 core-live configs in our corpus.</p>
+<p>Fix: approve exact tool names only. Check yours: <code>npx @omnilertlab/mcp-doctor</code></p></body></html>

@@ -65,3 +65,5 @@ export declare function toHtml(report: ScanReport): string;
 export declare function toBadge(report: ScanReport): string;
 /** GitHub Actions workflow annotations. */
 export declare function toGithubAnnotations(report: ScanReport): string;
+/** Shareable score card (SVG 1200x630, social-card sized). No secrets, no paths. */
+export declare function toScoreCard(report: ScanReport): string;

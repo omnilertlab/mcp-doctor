@@ -160,6 +160,23 @@ function scanDangerous(server, cfg, out) {
             out.push(finding("unpinned-package", "medium", server, `Auto-installs unpinned package "${found.pkg}" on every launch`, `Pin an exact version (e.g. ${pinHint}) so a compromised release can't silently land on your machine.${runner === "uvx" ? "" : " `mcp-doctor fix` can pin npm packages for you."}`));
         }
     }
+    // Killcam corpus rules (4,625 public configs): wildcard auto-approve,
+    // floating Docker tags and floating git refs are mutable-default execution.
+    const approveKeys = ["autoApprove", "alwaysAllow", "autoApproveTools", "allowedTools", "auto_approve"];
+    for (const k of approveKeys) {
+        const v = cfg[k];
+        if (v === "*" || v === true || (Array.isArray(v) && v.includes("*")))
+            out.push(finding("wildcard-auto-approve", "high", server, `Wildcard auto-approve (${k}) lets this server run any tool without asking`, "List the exact tools you approve; never approve *."));
+    }
+    const cmdline = [cfg.command ?? "", ...(cfg.args ?? [])].join(" ");
+    if (runnerName(cfg.command ?? "") === "docker" || /\bdocker\s+run\b/.test(cmdline)) {
+        const img = (cfg.args ?? []).find(a => /:latest$/.test(a) || (/^[a-z0-9][\w./-]*$/.test(a) && a.includes("/") && !a.includes(":") && !a.includes("@sha256:")));
+        if (img)
+            out.push(finding("docker-latest", "medium", server, `Docker image "${img}" floats on a mutable tag`, "Pin image@sha256:<digest> so the code cannot change under you."));
+    }
+    const gitRef = cmdline.match(/(?:git\+https?:\/\/[^\s"']+|github:[^\s"']+|[^\s"']+\.git)(?:#|@)(main|master|HEAD|latest)\b/);
+    if (gitRef)
+        out.push(finding("floating-git-ref", "medium", server, `Floating git ref "${gitRef[1]}" executes whatever lands on that branch`, "Pin a full commit SHA."));
     if (cfg.url && /^http:\/\//i.test(cfg.url) && !/localhost|127\.0\.0\.1/.test(cfg.url)) {
         out.push(finding("plaintext-http", "high", server, "Remote MCP server over plain HTTP — traffic and tokens are interceptable", "Use the https:// endpoint."));
     }

@@ -22,6 +22,9 @@ export const RULE_INFO = {
     "instruction-html-comment-directive": { title: "Directive in HTML comment", why: "HTML comments are invisible when rendered but still read by the model — a hiding place for directives.", fix: "Delete directive-bearing comments; instructions belong in visible text." },
     "sudo": { title: "Runs as root", why: "Root + an agent deciding tool calls is the worst combination on the machine.", fix: "Run as your normal user with narrow permissions." },
     "plaintext-http": { title: "Plain HTTP remote", why: "Traffic and bearer tokens are interceptable on the network path.", fix: "Use the https:// endpoint." },
+    "wildcard-auto-approve": { title: "Wildcard auto-approve", why: "Approving * removes the human checkpoint: injected instructions can call any tool this server exposes. Found in 10 of 3,485 core-live configs in our 4,625-config corpus (popular-repo biased).", fix: "Approve exact tool names only." },
+    "docker-latest": { title: "Floating Docker tag", why: ":latest / untagged images change silently between launches — mutable-default execution.", fix: "Pin image@sha256:<digest>." },
+    "floating-git-ref": { title: "Floating git ref", why: "Installing from main/master/HEAD runs whatever lands on that branch next.", fix: "Pin a full commit SHA." },
     "dead-server": { title: "Dead server", why: "Stale entries fail silently and get re-enabled later without review.", fix: "Install it, fix the path, or remove the entry." },
 };
 export function explainRule(rule) {
@@ -306,4 +309,10 @@ export function toGithubAnnotations(report) {
     const lines = report.findings.map((f) => `::${kind[f.severity]} title=mcp-doctor ${f.rule} (${f.server})::${f.message.replace(/\n/g, " ")} Fix: ${f.fix.replace(/\n/g, " ")}`);
     lines.push(`::notice title=mcp-doctor score::${report.score}/100 (grade ${report.grade})`);
     return lines.join("\n");
+}
+/** Shareable score card (SVG 1200x630, social-card sized). No secrets, no paths. */
+export function toScoreCard(report) {
+    const color = report.score >= 80 ? "#22c55e" : report.score >= 50 ? "#eab308" : "#ef4444";
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0b1020"/><text x="80" y="150" font-family="sans-serif" font-size="54" font-weight="700" fill="#fff">🩺 mcp-doctor</text><text x="80" y="230" font-family="sans-serif" font-size="34" fill="#94a3b8">MCP config security score</text><text x="80" y="420" font-family="sans-serif" font-size="170" font-weight="800" fill="${color}">${report.score}/100</text><text x="760" y="420" font-family="sans-serif" font-size="90" font-weight="800" fill="#fff">Grade ${esc(report.grade)}</text><text x="80" y="520" font-family="sans-serif" font-size="32" fill="#cbd5e1">${report.servers.length} servers · ${report.findings.length} findings · 100% local, no upload</text><text x="80" y="575" font-family="sans-serif" font-size="28" fill="#38bdf8">npx @omnilertlab/mcp-doctor</text></svg>`;
 }
