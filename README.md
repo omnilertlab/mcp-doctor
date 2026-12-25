@@ -26,6 +26,7 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 <a href="#use-it-as-an-mcp-server">MCP server mode</a> ·
 <a href="#how-it-compares">Comparison</a> ·
 <a href="#free-scan-badge--for-server-authors">Free badge for authors</a> ·
+<a href="#48h-mcp-hardening-audit">48h audit £149</a> ·
 <a href="documentation/README.md">Documentation</a> ·
 <a href="CHANGELOG.md">Changelog</a> ·
 <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a>
@@ -287,6 +288,28 @@ one narrower question — *what is my own MCP config leaking or over-permitting,
 right now, without uploading it anywhere?* — and then fixes it. Run more than
 one; they overlap less than they look.
 
+## 48h MCP Hardening Audit
+
+Want a human review on top of the free scan? OmniLertLab, the maintainers of
+mcp-doctor, offer a fixed-scope audit of **one MCP server/config** for a
+one-time **£149** ($189 at checkout depending on presentment currency) — no
+subscription.
+
+Within **48 hours of receiving your repo/config access details** you get:
+
+- an mcp-doctor scan plus manual review of auth, transport, tool permissions
+  and secret handling;
+- a prioritised findings report with concrete fixes;
+- patch suggestions / a PR-ready diff where the fix is unambiguous.
+
+**[Book the 48h MCP Hardening Audit — £149](https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd)**
+
+After checkout, email your repo URL (or config) to `hi@omnilert.tech` from
+your checkout email address. One MCP server per audit. This is a security
+review, not a certification and not a guarantee that every issue will be found.
+The CLI itself stays free (MIT) — the audit is optional human time, not a
+paywall on checks.
+
 ## Development
 
 ```bash
@@ -320,7 +343,9 @@ Zero runtime dependencies. Node ≥ 18. TypeScript.
 ## FAQ
 
 **Is it free?** Yes — the CLI is free forever (MIT, everything included), and
-the author scan badge is free too. There is no paid tier to unlock checks.
+the author scan badge is free too. There is no paid tier to unlock checks;
+the optional [48h Hardening Audit](#48h-mcp-hardening-audit) (£149) is
+human review time, not a paywall.
 The Mac app is frozen (see above); you do not need it.
 
 **Which mcp-doctor is this?** This is the scoped package
