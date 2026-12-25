@@ -10,6 +10,7 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 <a href="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml"><img src="https://github.com/omnilertlab/mcp-doctor/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
 <a href="https://www.npmjs.com/package/@omnilertlab/mcp-doctor"><img src="https://img.shields.io/npm/v/%40omnilertlab%2Fmcp-doctor.svg" alt="npm"></a>
+<a href="https://www.npmjs.com/package/@omnilertlab/mcp-doctor"><img src="https://img.shields.io/npm/dw/%40omnilertlab%2Fmcp-doctor.svg" alt="npm downloads per week"></a>
 <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor"><img src="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor/badges/score.svg" alt="Glama"></a>
 <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.omnilertlab%2Fmcp-doctor/versions/latest"><img src="https://img.shields.io/badge/MCP%20Registry-io.github.omnilertlab%2Fmcp--doctor-blue.svg" alt="Official MCP Registry"></a>
 <a href="https://mcpservers.org/servers/omnilertlab/mcp-doctor"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org"></a>
@@ -57,6 +58,12 @@ exposure at 5.88%; zero-click lethal trifecta was 0. Honest numbers, local tool.
 Share your score: `npx @omnilertlab/mcp-doctor --format card > score.svg`
 Weekly MCP threat digest is opt-in only (no account, unsubscribe anytime) — planned with the January launch; VS Code/Cursor extension is a later phase after the CLI gate.
 Update/star notices are once-only, dismissible (`MCP_DOCTOR_NO_NOTICES=1`), silent in CI.
+
+> **Versioning note:** the CLI on npm is versioned separately (currently
+> `0.5.1` — see the npm badge above). The GitHub `v1.0.0` / `v1` tags version
+> the **GitHub Action** (`action.yml`) only, so `uses: omnilertlab/mcp-doctor@v1`
+> in CI and `npx @omnilertlab/mcp-doctor` are both current — they are not the
+> same version line.
 
 ## Quick start
 
