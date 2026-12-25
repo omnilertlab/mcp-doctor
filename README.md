@@ -32,6 +32,9 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 </p>
 <p><a href="https://mcp-doctor.omnilert.tech"><strong>🌐 Website: mcp-doctor.omnilert.tech</strong></a></p>
 </div>
+> **£149 · 48h MCP Hardening Audit** — we scan your MCP server config, pin versions, and report risks with fixes within 48 hours.
+> Book the audit: https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd (£149 GBP / $189 USD one-time)
+
 
 > **Your MCP config is probably leaking a key and giving an agent root. Find out in 10 seconds.**
 >
