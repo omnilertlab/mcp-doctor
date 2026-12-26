@@ -14,7 +14,7 @@ Add this to the MCP settings (`cline_mcp_settings.json` for Cline):
   "mcpServers": {
     "mcp-doctor": {
       "command": "npx",
-      "args": ["-y", "@omnilertlab/mcp-doctor@0.3.1", "serve"],
+      "args": ["-y", "@omnilertlab/mcp-doctor@0.5.1", "serve"],
       "disabled": false,
       "autoApprove": []
     }
@@ -27,7 +27,7 @@ a security scanner should not auto-install whatever shipped today.
 
 ## Verify
 
-After connecting, the server `mcp-doctor` (version 0.3.1) exposes four tools:
+After connecting, the server `mcp-doctor` (version 0.5.1) exposes four tools:
 
 - `scan` — full report: findings with redacted evidence + fixes, score
 - `score` — just the 0–100 security score, grade (A–F) and finding counts
