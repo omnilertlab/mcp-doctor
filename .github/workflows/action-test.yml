@@ -32,7 +32,7 @@ jobs:
           test "$SCORE" -ge 80
           test -s mcp-doctor.sarif
           node -e 'const s=JSON.parse(require("fs").readFileSync("mcp-doctor.sarif","utf8")); if(s.version!=="2.1.0") process.exit(1)'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: mcp-doctor-sarif
           path: mcp-doctor.sarif
