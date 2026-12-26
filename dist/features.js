@@ -1,6 +1,6 @@
 import { effectiveRunner, extractServers, isPinnedPackage, packageNameOf, parseRunnerPackage, scanServers, scoreFindings } from "./scanner.js";
 import { STATIC_SCOPE_NOTE } from "./types.js";
-export const VERSION = "0.5.0";
+export const VERSION = "0.5.1";
 /* ---------------- explain: rule catalog ---------------- */
 export const RULE_INFO = {
     "leaked-secret": { title: "Hard-coded secret", why: "Configs get synced, committed and pasted into issues. A key in the file is a key in every copy of the file.", fix: "Move it to a keychain/secret manager, inject at launch, rotate the exposed key. `mcp-doctor fix` rewrites it to a ${VAR} reference." },
