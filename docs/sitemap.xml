@@ -2,4 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mcp-doctor.omnilert.tech/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://mcp-doctor.omnilert.tech/llms.txt</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/dead-server.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/docker-latest.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/filesystem-access.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/floating-git-ref.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/instruction-bidi-unicode.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/instruction-dangerous-command.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/instruction-exfiltration.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/instruction-hidden-directive.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/instruction-html-comment-directive.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/instruction-prompt-injection.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/leaked-secret.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/lethal-trifecta.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/plaintext-http.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/plaintext-secret-env.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/prompt-injection-description.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/schema-drift.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/shell-access-tool.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/sudo.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/tool-poisoning-exfiltration.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/tool-poisoning-hidden-instruction.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/trifecta-two-legs.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/unpinned-package.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcp-doctor.omnilert.tech/rules/wildcard-auto-approve.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
