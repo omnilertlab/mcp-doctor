@@ -148,7 +148,7 @@ npx @omnilertlab/mcp-doctor scan --no-animation             # plain output for s
 ```
 
 Every rule, with why it matters and how to fix it, is documented at
-[mcp-doctor.omnilert.tech/rules](https://mcp-doctor.omnilert.tech/rules/).
+[the rules reference](https://omnilertlab.github.io/mcp-doctor/rules/).
 
 Exit code is `1` when a finding at/above `--fail-on` (default `high`) exists — drop it in CI
 or a pre-commit hook so a dangerous MCP config never lands in your repo.
