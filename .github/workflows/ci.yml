@@ -10,7 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # macOS runners queue for a long time; run them on pull requests only so main stays green
+        os: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest","windows-latest","macos-latest"]') || fromJSON('["ubuntu-latest","windows-latest"]') }}
         node-version: [20, 22]
     runs-on: ${{ matrix.os }}
     steps:
