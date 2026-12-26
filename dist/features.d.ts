@@ -1,5 +1,5 @@
 import type { Finding, ScanReport } from "./types.js";
-export declare const VERSION = "0.5.1";
+export declare const VERSION = "0.5.2";
 export declare const RULE_INFO: Record<string, {
     title: string;
     why: string;

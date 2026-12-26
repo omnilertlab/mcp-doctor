@@ -4,6 +4,19 @@ All notable changes to `@omnilertlab/mcp-doctor` (CLI + MCP server).
 Format follows [Keep a Changelog](https://keepachangelog.com); versions are
 the npm releases.
 
+## 0.5.2
+
+- **Fix: `--version` now reports the real package version.** 0.5.1 shipped
+  with a stale internal version string, so `mcp-doctor --version` (and the
+  SARIF `tool.driver.version`) printed `0.5.0`. The string now matches
+  `package.json`, and a regression test fails the build if they drift again
+  (this also keeps the Homebrew formula's `--version` test honest) (#14).
+- **Docs**: mcp-lock links point to its now-public GitHub repo.
+
+## 0.5.1
+
+- Patch release on npm (see the GitHub release notes for v0.5.1).
+
 ## 0.5.0
 
 - **Instruction-file scanning**: `SKILL.md`, `CLAUDE.md`, `.cursorrules`
