@@ -14,7 +14,7 @@ jobs:
     name: Good config passes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: scan
         uses: ./
         with:
@@ -41,7 +41,7 @@ jobs:
     name: Bad config fails the gate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: scan
         continue-on-error: true
         uses: ./
