@@ -58,3 +58,10 @@ test("MCP fix + explain tools", async () => {
   const e = await callTool("explain", { rule: "sudo" });
   assert.ok(e.explanation.includes("root"));
 });
+
+test("VERSION matches package.json (so --version and brew test stay in sync)", async () => {
+  const { VERSION } = await import("../dist/features.js");
+  const { readFileSync } = await import("node:fs");
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.equal(VERSION, pkg.version);
+});

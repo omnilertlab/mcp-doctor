@@ -2,7 +2,7 @@ import { effectiveRunner, extractServers, isPinnedPackage, packageNameOf, parseR
 import { STATIC_SCOPE_NOTE } from "./types.js";
 import type { Finding, McpServerConfig, ScanReport, Severity } from "./types.js";
 
-export const VERSION = "0.5.0";
+export const VERSION = "0.5.1";
 
 /* ---------------- explain: rule catalog ---------------- */
 export const RULE_INFO: Record<string, { title: string; why: string; fix: string }> = {
