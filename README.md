@@ -113,7 +113,7 @@ Security score: 0/100  (grade F)
 | 📦 Supply chain | `npx -y <unpinned-package>` auto-installing whatever ships today |
 | 💀 Dead servers | missing binaries, missing server scripts, unreachable remote endpoints (`--check-network`) |
 | 🧪 Tool-poisoning *signals* | Static patterns only: hidden instructions, prompt-injection phrasing, secret-exfiltration prompts, tool shadowing, invisible/bidi unicode in tool & server descriptions present in the config |
-| 🔀 Schema drift | config/tool-surface changes vs an [mcp-lock](https://github.com/omnilertlab/mcp-lock) baseline — the rug-pull detector |
+| 🔀 Schema drift | config/tool-surface changes vs an [mcp-lock](https://www.npmjs.com/package/@omnilertlab/mcp-lock) baseline — the rug-pull detector |
 
 **Honest scope:** mcp-doctor is a static config scanner. It never starts your
 MCP servers and never sees live tool lists, so it cannot prove a server is
