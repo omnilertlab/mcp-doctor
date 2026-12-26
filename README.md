@@ -62,7 +62,7 @@ Weekly MCP threat digest is opt-in only (no account, unsubscribe anytime) — pl
 Update/star notices are once-only, dismissible (`MCP_DOCTOR_NO_NOTICES=1`), silent in CI.
 
 > **Versioning note:** the CLI on npm is versioned separately (currently
-> `0.5.1` — see the npm badge above). The GitHub `v1.0.0` / `v1` tags version
+> `0.5.2` — see the npm badge above). The GitHub `v1.0.0` / `v1` tags version
 > the **GitHub Action** (`action.yml`) only, so `uses: omnilertlab/mcp-doctor@v1`
 > in CI and `npx @omnilertlab/mcp-doctor` are both current — they are not the
 > same version line.
