@@ -10,7 +10,7 @@ the snippets below are the supported route - no placeholder action names.)
 - uses: actions/setup-node@v7
   with:
     node-version: 22
-- run: npx @omnilertlab/mcp-doctor@0.3.1 scan .mcp.json --min-score 80 --fail-on high
+- run: npx @omnilertlab/mcp-doctor@0.5.2 scan .mcp.json --min-score 80 --fail-on high
 ```
 
 Exit code 1 fails the job when findings reach `--fail-on` (default `high`) or
@@ -19,7 +19,7 @@ the score drops below `--min-score`.
 ## GitHub code scanning (SARIF)
 
 ```yaml
-- run: npx @omnilertlab/mcp-doctor@0.3.1 scan .mcp.json --format sarif --out mcp-doctor.sarif
+- run: npx @omnilertlab/mcp-doctor@0.5.2 scan .mcp.json --format sarif --out mcp-doctor.sarif
 - uses: github/codeql-action/upload-sarif@v3
   with:
     sarif_file: mcp-doctor.sarif
@@ -28,8 +28,8 @@ the score drops below `--min-score`.
 ## PR annotations and report
 
 ```bash
-npx @omnilertlab/mcp-doctor@0.3.1 scan .mcp.json --format github
-npx @omnilertlab/mcp-doctor@0.3.1 scan .mcp.json --format markdown --out report.md
+npx @omnilertlab/mcp-doctor@0.5.2 scan .mcp.json --format github
+npx @omnilertlab/mcp-doctor@0.5.2 scan .mcp.json --format markdown --out report.md
 ```
 
 ## Drift and regression baselines

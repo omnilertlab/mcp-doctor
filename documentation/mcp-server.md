@@ -13,7 +13,7 @@ Add it to any MCP client (pin the version):
   "mcpServers": {
     "mcp-doctor": {
       "command": "npx",
-      "args": ["-y", "@omnilertlab/mcp-doctor@0.3.1", "serve"]
+      "args": ["-y", "@omnilertlab/mcp-doctor@0.5.2", "serve"]
     }
   }
 }
