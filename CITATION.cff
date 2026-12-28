@@ -11,8 +11,8 @@ authors:
 repository-code: "https://github.com/omnilertlab/mcp-doctor"
 url: "https://mcp-doctor.omnilert.tech"
 license: MIT
-version: "0.3.1"
-date-released: "2026-12-19"
+version: "0.5.2"
+date-released: "2026-12-26"
 keywords:
   - mcp
   - model-context-protocol

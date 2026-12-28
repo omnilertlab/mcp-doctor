@@ -8,7 +8,7 @@ all supported and covered by CI (ubuntu / windows / macos runners).
 ## Run it (no install)
 
 ```bash
-npx @omnilertlab/mcp-doctor@0.3.1
+npx @omnilertlab/mcp-doctor@0.5.2
 ```
 
 Pin the version anywhere reproducibility matters (CI, shared scripts). For a
