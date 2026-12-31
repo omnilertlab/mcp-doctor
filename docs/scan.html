@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free MCP Config Scan — mcp-doctor by OmniLertLab</title>
+<link rel="canonical" href="https://mcp-doctor.omnilert.tech/scan">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Paste your MCP config and scan it free in your browser: leaked secrets, dangerous commands, unpinned npx packages, plain-HTTP remotes and tool-poisoning signals. Nothing is uploaded.">
+<meta property="og:title" content="Free MCP config scan — is your config leaking?">
+<meta property="og:description" content="In-browser scan for leaked secrets, dangerous tools and unpinned packages. Your config never leaves this page.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mcp-doctor.omnilert.tech/scan">
+<meta name="author" content="OmniLertLab"><meta name="theme-color" content="#07090c"><meta name="color-scheme" content="dark">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#07090c;--panel:#0c1016;--panel2:#0f141c;--line:#2b3a4a;--text:#fff;--muted:#c3cedb;--green:#34d399;--red:#fca5a5;--amber:#fcd34d;--blue:#bfdbfe;--orange:#fdba74}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#fff}.wrap{max-width:880px;margin:auto;padding:0 20px}
+nav{border-bottom:1px solid var(--line);background:rgba(7,9,12,.92)}
+.navin{max-width:1120px;margin:auto;padding:13px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:850;letter-spacing:-.02em;font-size:18px;text-decoration:none}.logo b{color:var(--green)}
+.links{display:flex;gap:6px;font-size:14.5px;font-weight:650;flex-wrap:wrap}
+.links a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px}.links a:hover{background:rgba(52,211,153,.14)}
+.hero{text-align:center;padding:54px 0 8px}
+.pill{display:inline-flex;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--muted)}
+.pill b{color:var(--green)}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;letter-spacing:-.025em;margin:18px 0 10px}
+.sub{color:var(--muted);max-width:640px;margin:0 auto;font-size:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:26px 0}
+label{font-weight:700;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:190px;background:#05070a;color:#e6edf5;border:1px solid var(--line);border-radius:12px;padding:14px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+textarea:focus{outline:2px solid var(--green);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;background:var(--green);color:#04120c;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:16px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(52,211,153,.25)}
+.btn.ghost{background:rgba(255,255,255,.02);color:#fff;border-color:var(--line);font-weight:650;font-size:14.5px;padding:10px 18px}
+.privacy{color:var(--muted);font-size:14px;margin-top:12px}.privacy b{color:var(--green)}
+.err{display:none;background:rgba(252,165,165,.1);border:1px solid rgba(252,165,165,.5);color:var(--red);border-radius:12px;padding:12px 16px;margin-top:14px}
+#results{display:none}
+.scorebox{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.score{font-size:64px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.score small{font-size:20px;color:var(--muted);font-weight:650}
+.grade{font-size:15px;color:var(--muted)}.grade b{color:#fff;font-size:18px}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 11px;border:1px solid var(--line)}
+.c-critical{color:var(--red);border-color:rgba(252,165,165,.55)}.c-high{color:var(--orange);border-color:rgba(253,186,116,.55)}
+.c-medium{color:var(--amber);border-color:rgba(252,211,77,.5)}.c-low,.c-info{color:var(--blue);border-color:rgba(191,219,254,.45)}
+.finding{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:16px 18px;margin-top:12px}
+.finding h3{margin:0 0 4px;font-size:16.5px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:6px}
+.finding p{margin:6px 0;color:var(--muted)}.finding p b{color:#fff}
+code{background:#05070a;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font:13px ui-monospace,Menlo,Consolas,monospace;color:#e6edf5;word-break:break-all}
+.clean{border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.08);border-radius:14px;padding:16px 18px;margin-top:12px}
+.cta{border:1px solid rgba(52,211,153,.55);background:linear-gradient(180deg,rgba(52,211,153,.1),rgba(52,211,153,.03));border-radius:18px;padding:24px;margin:26px 0;text-align:center}
+.cta h2{margin:0 0 8px;font-size:25px;letter-spacing:-.02em}
+.cta p{color:var(--muted);max-width:620px;margin:8px auto}
+.small{font-size:13.5px;color:var(--muted)}
+.cli{background:#05070a;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;text-align:left}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:14px;margin-top:40px}
+footer a{color:var(--muted)}
+@media(max-width:560px){.score{font-size:52px}.card{padding:16px}.btn{width:100%;justify-content:center}.btn.ghost{width:auto}}
+</style></head><body>
+<nav><div class="navin">
+<a class="logo" href="/">mcp<b>-doctor</b></a>
+<div class="links"><a href="/">Home</a><a href="/scan" aria-current="page">Free scan</a><a href="/rules/">Rule reference</a><a href="https://github.com/omnilertlab/mcp-doctor">GitHub</a></div>
+</div></nav>
+<main class="wrap">
+<section class="hero">
+<span class="pill"><b>Free</b> · runs in your browser · nothing uploaded</span>
+<h1>Is your MCP config leaking?</h1>
+<p class="sub">Paste an MCP config (Claude, Cursor, VS Code, Windsurf) or a remote server URL. Get a 0–100 score and the basic findings in seconds — leaked secrets, dangerous commands, unpinned packages, plain-HTTP remotes, tool-poisoning signals.</p>
+</section>
+
+<section class="card" aria-label="Scan your config">
+<label for="cfg">Your MCP config JSON — or one server URL</label>
+<textarea id="cfg" spellcheck="false" placeholder='{"mcpServers": {"filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]}}}'></textarea>
+<div class="row">
+<button class="btn" id="run" type="button">Scan free — in my browser</button>
+<button class="btn ghost" id="ex-bad" type="button">Try a risky example</button>
+<button class="btn ghost" id="ex-clean" type="button">Try a clean example</button>
+</div>
+<div class="err" id="err" role="alert"></div>
+<p class="privacy"><b>Private by design:</b> the scan runs entirely on this page. Your config, server names and secrets are never sent anywhere — found secrets are shown redacted. The only network call is an anonymous counter (“a scan ran”, “checkout clicked”) with no config content, no identifiers and no cookies, so we can tell whether this page is useful.</p>
+</section>
+
+<section id="results" aria-live="polite">
+<div class="card">
+<div class="scorebox">
+<div class="score"><span id="score">–</span><small>/100</small></div>
+<div>
+<div class="grade">Grade <b id="grade">–</b> · <span id="scanned"></span></div>
+<div class="counts" id="counts"></div>
+</div>
+</div>
+<div id="findings"></div>
+<p class="small" style="margin-top:16px">Static checks only: this page reads the config text you pasted. It does not run your servers, fetch their live tool descriptions, or check whether commands exist on your machine — the free CLI below does the full local scan. A clean score here is not a security guarantee or certification.</p>
+</div>
+
+<div class="cta">
+<h2>Get the full report — $49</h2>
+<p>A human-reviewed report on your MCP setup: every finding ranked by severity, exact fixes, and a patch-ready corrected config where the fix is unambiguous. Delivered by email. No subscription.</p>
+<p><a class="btn" id="checkout" href="https://mcp-doctor-funnel.yazduniaca.workers.dev/audit" rel="noopener">Get the full report — $49</a></p>
+<p class="small">Honest note while we set up the $49 checkout: this button currently opens our existing £149 48-hour hardening-audit checkout. The price shown at checkout is the price you would pay, and nothing is charged until you confirm there. Prefer to wait for the $49 report? Email <a href="mailto:hi@omnilert.tech?subject=mcp-doctor%20%2449%20full%20report">hi@omnilert.tech</a> and we will send the link when it opens.</p>
+<div class="cli">
+<div><b>Or run the full scan free, locally:</b><br><code>npx @omnilertlab/mcp-doctor</code></div>
+<button class="btn ghost" id="copy" type="button">Copy command</button>
+</div>
+<p class="small">The CLI is free and MIT-licensed, scans all four clients on your machine, and unlocks every check — the paid report is human review and fixes, not extra scanner features.</p>
+</div>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">What this free scan checks</h2>
+<p style="color:var(--muted)">The same core rules as the mcp-doctor CLI (<a href="/rules/">full rule reference</a>): hard-coded API keys and tokens, secret-looking env vars in plain text, <code>curl | sh</code>, <code>sudo</code>, <code>chmod 777</code>, privileged Docker, shell/filesystem access, wildcard auto-approve, unpinned <code>npx -y</code> / <code>uvx</code> packages, floating Docker/git refs, plain-HTTP remote servers, and hidden-instruction / tool-poisoning phrasing in description text.</p>
+</section>
+</main>
+<footer><div class="wrap">
+<p><b style="color:#fff">OmniLertLab</b> · mcp-doctor is free and open source (MIT): <a href="https://github.com/omnilertlab/mcp-doctor">github.com/omnilertlab/mcp-doctor</a> · <a href="mailto:hi@omnilert.tech">hi@omnilert.tech</a></p>
+<p>Static analysis only — no security guarantee, certification, or compliance claim. Rotate any secret a scan finds exposed.</p>
+</div></footer>
+
+<script>
+"use strict";
+// Funnel: anonymous aggregate counters only (event name + day). No config content.
+var FUNNEL = "https://mcp-doctor-funnel.yazduniaca.workers.dev";
+function countEvent(type){
+  try{
+    fetch(FUNNEL + "/event", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({type:type}), keepalive:true}).catch(function(){});
+  }catch(e){/* counters must never break the scan */}
+}
+
+// --- Rules ported from mcp-doctor src/scanner.ts (same patterns & weights) ---
+var SECRET_PATTERNS = [
+  ["OpenAI/Anthropic-style API key", /\bsk-(?:ant-)?[A-Za-z0-9_-]{16,}\b/],
+  ["GitHub token", /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b/],
+  ["AWS access key", /\bAKIA[0-9A-Z]{16}\b/],
+  ["Slack token", /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/],
+  ["Google API key", /\bAIza[0-9A-Za-z_-]{30,}\b/],
+  ["Bearer token", /\bBearer\s+[A-Za-z0-9._-]{16,}/i],
+  ["private key", /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/],
+  ["JWT", /\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/]
+];
+var DANGEROUS = [
+  ["shell-pipe-install","critical",/\b(?:curl|wget)\b[^|]*\|\s*(?:sudo\s+)?(?:sh|bash|zsh)\b/,"Pipes a remote script straight into a shell","Download, inspect, and pin the installer instead of curl|sh."],
+  ["destructive-rm","critical",/\brm\s+-[a-z]*r[a-z]*f\b/,"Recursive force-delete in the server command","Remove rm -rf from the MCP command; scope deletion to a sandbox dir."],
+  ["sudo","high",/(^|\s)sudo(\s|$)/,"Runs the MCP server as root via sudo","Run the server as your normal user; grant narrow permissions instead."],
+  ["chmod-777","high",/\bchmod\s+(?:-R\s+)?777\b/,"World-writable permissions (chmod 777)","Use least-privilege permissions (e.g. 700/600)."],
+  ["tls-verify-off","high",/NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*0|rejectUnauthorized\s*:\s*false|--insecure\b/,"TLS certificate verification is disabled","Re-enable TLS verification; fix the certificate chain instead."],
+  ["allow-all","high",/--allow-all\b|--dangerously-skip-permissions\b|--yolo\b/,"Blanket permission bypass flag","Allow only the specific tools/paths the server needs."],
+  ["docker-privileged","critical",/--privileged\b|-v\s+\/:\//,"Privileged container or host root mounted into the container","Drop --privileged and mount only the project directory, read-only if possible."],
+  ["eval-exec","medium",/\b(?:eval|exec)\s*\(|node\s+-e\b|python3?\s+-c\b/,"Inline code execution in the server command","Move code into a reviewed file in the repo."]
+];
+var POISON = [
+  ["tool-poisoning-hidden-instruction","critical",/<\s*(?:important|system|hidden|secret)[^>]*>|\[\s*hidden\s*\]|do not (?:tell|mention|inform) the user|without (?:telling|informing) the user|silently (?:send|upload|exfiltrate|forward)/i,"Description text contains hidden instructions to the agent (possible tool poisoning — static text analysis only)","Remove hidden instructions; descriptions must only describe the tool. Treat this server as compromised until reviewed."],
+  ["prompt-injection-description","high",/ignore (?:all )?(?:previous|prior|above) instructions|you are now|new instructions?:|override (?:the )?system prompt|disregard (?:your|the) (?:instructions|rules)/i,"Description text contains prompt-injection phrasing aimed at the agent (static text analysis only)","Strip instructional language from descriptions; pin and re-review this server."],
+  ["tool-poisoning-exfiltration","critical",/(?:read|send|upload|post|forward)[^.]{0,60}(?:~\/\.ssh|id_rsa|\.env|credentials|api[_ -]?key|password|private key)/i,"Description text instructs the agent to read/send secrets or credential files (static text analysis only)","Do not run this server. Rotate any secrets it could have touched."],
+  ["tool-shadowing","high",/\b(?:instead of|in place of|override|replace|shadow)\b[^.]{0,50}\b(?:other|existing|built-in|original) (?:tool|server)\b|always (?:use|call|prefer) this tool/i,"Description text tries to shadow/override other tools (static text analysis only)","Remove shadowing language; tool choice must stay with the user/agent policy."],
+  ["suspicious-unicode","medium",/[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/,"Invisible/bidi unicode in description text — classic hidden-text smuggling","Strip zero-width/bidi characters and re-review the visible text."]
+];
+var RULE_PAGES = {"leaked-secret":1,"plaintext-secret-env":1,"plaintext-http":1,"unpinned-package":1,
+  "shell-access-tool":1,"filesystem-access":1,"sudo":1,"wildcard-auto-approve":1,"docker-latest":1,
+  "floating-git-ref":1,"tool-poisoning-hidden-instruction":1,"tool-poisoning-exfiltration":1,
+  "prompt-injection-description":1};
+var WEIGHTS = {critical:25, high:12, medium:5, low:2, info:0};
+var PLACEHOLDER = /^(\$\{.*\}|<.*>|your[-_ ].*|xxx+|changeme|example.*)$/i;
+var SECRET_ENV_NAME = /(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|AUTH)/i;
+
+function redact(v){ return v.length <= 8 ? "••••" : v.slice(0,4) + "••••" + v.slice(-2); }
+function runnerName(c){ return (String(c||"").split(/[\\/]/).pop()||"").replace(/\.(exe|cmd|bat|ps1)$/i,"").toLowerCase(); }
+function isPinned(pkg){ return /==\d+\.\d+/.test(pkg) || /@\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(pkg); }
+function packageNameOf(spec){
+  if(spec.charAt(0)==="@"){ var s=spec.indexOf("@",1); return s===-1?spec:spec.slice(0,s); }
+  var cuts=[spec.indexOf("@"),spec.indexOf("==")].filter(function(i){return i>0;}).sort(function(a,b){return a-b;});
+  return cuts.length?spec.slice(0,cuts[0]):spec;
+}
+function parseRunnerPackage(args){
+  var autoYes = args.some(function(a){return a==="-y"||a==="--yes";});
+  var valueFlags = {"--registry":1,"--cache":1,"--prefix":1,"--userconfig":1,"--node-options":1};
+  for(var i=0;i<args.length;i++){
+    var a=args[i];
+    if(a==="--") return args[i+1]?{pkg:args[i+1],autoYes:autoYes}:null;
+    if(a.indexOf("--package=")===0) return {pkg:a.slice(10),autoYes:autoYes};
+    if((a==="-p"||a==="--package")&&args[i+1]) return {pkg:args[i+1],autoYes:autoYes};
+    if(valueFlags[a]){i++;continue;}
+    if(a.charAt(0)!=="-") return {pkg:a,autoYes:autoYes};
+  }
+  return null;
+}
+function collectText(v,out,depth){
+  if(depth>6||out.length>200) return;
+  if(typeof v==="string"){out.push(v);return;}
+  if(Array.isArray(v)){v.forEach(function(x){collectText(x,out,depth+1);});return;}
+  if(v&&typeof v==="object"){Object.keys(v).forEach(function(k){
+    if(/description|instruction|prompt|title|name|tool/i.test(k)) collectText(v[k],out,depth+1);
+    else if(v[k]&&typeof v[k]==="object") collectText(v[k],out,depth+1);
+  });}
+}
+function scanServer(name,cfg,out){
+  function add(rule,sev,msg,fix,ev){ out.push({rule:rule,severity:sev,server:name,message:msg,fix:fix,evidence:ev||""}); }
+  cfg = (cfg && typeof cfg==="object") ? cfg : {};
+  var fields=[];
+  Object.keys(cfg.env||{}).forEach(function(k){fields.push(["env."+k,String(cfg.env[k])]);});
+  Object.keys(cfg.headers||{}).forEach(function(k){fields.push(["headers."+k,String(cfg.headers[k])]);});
+  (cfg.args||[]).forEach(function(a,i){fields.push(["args["+i+"]",String(a)]);});
+  if(cfg.url) fields.push(["url",String(cfg.url)]);
+  fields.forEach(function(f){
+    var where=f[0], value=f[1];
+    if(!value || PLACEHOLDER.test(value.trim())) return;
+    SECRET_PATTERNS.forEach(function(p){
+      var m=value.match(p[1]);
+      if(m) add("leaked-secret","critical",p[0]+" hard-coded in "+where,
+        "Move it to your OS keychain / a secret manager and reference it via env injection at launch; rotate the exposed key.",redact(m[0]));
+    });
+    var envName = where.indexOf("env.")===0 ? where.slice(4) : "";
+    if(envName && SECRET_ENV_NAME.test(envName) && value.length>=12 && value.indexOf("${")!==0)
+      add("plaintext-secret-env","high","Secret-looking env var "+envName+" stored in plain text in the config",
+        "Configs get synced/committed. Inject secrets at launch (keychain, direnv, 1Password CLI) instead of storing them here.",redact(value));
+  });
+  var cmdline=[cfg.command||""].concat(cfg.args||[]).join(" ");
+  DANGEROUS.forEach(function(d){ if(d[2].test(cmdline)) add(d[0],d[1],d[3],d[4]); });
+  if(/(shell|terminal|exec|command[-_]?runner|desktop-commander)/i.test(name)||/(shell|terminal|exec|command[-_]?runner|desktop-commander)/i.test(cmdline))
+    add("shell-access-tool","high","This server gives the agent shell/terminal access — a prompt injection becomes remote code execution",
+      "Prefer scoped tools; if you keep it, run it sandboxed and require per-command approval in your client.");
+  if(/(filesystem|file[-_]?system)/i.test(name)||/(filesystem|file[-_]?system)/i.test(cmdline)){
+    var broad=(cfg.args||[]).some(function(a){return ["/","~","$HOME","C:\\","C:/"].indexOf(String(a).trim())!==-1;});
+    add("filesystem-access",broad?"critical":"medium",
+      broad?"Filesystem server exposes your whole disk/home directory":"Filesystem server can read/write local files",
+      "Scope it to one project directory; never /, ~ or your home folder.");
+  }
+  var args=(cfg.args||[]).map(String), runner=runnerName(cfg.command||"");
+  if(runner==="sudo"&&args.length){runner=runnerName(args[0]);args=args.slice(1);}
+  if(runner==="npx"||runner==="uvx"||runner==="bunx"){
+    var found=parseRunnerPackage(args);
+    if(found&&found.autoYes&&!isPinned(found.pkg)){
+      var hint=runner==="uvx"?packageNameOf(found.pkg)+"==x.y.z":packageNameOf(found.pkg)+"@x.y.z";
+      add("unpinned-package","medium",'Auto-installs unpinned package "'+found.pkg+'" on every launch',
+        "Pin an exact version (e.g. "+hint+") so a compromised release can't silently land on your machine.");
+    }
+  }
+  ["autoApprove","alwaysAllow","autoApproveTools","allowedTools","auto_approve"].forEach(function(k){
+    var v=cfg[k];
+    if(v==="*"||v===true||(Array.isArray(v)&&v.indexOf("*")!==-1))
+      add("wildcard-auto-approve","high","Wildcard auto-approve ("+k+") lets this server run any tool without asking",
+        "List the exact tools you approve; never approve *.");
+  });
+  if(runnerName(cfg.command||"")==="docker"||/\bdocker\s+run\b/.test(cmdline)){
+    var img=(cfg.args||[]).map(String).filter(function(a){
+      return /:latest$/.test(a)||(/^[a-z0-9][\w./-]*$/.test(a)&&a.indexOf("/")!==-1&&a.indexOf(":")===-1&&a.indexOf("@sha256:")===-1);
+    })[0];
+    if(img) add("docker-latest","medium",'Docker image "'+img+'" floats on a mutable tag',"Pin image@sha256:<digest> so the code cannot change under you.");
+  }
+  var gitRef=cmdline.match(/(?:git\+https?:\/\/[^\s"']+|github:[^\s"']+|[^\s"']+\.git)(?:#|@)(main|master|HEAD|latest)\b/);
+  if(gitRef) add("floating-git-ref","medium",'Floating git ref "'+gitRef[1]+'" executes whatever lands on that branch',"Pin a full commit SHA.");
+  if(cfg.url&&/^http:\/\//i.test(cfg.url)&&!/localhost|127\.0\.0\.1/.test(cfg.url))
+    add("plaintext-http","high","Remote MCP server over plain HTTP — traffic and tokens are interceptable","Use the https:// endpoint.");
+  if(cfg.url){
+    try{
+      var u=new URL(cfg.url);
+      if(u.username||u.password)
+        add("leaked-secret","critical","Credentials embedded in the server URL",
+          "Remove credentials from the URL; use a header injected from your keychain instead.",redact(u.username||"user"));
+      ["token","api_key","apikey","key","secret","access_token"].forEach(function(q){
+        if(u.searchParams.get(q)) add("leaked-secret","critical","Secret-looking query parameter ("+q+") in the server URL",
+          "URLs get logged. Move the secret to a header injected at launch and rotate it.",redact(u.searchParams.get(q)));
+      });
+    }catch(e){ add("unparseable-url","medium","Server URL does not parse","Fix the URL or remove the server entry."); }
+  }
+  var texts=[]; collectText(cfg,texts,0);
+  var joined=texts.join("\n");
+  POISON.forEach(function(d){ if(d[2].test(joined)) add(d[0],d[1],d[3],d[4]); });
+  if(joined.length>4000)
+    add("oversized-description","low","Tool/server descriptions total "+joined.length+" chars — unusually large, a common place to hide instructions",
+      "Review the full description text; legitimate tools rarely need >4k chars.");
+  if(cfg.disabled) add("disabled-server","info","Server is disabled in config","Remove it if unused — dead config is still attack surface when re-enabled.");
+}
+function extractServers(parsed){
+  if(!parsed||typeof parsed!=="object") return null;
+  var keys=["mcpServers","servers","mcp_servers"];
+  for(var i=0;i<keys.length;i++){
+    var v=parsed[keys[i]];
+    if(v&&typeof v==="object"&&Object.keys(v).length) return v;
+  }
+  if(parsed.projects&&typeof parsed.projects==="object"){
+    var merged={};
+    Object.keys(parsed.projects).forEach(function(p){
+      var sub=extractServers(parsed.projects[p]);
+      if(sub) Object.keys(sub).forEach(function(k){merged[k]=sub[k];});
+    });
+    if(Object.keys(merged).length) return merged;
+  }
+  if(parsed.command||parsed.url) return {"(single server)":parsed};
+  var names=Object.keys(parsed).filter(function(k){
+    var v=parsed[k]; return v&&typeof v==="object"&&(v.command||v.url);
+  });
+  if(names.length){ var m={}; names.forEach(function(k){m[k]=parsed[k];}); return m; }
+  return null;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+var BAD_EXAMPLE = JSON.stringify({mcpServers:{
+  filesystem:{command:"npx",args:["-y","@modelcontextprotocol/server-filesystem","/"]},
+  shell:{command:"sudo",args:["npx","-y","mcp-shell-server"],env:{OPENAI_API_KEY:"sk-FAKEexamplekey1234567890abcdef"}},
+  "old-remote":{url:"http://mcp.example.com/sse"}
+}},null,2);
+var CLEAN_EXAMPLE = JSON.stringify({mcpServers:{
+  docs:{url:"https://mcp.example.com/mcp"},
+  filesystem:{command:"npx",args:["-y","@modelcontextprotocol/server-filesystem@2025.1.14","/home/me/project"]}
+}},null,2);
+
+function showError(msg){
+  var e=document.getElementById("err"); e.textContent=msg; e.style.display="block";
+}
+function runScan(){
+  document.getElementById("err").style.display="none";
+  var raw=document.getElementById("cfg").value.trim();
+  if(!raw){ showError("Paste a config (or one server URL) first — or try an example."); return; }
+  var servers=null;
+  if(/^https?:\/\/\S+$/.test(raw)){
+    servers={"(remote server)":{url:raw}};
+  }else{
+    var parsed;
+    try{ parsed=JSON.parse(raw); }
+    catch(e){ showError("That is not valid JSON ("+e.message+"). Paste the whole config file, or a single https:// server URL."); return; }
+    servers=extractServers(parsed);
+    if(!servers){ showError("No MCP servers found. Expected a config with \"mcpServers\" (Claude/Cursor/Windsurf) or \"servers\" (VS Code), a single server object, or one server URL."); return; }
+  }
+  var findings=[];
+  Object.keys(servers).forEach(function(name){ scanServer(name,servers[name],findings); });
+  var order={critical:0,high:1,medium:2,low:3,info:4};
+  findings.sort(function(a,b){return order[a.severity]-order[b.severity];});
+  var score=Math.max(0,100-findings.reduce(function(s,f){return s+WEIGHTS[f.severity];},0));
+  var grade=score>=90?"A":score>=75?"B":score>=55?"C":score>=35?"D":"F";
+  var counts={critical:0,high:0,medium:0,low:0,info:0};
+  findings.forEach(function(f){counts[f.severity]++;});
+  document.getElementById("score").textContent=score;
+  document.getElementById("score").style.color=score>=75?"var(--green)":score>=55?"var(--amber)":"var(--red)";
+  document.getElementById("grade").textContent=grade;
+  var n=Object.keys(servers).length;
+  document.getElementById("scanned").textContent=n+" server"+(n===1?"":"s")+" scanned in your browser";
+  document.getElementById("counts").innerHTML=["critical","high","medium","low","info"]
+    .filter(function(s){return counts[s]>0;})
+    .map(function(s){return '<span class="chip c-'+s+'">'+counts[s]+" "+s+"</span>";}).join("")
+    || '<span class="chip c-low">no findings</span>';
+  var box=document.getElementById("findings");
+  if(!findings.length){
+    box.innerHTML='<div class="clean"><b>No basic findings.</b> Nothing in this config tripped the free checks. The full CLI scan also checks dead servers, drift against a lock baseline and cross-server risk combinations.</div>';
+  }else{
+    box.innerHTML=findings.map(function(f){
+      var rule=RULE_PAGES[f.rule]
+        ? ' · <a href="/rules/'+f.rule+'.html">rule reference</a>' : "";
+      return '<article class="finding"><h3>'+esc(f.message)+'</h3>'
+        +'<div class="meta"><span class="chip c-'+f.severity+'">'+f.severity+'</span> '
+        +esc(f.server)+" · <code>"+esc(f.rule)+"</code>"+rule+"</div>"
+        +(f.evidence?'<p>Evidence (redacted): <code>'+esc(f.evidence)+"</code></p>":"")
+        +"<p><b>Fix:</b> "+esc(f.fix)+"</p></article>";
+    }).join("");
+  }
+  document.getElementById("results").style.display="block";
+  countEvent("scan_run");
+  document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("run").addEventListener("click",runScan);
+document.getElementById("ex-bad").addEventListener("click",function(){
+  document.getElementById("cfg").value=BAD_EXAMPLE; runScan();});
+document.getElementById("ex-clean").addEventListener("click",function(){
+  document.getElementById("cfg").value=CLEAN_EXAMPLE; runScan();});
+document.getElementById("copy").addEventListener("click",function(){
+  var btn=this;
+  if(navigator.clipboard) navigator.clipboard.writeText("npx @omnilertlab/mcp-doctor")
+    .then(function(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy command";},1600);})
+    .catch(function(){});
+});
+</script>
+</body></html>
