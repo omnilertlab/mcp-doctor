@@ -27,12 +27,15 @@ in Claude, Cursor, VS Code and Windsurf — before your agent finds them for you
 <a href="#use-it-as-an-mcp-server">MCP server mode</a> ·
 <a href="#how-it-compares">Comparison</a> ·
 <a href="#free-scan-badge--for-server-authors">Free badge for authors</a> ·
-<a href="#48h-mcp-hardening-audit">48h audit £149</a> ·
+<a href="https://mcp-doctor.omnilert.tech/scan?utm_source=github&utm_medium=readme&utm_campaign=free-scan">Free scan</a> ·
+<a href="#48h-mcp-hardening-audit">48h audit</a> ·
 <a href="documentation/README.md">Documentation</a> ·
 <a href="CHANGELOG.md">Changelog</a> ·
 <a href="https://glama.ai/mcp/servers/omnilertlab/mcp-doctor">Glama listing</a>
 </p>
 <p><a href="https://mcp-doctor.omnilert.tech"><strong>🌐 Website: mcp-doctor.omnilert.tech</strong></a></p>
+<p><strong><a href="https://mcp-doctor.omnilert.tech/scan?utm_source=github&utm_medium=readme&utm_campaign=free-scan">▶ Free scan — check your MCP config in the browser, no install</a></strong><br>
+<sub>Reading this on npm? <a href="https://mcp-doctor.omnilert.tech/scan?utm_source=npm&utm_medium=readme&utm_campaign=free-scan">Use this free-scan link</a> so we can tell the two apart. The scan is free; an optional paid full report / human audit is offered after it — see <a href="#48h-mcp-hardening-audit">48h audit</a>.</sub></p>
 </div>
 > **Your MCP config is probably leaking a key and giving an agent root. Find out in 10 seconds.**
 >
@@ -266,7 +269,7 @@ for free.
 
 Server authors: run the same scan your users will run, fix what it finds, and
 show the result. The badge is **free** — earning it never requires a
-checkout. (The optional [£149 48h Hardening Audit](#48h-mcp-hardening-audit)
+checkout. (The optional [48h Hardening Audit](#48h-mcp-hardening-audit)
 is separate human review time; it is not required for the badge and does
 not affect the score.) A badge means one thing only: the published install snippet scored
 **≥ 80 with zero critical/high findings** against the public
@@ -303,10 +306,24 @@ one; they overlap less than they look.
 
 ## 48h MCP Hardening Audit
 
-Want a human review on top of the free scan? OmniLertLab, the maintainers of
-mcp-doctor, offer a fixed-scope audit of **one MCP server/config** for a
-one-time **£149** ($189 at checkout depending on presentment currency) — no
-subscription.
+**Start free:** run the [free scan](https://mcp-doctor.omnilert.tech/scan?utm_source=github&utm_medium=readme&utm_campaign=free-scan)
+(no install; npm readers: [this link](https://mcp-doctor.omnilert.tech/scan?utm_source=npm&utm_medium=readme&utm_campaign=free-scan))
+or `npx @omnilertlab/mcp-doctor` locally. The scan, the CLI and the author
+badge are free, and buying anything below never changes your score.
+
+Want the full picture? OmniLertLab, the maintainers of mcp-doctor, offer a
+fixed-scope human audit of **one MCP server/config** on top of the free
+scan — a prioritised full report with concrete fixes, not just the
+scanner's raw findings.
+
+<!-- INTERIM PRICING (2027-01-01): current live price is £149 via the
+     checkout link defined once below. When the new full-report checkout
+     is live, swap ONLY the [audit-checkout] URL and the £149 mentions in
+     this section. Do not advertise a price the checkout does not charge. -->
+[audit-checkout]: https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd?utm_source=github&utm_medium=readme&utm_campaign=mcp-doctor-audit
+
+Current price: a one-time **£149** ($189 at checkout depending on
+presentment currency) — no subscription.
 
 Within **48 hours of receiving your repo/config access details** you get:
 
@@ -315,11 +332,12 @@ Within **48 hours of receiving your repo/config access details** you get:
 - a prioritised findings report with concrete fixes;
 - patch suggestions / a PR-ready diff where the fix is unambiguous.
 
-**[Book the 48h MCP Hardening Audit — £149](https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd)**
+**[Book the 48h MCP Hardening Audit — £149][audit-checkout]**
 
 After checkout, email your repo URL (or config) to `hi@omnilert.tech` from
 your checkout email address. One MCP server per audit. This is a security
-review, not a certification and not a guarantee that every issue will be found.
+review, not a certification and not a guarantee that every issue will be
+found, and it does not guarantee any particular score or badge outcome.
 The CLI itself stays free (MIT) — the audit is optional human time, not a
 paywall on checks.
 
@@ -357,8 +375,8 @@ Zero runtime dependencies. Node ≥ 18. TypeScript.
 
 **Is it free?** Yes — the CLI is free forever (MIT, everything included), and
 the author scan badge is free too. There is no paid tier to unlock checks;
-the optional [48h Hardening Audit](#48h-mcp-hardening-audit) (£149) is
-human review time, not a paywall.
+the optional [48h Hardening Audit](#48h-mcp-hardening-audit) is
+human review time, not a paywall. Start with the [free scan](https://mcp-doctor.omnilert.tech/scan?utm_source=github&utm_medium=readme&utm_campaign=free-scan).
 The Mac app is frozen (see above); you do not need it.
 
 **Which mcp-doctor is this?** This is the scoped package
